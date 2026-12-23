@@ -1,5 +1,5 @@
 {
-  "collection_duration_seconds": 1.1951549053192139,
+  "collection_duration_seconds": 1.7311921119689941,
   "commit_message": "Merge a7598515073ae3acdc11af57c63cfbc67017d913 into 7b38b8d0a741af1153b9625a2af05d79abbb83af",
   "commit_sha": "4a96c57ae0bfda68f8da6307ad25aa2b6d9438aa",
   "metrics": {
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T16:40:28.707333Z",
+  "timestamp": "2026-12-23T16:40:34.461829Z",
   "workflow_status": {}
 }
