@@ -309,176 +309,177 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="173"><span class="sd">        ...     return f"Hello, {name}!"</span>
 </span><span data-line="174"><span class="sd">        ...</span>
 </span><span data-line="175"><span class="sd">        &gt;&gt;&gt; app = mk_rjsf_app([add, greet])</span>
-</span><span data-line="176"><span class="sd">        &gt;&gt;&gt; # uvicorn.run(app)  # Start the web server (or use UfApp(...).run())</span>
-</span><span data-line="177">
-</span><span data-line="178"><span class="sd">    Example with customization:</span>
-</span><span data-line="179"><span class="sd">        &gt;&gt;&gt; from uf import mk_rjsf_app, RjsfFieldConfig</span>
-</span><span data-line="180"><span class="sd">        &gt;&gt;&gt;</span>
-</span><span data-line="181"><span class="sd">        &gt;&gt;&gt; def send_email(to: str, subject: str, body: str):</span>
-</span><span data-line="182"><span class="sd">        ...     '''Send an email'''</span>
-</span><span data-line="183"><span class="sd">        ...     pass</span>
-</span><span data-line="184"><span class="sd">        ...</span>
-</span><span data-line="185"><span class="sd">        &gt;&gt;&gt; app = mk_rjsf_app(</span>
-</span><span data-line="186"><span class="sd">        ...     [send_email],</span>
-</span><span data-line="187"><span class="sd">        ...     page_title="Email Sender",</span>
-</span><span data-line="188"><span class="sd">        ...     custom_css="body { background: #f0f0f0; }",</span>
-</span><span data-line="189"><span class="sd">        ... )</span>
-</span><span data-line="190"><span class="sd">    """</span>
-</span><span data-line="191">    <span class="c1"># Name the callables once; the spec store and qh are given the same names</span>
-</span><span data-line="192">    <span class="n">named_funcs</span> <span class="o">=</span> <span class="n">name_funcs</span><span class="p">(</span><span class="n">funcs</span><span class="p">)</span>
-</span><span data-line="193">
-</span><span data-line="194">    <span class="c1"># Create function specification store</span>
-</span><span data-line="195">    <span class="n">function_specs</span> <span class="o">=</span> <span class="n">FunctionSpecStore</span><span class="p">(</span>
-</span><span data-line="196">        <span class="n">named_funcs</span><span class="p">,</span>
-</span><span data-line="197">        <span class="n">rjsf_config</span><span class="o">=</span><span class="n">rjsf_config</span> <span class="ow">or</span> <span class="p">{},</span>
-</span><span data-line="198">        <span class="n">ui_schema_factory</span><span class="o">=</span><span class="n">ui_schema_factory</span><span class="p">,</span>
-</span><span data-line="199">        <span class="n">param_to_prop_type</span><span class="o">=</span><span class="n">param_to_prop_type</span><span class="p">,</span>
-</span><span data-line="200">        <span class="n">validate</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># a function uf can't build a form for fails here, not on a request</span>
-</span><span data-line="201">    <span class="p">)</span>
-</span><span data-line="202">
-</span><span data-line="203">    <span class="c1"># Create HTTP service using qh</span>
-</span><span data-line="204">    <span class="n">qh</span> <span class="o">=</span> <span class="n">import_optional</span><span class="p">(</span><span class="s2">"qh"</span><span class="p">)</span>  <span class="c1"># a qh that fails to import is raised as it is</span>
-</span><span data-line="205">    <span class="k">if</span> <span class="n">qh</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="206">        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
-</span><span data-line="207">            <span class="s2">"qh is required for mk_rjsf_app. Install it with: pip install qh"</span>
-</span><span data-line="208">        <span class="p">)</span>
-</span><span data-line="209">    <span class="n">mk_app</span> <span class="o">=</span> <span class="n">qh</span><span class="o">.</span><span class="n">mk_app</span>
-</span><span data-line="210">
-</span><span data-line="211">    <span class="c1"># qh has no conversion by type of its own, so the served functions do it</span>
-</span><span data-line="212">    <span class="n">registry</span> <span class="o">=</span> <span class="n">get_global_registry</span><span class="p">()</span>
-</span><span data-line="213">    <span class="k">if</span> <span class="n">input_trans</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="214">        <span class="n">input_trans</span> <span class="o">=</span> <span class="n">registry</span><span class="o">.</span><span class="n">mk_input_trans_for_funcs</span><span class="p">(</span><span class="n">named_funcs</span><span class="p">)</span>
-</span><span data-line="215">    <span class="k">if</span> <span class="n">output_trans</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-</span><span data-line="216">        <span class="n">output_trans</span> <span class="o">=</span> <span class="n">_mk_dflt_output_trans</span><span class="p">()</span>
-</span><span data-line="217">
-</span><span data-line="218">    <span class="c1"># Build the qh app with function endpoints</span>
-</span><span data-line="219">    <span class="n">app</span> <span class="o">=</span> <span class="n">mk_app</span><span class="p">(</span>
-</span><span data-line="220">        <span class="p">[</span>
-</span><span data-line="221">            <span class="n">_serve_as</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">input_trans</span><span class="o">=</span><span class="n">input_trans</span><span class="p">,</span> <span class="n">output_trans</span><span class="o">=</span><span class="n">output_trans</span><span class="p">)</span>
-</span><span data-line="222">            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">func</span> <span class="ow">in</span> <span class="n">named_funcs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-</span><span data-line="223">        <span class="p">],</span>
-</span><span data-line="224">        <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
-</span><span data-line="225">        <span class="o">**</span><span class="n">qh_kwargs</span><span class="p">,</span>
-</span><span data-line="226">    <span class="p">)</span>
-</span><span data-line="227">
-</span><span data-line="228">    <span class="c1"># Store function_specs on the app for later access</span>
-</span><span data-line="229">    <span class="n">app</span><span class="o">.</span><span class="n">function_specs</span> <span class="o">=</span> <span class="n">function_specs</span>
-</span><span data-line="230">
-</span><span data-line="231">    <span class="c1"># Add UI routes if requested</span>
-</span><span data-line="232">    <span class="k">if</span> <span class="n">add_ui</span><span class="p">:</span>
-</span><span data-line="233">        <span class="n">add_ui_routes</span><span class="p">(</span>
-</span><span data-line="234">            <span class="n">app</span><span class="p">,</span>
-</span><span data-line="235">            <span class="n">function_specs</span><span class="p">,</span>
-</span><span data-line="236">            <span class="n">page_title</span><span class="o">=</span><span class="n">page_title</span><span class="p">,</span>
-</span><span data-line="237">            <span class="n">custom_css</span><span class="o">=</span><span class="n">custom_css</span><span class="p">,</span>
-</span><span data-line="238">            <span class="n">rjsf_theme</span><span class="o">=</span><span class="n">rjsf_theme</span><span class="p">,</span>
-</span><span data-line="239">        <span class="p">)</span>
-</span><span data-line="240">
-</span><span data-line="241">    <span class="k">return</span> <span class="n">app</span></div>
+</span><span data-line="176"><span class="sd">        &gt;&gt;&gt; # app.run()  # Start the web server</span>
+</span><span data-line="177"><span class="sd">        &gt;&gt;&gt; # (app is a FastAPI app: uvicorn.run(app), or UfApp(...).run())</span>
+</span><span data-line="178">
+</span><span data-line="179"><span class="sd">    Example with customization:</span>
+</span><span data-line="180"><span class="sd">        &gt;&gt;&gt; from uf import mk_rjsf_app, RjsfFieldConfig</span>
+</span><span data-line="181"><span class="sd">        &gt;&gt;&gt;</span>
+</span><span data-line="182"><span class="sd">        &gt;&gt;&gt; def send_email(to: str, subject: str, body: str):</span>
+</span><span data-line="183"><span class="sd">        ...     '''Send an email'''</span>
+</span><span data-line="184"><span class="sd">        ...     pass</span>
+</span><span data-line="185"><span class="sd">        ...</span>
+</span><span data-line="186"><span class="sd">        &gt;&gt;&gt; app = mk_rjsf_app(</span>
+</span><span data-line="187"><span class="sd">        ...     [send_email],</span>
+</span><span data-line="188"><span class="sd">        ...     page_title="Email Sender",</span>
+</span><span data-line="189"><span class="sd">        ...     custom_css="body { background: #f0f0f0; }",</span>
+</span><span data-line="190"><span class="sd">        ... )</span>
+</span><span data-line="191"><span class="sd">    """</span>
+</span><span data-line="192">    <span class="c1"># Name the callables once; the spec store and qh are given the same names</span>
+</span><span data-line="193">    <span class="n">named_funcs</span> <span class="o">=</span> <span class="n">name_funcs</span><span class="p">(</span><span class="n">funcs</span><span class="p">)</span>
+</span><span data-line="194">
+</span><span data-line="195">    <span class="c1"># Create function specification store</span>
+</span><span data-line="196">    <span class="n">function_specs</span> <span class="o">=</span> <span class="n">FunctionSpecStore</span><span class="p">(</span>
+</span><span data-line="197">        <span class="n">named_funcs</span><span class="p">,</span>
+</span><span data-line="198">        <span class="n">rjsf_config</span><span class="o">=</span><span class="n">rjsf_config</span> <span class="ow">or</span> <span class="p">{},</span>
+</span><span data-line="199">        <span class="n">ui_schema_factory</span><span class="o">=</span><span class="n">ui_schema_factory</span><span class="p">,</span>
+</span><span data-line="200">        <span class="n">param_to_prop_type</span><span class="o">=</span><span class="n">param_to_prop_type</span><span class="p">,</span>
+</span><span data-line="201">        <span class="n">validate</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># a function uf can't build a form for fails here, not on a request</span>
+</span><span data-line="202">    <span class="p">)</span>
+</span><span data-line="203">
+</span><span data-line="204">    <span class="c1"># Create HTTP service using qh</span>
+</span><span data-line="205">    <span class="n">qh</span> <span class="o">=</span> <span class="n">import_optional</span><span class="p">(</span><span class="s2">"qh"</span><span class="p">)</span>  <span class="c1"># a qh that fails to import is raised as it is</span>
+</span><span data-line="206">    <span class="k">if</span> <span class="n">qh</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="207">        <span class="k">raise</span> <span class="ne">ImportError</span><span class="p">(</span>
+</span><span data-line="208">            <span class="s2">"qh is required for mk_rjsf_app. Install it with: pip install qh"</span>
+</span><span data-line="209">        <span class="p">)</span>
+</span><span data-line="210">    <span class="n">mk_app</span> <span class="o">=</span> <span class="n">qh</span><span class="o">.</span><span class="n">mk_app</span>
+</span><span data-line="211">
+</span><span data-line="212">    <span class="c1"># qh has no conversion by type of its own, so the served functions do it</span>
+</span><span data-line="213">    <span class="n">registry</span> <span class="o">=</span> <span class="n">get_global_registry</span><span class="p">()</span>
+</span><span data-line="214">    <span class="k">if</span> <span class="n">input_trans</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="215">        <span class="n">input_trans</span> <span class="o">=</span> <span class="n">registry</span><span class="o">.</span><span class="n">mk_input_trans_for_funcs</span><span class="p">(</span><span class="n">named_funcs</span><span class="p">)</span>
+</span><span data-line="216">    <span class="k">if</span> <span class="n">output_trans</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+</span><span data-line="217">        <span class="n">output_trans</span> <span class="o">=</span> <span class="n">_mk_dflt_output_trans</span><span class="p">()</span>
+</span><span data-line="218">
+</span><span data-line="219">    <span class="c1"># Build the qh app with function endpoints</span>
+</span><span data-line="220">    <span class="n">app</span> <span class="o">=</span> <span class="n">mk_app</span><span class="p">(</span>
+</span><span data-line="221">        <span class="p">[</span>
+</span><span data-line="222">            <span class="n">_serve_as</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">input_trans</span><span class="o">=</span><span class="n">input_trans</span><span class="p">,</span> <span class="n">output_trans</span><span class="o">=</span><span class="n">output_trans</span><span class="p">)</span>
+</span><span data-line="223">            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">func</span> <span class="ow">in</span> <span class="n">named_funcs</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+</span><span data-line="224">        <span class="p">],</span>
+</span><span data-line="225">        <span class="n">config</span><span class="o">=</span><span class="n">config</span><span class="p">,</span>
+</span><span data-line="226">        <span class="o">**</span><span class="n">qh_kwargs</span><span class="p">,</span>
+</span><span data-line="227">    <span class="p">)</span>
+</span><span data-line="228">
+</span><span data-line="229">    <span class="c1"># Store function_specs on the app for later access</span>
+</span><span data-line="230">    <span class="n">app</span><span class="o">.</span><span class="n">function_specs</span> <span class="o">=</span> <span class="n">function_specs</span>
+</span><span data-line="231">
+</span><span data-line="232">    <span class="c1"># Add UI routes if requested</span>
+</span><span data-line="233">    <span class="k">if</span> <span class="n">add_ui</span><span class="p">:</span>
+</span><span data-line="234">        <span class="n">add_ui_routes</span><span class="p">(</span>
+</span><span data-line="235">            <span class="n">app</span><span class="p">,</span>
+</span><span data-line="236">            <span class="n">function_specs</span><span class="p">,</span>
+</span><span data-line="237">            <span class="n">page_title</span><span class="o">=</span><span class="n">page_title</span><span class="p">,</span>
+</span><span data-line="238">            <span class="n">custom_css</span><span class="o">=</span><span class="n">custom_css</span><span class="p">,</span>
+</span><span data-line="239">            <span class="n">rjsf_theme</span><span class="o">=</span><span class="n">rjsf_theme</span><span class="p">,</span>
+</span><span data-line="240">        <span class="p">)</span>
+</span><span data-line="241">
+</span><span data-line="242">    <span class="k">return</span> <span class="n">app</span></div>
 
-</span><span data-line="242">
 </span><span data-line="243">
+</span><span data-line="244">
 <div class="viewcode-block" id="UfApp">
 <a class="viewcode-back" href="../../_autosummary/uf.base.html#uf.UfApp">[docs]</a>
-</span><span data-line="244"><span class="k">class</span><span class="w"> </span><span class="nc">UfApp</span><span class="p">:</span>
-</span><span data-line="245"><span class="w">    </span><span class="sd">"""Wrapper class for uf applications.</span>
-</span><span data-line="246">
-</span><span data-line="247"><span class="sd">    Provides a higher-level interface with additional conveniences</span>
-</span><span data-line="248"><span class="sd">    beyond the raw qh app.</span>
-</span><span data-line="249">
-</span><span data-line="250"><span class="sd">    Attributes:</span>
-</span><span data-line="251"><span class="sd">        app: The underlying qh/bottle/fastapi app</span>
-</span><span data-line="252"><span class="sd">        function_specs: FunctionSpecStore for function metadata</span>
-</span><span data-line="253"><span class="sd">        funcs: Dictionary mapping function names to callables</span>
-</span><span data-line="254"><span class="sd">    """</span>
-</span><span data-line="255">
-</span><span data-line="256">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
-</span><span data-line="257">        <span class="bp">self</span><span class="p">,</span>
-</span><span data-line="258">        <span class="n">funcs</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="n">Callable</span><span class="p">],</span> <span class="n">MappingType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">]],</span>
-</span><span data-line="259">        <span class="o">**</span><span class="n">mk_rjsf_app_kwargs</span><span class="p">,</span>
-</span><span data-line="260">    <span class="p">):</span>
-</span><span data-line="261"><span class="w">        </span><span class="sd">"""Initialize UfApp.</span>
-</span><span data-line="262">
-</span><span data-line="263"><span class="sd">        Args:</span>
-</span><span data-line="264"><span class="sd">            funcs: Iterable of callables, or a mapping ``{name: callable}`` (see</span>
-</span><span data-line="265"><span class="sd">                ``mk_rjsf_app``)</span>
-</span><span data-line="266"><span class="sd">            **mk_rjsf_app_kwargs: Arguments passed to mk_rjsf_app</span>
-</span><span data-line="267"><span class="sd">        """</span>
-</span><span data-line="268">        <span class="bp">self</span><span class="o">.</span><span class="n">funcs</span> <span class="o">=</span> <span class="n">name_funcs</span><span class="p">(</span><span class="n">funcs</span><span class="p">)</span>
-</span><span data-line="269">        <span class="bp">self</span><span class="o">.</span><span class="n">app</span> <span class="o">=</span> <span class="n">mk_rjsf_app</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">funcs</span><span class="p">,</span> <span class="o">**</span><span class="n">mk_rjsf_app_kwargs</span><span class="p">)</span>
-</span><span data-line="270">        <span class="bp">self</span><span class="o">.</span><span class="n">function_specs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">function_specs</span>
-</span><span data-line="271">
+</span><span data-line="245"><span class="k">class</span><span class="w"> </span><span class="nc">UfApp</span><span class="p">:</span>
+</span><span data-line="246"><span class="w">    </span><span class="sd">"""Wrapper class for uf applications.</span>
+</span><span data-line="247">
+</span><span data-line="248"><span class="sd">    Provides a higher-level interface with additional conveniences</span>
+</span><span data-line="249"><span class="sd">    beyond the raw qh app.</span>
+</span><span data-line="250">
+</span><span data-line="251"><span class="sd">    Attributes:</span>
+</span><span data-line="252"><span class="sd">        app: The underlying qh/bottle/fastapi app</span>
+</span><span data-line="253"><span class="sd">        function_specs: FunctionSpecStore for function metadata</span>
+</span><span data-line="254"><span class="sd">        funcs: Dictionary mapping function names to callables</span>
+</span><span data-line="255"><span class="sd">    """</span>
+</span><span data-line="256">
+</span><span data-line="257">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+</span><span data-line="258">        <span class="bp">self</span><span class="p">,</span>
+</span><span data-line="259">        <span class="n">funcs</span><span class="p">:</span> <span class="n">Union</span><span class="p">[</span><span class="n">Iterable</span><span class="p">[</span><span class="n">Callable</span><span class="p">],</span> <span class="n">MappingType</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">]],</span>
+</span><span data-line="260">        <span class="o">**</span><span class="n">mk_rjsf_app_kwargs</span><span class="p">,</span>
+</span><span data-line="261">    <span class="p">):</span>
+</span><span data-line="262"><span class="w">        </span><span class="sd">"""Initialize UfApp.</span>
+</span><span data-line="263">
+</span><span data-line="264"><span class="sd">        Args:</span>
+</span><span data-line="265"><span class="sd">            funcs: Iterable of callables, or a mapping ``{name: callable}`` (see</span>
+</span><span data-line="266"><span class="sd">                ``mk_rjsf_app``)</span>
+</span><span data-line="267"><span class="sd">            **mk_rjsf_app_kwargs: Arguments passed to mk_rjsf_app</span>
+</span><span data-line="268"><span class="sd">        """</span>
+</span><span data-line="269">        <span class="bp">self</span><span class="o">.</span><span class="n">funcs</span> <span class="o">=</span> <span class="n">name_funcs</span><span class="p">(</span><span class="n">funcs</span><span class="p">)</span>
+</span><span data-line="270">        <span class="bp">self</span><span class="o">.</span><span class="n">app</span> <span class="o">=</span> <span class="n">mk_rjsf_app</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">funcs</span><span class="p">,</span> <span class="o">**</span><span class="n">mk_rjsf_app_kwargs</span><span class="p">)</span>
+</span><span data-line="271">        <span class="bp">self</span><span class="o">.</span><span class="n">function_specs</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">function_specs</span>
+</span><span data-line="272">
 <div class="viewcode-block" id="UfApp.run">
 <a class="viewcode-back" href="../../_autosummary/uf.base.html#uf.UfApp.run">[docs]</a>
-</span><span data-line="272">    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"localhost"</span><span class="p">,</span> <span class="n">port</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8080</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
-</span><span data-line="273"><span class="w">        </span><span class="sd">"""Run the web application.</span>
-</span><span data-line="274">
-</span><span data-line="275"><span class="sd">        Args:</span>
-</span><span data-line="276"><span class="sd">            host: Host to bind to</span>
-</span><span data-line="277"><span class="sd">            port: Port to listen on</span>
-</span><span data-line="278"><span class="sd">            **kwargs: Additional arguments passed to ``uvicorn.run`` (or to the</span>
-</span><span data-line="279"><span class="sd">                ``run`` method of an app that has one)</span>
-</span><span data-line="280"><span class="sd">        """</span>
-</span><span data-line="281">        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="p">,</span> <span class="s2">"run"</span><span class="p">):</span>  <span class="c1"># e.g. a Bottle app</span>
-</span><span data-line="282">            <span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">port</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-</span><span data-line="283">        <span class="k">else</span><span class="p">:</span>
-</span><span data-line="284">            <span class="kn">import</span><span class="w"> </span><span class="nn">uvicorn</span>  <span class="c1"># (a dependency of qh)</span>
-</span><span data-line="285">
-</span><span data-line="286">            <span class="n">uvicorn</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">port</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+</span><span data-line="273">    <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">host</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"localhost"</span><span class="p">,</span> <span class="n">port</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8080</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+</span><span data-line="274"><span class="w">        </span><span class="sd">"""Run the web application.</span>
+</span><span data-line="275">
+</span><span data-line="276"><span class="sd">        Args:</span>
+</span><span data-line="277"><span class="sd">            host: Host to bind to</span>
+</span><span data-line="278"><span class="sd">            port: Port to listen on</span>
+</span><span data-line="279"><span class="sd">            **kwargs: Additional arguments passed to ``uvicorn.run`` (or to the</span>
+</span><span data-line="280"><span class="sd">                ``run`` method of an app that has one)</span>
+</span><span data-line="281"><span class="sd">        """</span>
+</span><span data-line="282">        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="p">,</span> <span class="s2">"run"</span><span class="p">):</span>  <span class="c1"># e.g. a Bottle app</span>
+</span><span data-line="283">            <span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">port</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+</span><span data-line="284">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="285">            <span class="kn">import</span><span class="w"> </span><span class="nn">uvicorn</span>  <span class="c1"># (a dependency of qh)</span>
+</span><span data-line="286">
+</span><span data-line="287">            <span class="n">uvicorn</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">port</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
-</span><span data-line="287">
+</span><span data-line="288">
 <div class="viewcode-block" id="UfApp.call">
 <a class="viewcode-back" href="../../_autosummary/uf.base.html#uf.UfApp.call">[docs]</a>
-</span><span data-line="288">    <span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-</span><span data-line="289"><span class="w">        </span><span class="sd">"""Call a function directly by name.</span>
-</span><span data-line="290">
-</span><span data-line="291"><span class="sd">        Args:</span>
-</span><span data-line="292"><span class="sd">            func_name: Name of the function to call</span>
-</span><span data-line="293"><span class="sd">            **kwargs: Arguments to pass to the function</span>
-</span><span data-line="294">
-</span><span data-line="295"><span class="sd">        Returns:</span>
-</span><span data-line="296"><span class="sd">            Result of the function call</span>
-</span><span data-line="297">
-</span><span data-line="298"><span class="sd">        Raises:</span>
-</span><span data-line="299"><span class="sd">            KeyError: If function name not found</span>
-</span><span data-line="300"><span class="sd">        """</span>
-</span><span data-line="301">        <span class="k">if</span> <span class="n">func_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">funcs</span><span class="p">:</span>
-</span><span data-line="302">            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Function '</span><span class="si">{</span><span class="n">func_name</span><span class="si">}</span><span class="s2">' not found"</span><span class="p">)</span>
-</span><span data-line="303">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">funcs</span><span class="p">[</span><span class="n">func_name</span><span class="p">](</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+</span><span data-line="289">    <span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+</span><span data-line="290"><span class="w">        </span><span class="sd">"""Call a function directly by name.</span>
+</span><span data-line="291">
+</span><span data-line="292"><span class="sd">        Args:</span>
+</span><span data-line="293"><span class="sd">            func_name: Name of the function to call</span>
+</span><span data-line="294"><span class="sd">            **kwargs: Arguments to pass to the function</span>
+</span><span data-line="295">
+</span><span data-line="296"><span class="sd">        Returns:</span>
+</span><span data-line="297"><span class="sd">            Result of the function call</span>
+</span><span data-line="298">
+</span><span data-line="299"><span class="sd">        Raises:</span>
+</span><span data-line="300"><span class="sd">            KeyError: If function name not found</span>
+</span><span data-line="301"><span class="sd">        """</span>
+</span><span data-line="302">        <span class="k">if</span> <span class="n">func_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">funcs</span><span class="p">:</span>
+</span><span data-line="303">            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Function '</span><span class="si">{</span><span class="n">func_name</span><span class="si">}</span><span class="s2">' not found"</span><span class="p">)</span>
+</span><span data-line="304">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">funcs</span><span class="p">[</span><span class="n">func_name</span><span class="p">](</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
-</span><span data-line="304">
+</span><span data-line="305">
 <div class="viewcode-block" id="UfApp.get_spec">
 <a class="viewcode-back" href="../../_autosummary/uf.base.html#uf.UfApp.get_spec">[docs]</a>
-</span><span data-line="305">    <span class="k">def</span><span class="w"> </span><span class="nf">get_spec</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-</span><span data-line="306"><span class="w">        </span><span class="sd">"""Get RJSF specification for a function.</span>
-</span><span data-line="307">
-</span><span data-line="308"><span class="sd">        Args:</span>
-</span><span data-line="309"><span class="sd">            func_name: Name of the function</span>
-</span><span data-line="310">
-</span><span data-line="311"><span class="sd">        Returns:</span>
-</span><span data-line="312"><span class="sd">            Dictionary with schema and uiSchema</span>
-</span><span data-line="313">
-</span><span data-line="314"><span class="sd">        Raises:</span>
-</span><span data-line="315"><span class="sd">            KeyError: If function name not found</span>
-</span><span data-line="316"><span class="sd">        """</span>
-</span><span data-line="317">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">function_specs</span><span class="p">[</span><span class="n">func_name</span><span class="p">]</span></div>
+</span><span data-line="306">    <span class="k">def</span><span class="w"> </span><span class="nf">get_spec</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+</span><span data-line="307"><span class="w">        </span><span class="sd">"""Get RJSF specification for a function.</span>
+</span><span data-line="308">
+</span><span data-line="309"><span class="sd">        Args:</span>
+</span><span data-line="310"><span class="sd">            func_name: Name of the function</span>
+</span><span data-line="311">
+</span><span data-line="312"><span class="sd">        Returns:</span>
+</span><span data-line="313"><span class="sd">            Dictionary with schema and uiSchema</span>
+</span><span data-line="314">
+</span><span data-line="315"><span class="sd">        Raises:</span>
+</span><span data-line="316"><span class="sd">            KeyError: If function name not found</span>
+</span><span data-line="317"><span class="sd">        """</span>
+</span><span data-line="318">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">function_specs</span><span class="p">[</span><span class="n">func_name</span><span class="p">]</span></div>
 
-</span><span data-line="318">
+</span><span data-line="319">
 <div class="viewcode-block" id="UfApp.list_functions">
 <a class="viewcode-back" href="../../_autosummary/uf.base.html#uf.UfApp.list_functions">[docs]</a>
-</span><span data-line="319">    <span class="k">def</span><span class="w"> </span><span class="nf">list_functions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-</span><span data-line="320"><span class="w">        </span><span class="sd">"""Get list of all function names.</span>
-</span><span data-line="321">
-</span><span data-line="322"><span class="sd">        Returns:</span>
-</span><span data-line="323"><span class="sd">            List of function name strings</span>
-</span><span data-line="324"><span class="sd">        """</span>
-</span><span data-line="325">        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">funcs</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></div>
+</span><span data-line="320">    <span class="k">def</span><span class="w"> </span><span class="nf">list_functions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span data-line="321"><span class="w">        </span><span class="sd">"""Get list of all function names.</span>
+</span><span data-line="322">
+</span><span data-line="323"><span class="sd">        Returns:</span>
+</span><span data-line="324"><span class="sd">            List of function name strings</span>
+</span><span data-line="325"><span class="sd">        """</span>
+</span><span data-line="326">        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">funcs</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></div>
 
-</span><span data-line="326">
-</span><span data-line="327">    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span data-line="328"><span class="w">        </span><span class="sd">"""String representation of UfApp."""</span>
-</span><span data-line="329">        <span class="n">func_names</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">list_functions</span><span class="p">())</span>
-</span><span data-line="330">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"UfApp(</span><span class="si">{</span><span class="n">func_names</span><span class="si">}</span><span class="s2">)"</span></div>
+</span><span data-line="327">
+</span><span data-line="328">    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="329"><span class="w">        </span><span class="sd">"""String representation of UfApp."""</span>
+</span><span data-line="330">        <span class="n">func_names</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">list_functions</span><span class="p">())</span>
+</span><span data-line="331">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"UfApp(</span><span class="si">{</span><span class="n">func_names</span><span class="si">}</span><span class="s2">)"</span></div>
 
 </span></pre></div>
         </article><button class="back-to-top" type="button">
@@ -507,7 +508,7 @@ data-aria-dark="Switch to auto color mode">
     </div>
   </div>
 </footer>
-      <script src="../../_static/documentation_options.js?v=b3d22ae5"></script>
+      <script src="../../_static/documentation_options.js?v=842aa08f"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>

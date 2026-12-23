@@ -5,7 +5,7 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-12-23 17:39 UTC** from commit <a href="https://github.com/i2mint/uf/commit/96177b9486f69757a9636a060abf26af09825a6d"><code>96177b9</code></a> on branch <code>master</code>, for **uf 0.1.21** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-23 18:31 UTC** from commit <a href="https://github.com/i2mint/uf/commit/6c274101231e22cfdc525173311952df9467f42c"><code>6c27410</code></a> on branch <code>master</code>, for **uf 0.1.22** (from <code>pyproject.toml</code>).
 
 :::{note}
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -15,9 +15,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/uf/commit/96177b9486f69757a9636a060abf26af09825a6d"><code>96177b9486f69757a9636a060abf26af09825a6d</code></a> |
+| Commit | <a href="https://github.com/i2mint/uf/commit/6c274101231e22cfdc525173311952df9467f42c"><code>6c274101231e22cfdc525173311952df9467f42c</code></a> |
 | Branch | <code>master</code> |
-| Tags at this commit | <code>0.1.21</code> |
+| Tags at this commit | <code>0.1.22</code> |
 | Working tree | clean |
 | Remote | <code>https://github.com/i2mint/uf</code> |
 
@@ -26,9 +26,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 | | |
 |---|---|
 | Repository | <code>i2mint/uf</code> |
-| Run | <a href="https://github.com/i2mint/uf/actions/runs/51396437800">51396437800</a> |
+| Run | <a href="https://github.com/i2mint/uf/actions/runs/51407082696">51407082696</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>c91dad89d8fc321a4d800d0daf246b65c0006eab</code> (in the history of the built commit) |
+| Event commit | <code>33f38c6dfe1c86ae281d732e141070f2262f9046</code> (in the history of the built commit) |
 
 ## Tools
 
@@ -53,13 +53,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/uf/0.1.21/">0.1.21</a>, the same as the documented version.
+Latest release: <a href="https://pypi.org/project/uf/0.1.22/">0.1.22</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/uf && cd uf
-git checkout 96177b9486f69757a9636a060abf26af09825a6d
+git checkout 6c274101231e22cfdc525173311952df9467f42c
 pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

@@ -1,4 +1,4 @@
-> built 2026-12-23 17:39 UTC from 96177b9 (master) · uf 0.1.21. Details: build_info.json
+> built 2026-12-23 18:31 UTC from 6c27410 (master) · uf 0.1.22. Details: build_info.json
 
 # index.html.md
 
@@ -776,7 +776,8 @@ Basic usage:
 ...     return x + y
 >>>
 >>> app = mk_rjsf_app([add])
->>> # uvicorn.run(app)  # Start the web server (or use UfApp(...).run())
+>>> # app.run()  # Start the web server
+>>> # (app is a FastAPI app: uvicorn.run(app), or UfApp(...).run())
 ```
 
 The main entry points are:
@@ -4305,7 +4306,8 @@ web interface for your functions.
 ...     return f"Hello, {name}!"
 ...
 >>> app = mk_rjsf_app([add, greet])
->>> # uvicorn.run(app)  # Start the web server (or use UfApp(...).run())
+>>> # app.run()  # Start the web server
+>>> # (app is a FastAPI app: uvicorn.run(app), or UfApp(...).run())
 ```
 
 Example with customization:
@@ -5597,7 +5599,8 @@ web interface for your functions.
 ...     return f"Hello, {name}!"
 ...
 >>> app = mk_rjsf_app([add, greet])
->>> # uvicorn.run(app)  # Start the web server (or use UfApp(...).run())
+>>> # app.run()  # Start the web server
+>>> # (app is a FastAPI app: uvicorn.run(app), or UfApp(...).run())
 ```
 
 Example with customization:
@@ -9510,7 +9513,7 @@ Decorator to add webhooks to a function.
 
 # About this build
 
-This documentation was built on **2026-12-23 17:39 UTC** from commit 96177b9 on branch master, for **uf 0.1.21** (from pyproject.toml).
+This documentation was built on **2026-12-23 18:31 UTC** from commit 6c27410 on branch master, for **uf 0.1.22** (from pyproject.toml).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -9519,9 +9522,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 96177b9486f69757a9636a060abf26af09825a6d |
+| Commit              | 6c274101231e22cfdc525173311952df9467f42c |
 | Branch              | master                                   |
-| Tags at this commit | 0.1.21                                   |
+| Tags at this commit | 0.1.22                                   |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/i2mint/uf             |
 
@@ -9530,9 +9533,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/uf                                                                     |
-| Run          | 51396437800                                                                   |
+| Run          | 51407082696                                                                   |
 | Ref          | refs/heads/master                                                             |
-| Event commit | c91dad89d8fc321a4d800d0daf246b65c0006eab (in the history of the built commit) |
+| Event commit | 33f38c6dfe1c86ae281d732e141070f2262f9046 (in the history of the built commit) |
 
 ## Tools
 
@@ -9557,13 +9560,13 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.1.21, the same as the documented version.
+Latest release: 0.1.22, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/uf && cd uf
-git checkout 96177b9486f69757a9636a060abf26af09825a6d
+git checkout 6c274101231e22cfdc525173311952df9467f42c
 pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```

@@ -27,7 +27,7 @@
 - [uf.themes](_autosummary/uf.themes.html.md): Theme and styling support for uf.
 - [uf.trans](_autosummary/uf.trans.html.md): Input transformation integration for uf.
 - [uf.webhooks](_autosummary/uf.webhooks.html.md): Webhook support for uf.
-- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 17:39 UTC from commit 96177b9 on branch master, for uf 0....
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 18:31 UTC from commit 6c27410 on branch master, for uf 0....
 
 ## Optional
 

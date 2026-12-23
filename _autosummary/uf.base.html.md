@@ -135,7 +135,8 @@ web interface for your functions.
 ...     return f"Hello, {name}!"
 ...
 >>> app = mk_rjsf_app([add, greet])
->>> # uvicorn.run(app)  # Start the web server (or use UfApp(...).run())
+>>> # app.run()  # Start the web server
+>>> # (app is a FastAPI app: uvicorn.run(app), or UfApp(...).run())
 ```
 
 Example with customization:
