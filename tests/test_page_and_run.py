@@ -27,14 +27,25 @@ def test_the_page_imports_pinned_modules_only():
     for url in urls:
         assert re.match(r"https://esm\.sh/(@rjsf/)?[\w-]+@\d+\.\d+\.\d+\b", url), url
     # two copies of react on one page break its hooks
-    assert set(re.findall(r"\breact@([\d.]+)", " ".join(urls))) == {"18.3.1"}
+    react, *others = urls
+    assert react.endswith("/react@18.3.1")
+    assert all("deps=react@18.3.1," in url for url in others)
 
 
-def test_names_and_descriptions_are_escaped_in_the_page():
+def test_what_functions_say_is_text_in_the_page():
     specs = {"it's": {"description": "a <b> & c"}}
-    html = generate_index_html(specs)
+    html = generate_index_html(specs, page_title="R & D")
     assert 'data-name="it&#x27;s"' in html
     assert "a &lt;b&gt; &amp; c" in html
+    assert "<h1>R &amp; D</h1>" in html
+    assert "innerHTML" not in html  # (results come through the script)
+
+
+def test_the_page_calls_the_api_beside_it_unless_told_where():
+    html = generate_index_html({})
+    assert "fetch(`api/functions/${" in html and "fetch(`${" in html
+    html = generate_index_html({}, base_url="/v1")
+    assert "fetch(`/v1/api/functions/${" in html and "fetch(`/v1/${" in html
 
 
 def test_run_serves_the_app_with_uvicorn(monkeypatch):

@@ -124,6 +124,10 @@ body {
     border-color: var(--color-border);
 }
 
+#result pre {
+    background-color: var(--color-background);
+}
+
 #result {
     background-color: var(--color-surface);
     border-color: var(--color-border);

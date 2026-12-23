@@ -8,9 +8,13 @@ from html import escape
 from typing import Optional
 from collections.abc import Mapping
 
-# What the page imports: ES modules at fixed versions, each with its dependencies
-# bundled, that share one copy of react and of @rjsf/utils.
-_SHARED = "deps=react@18.3.1,react-dom@18.3.1,@rjsf/utils@5.24.13"
+# What the page imports: ES modules at fixed versions, that share one copy of react
+# (two of them break its hooks), of @rjsf/utils and of the packages these load.
+_SHARED = (
+    "deps=react@18.3.1,react-dom@18.3.1,@rjsf/utils@5.24.13,lodash-es@4.17.21,"
+    "lodash@4.17.21,scheduler@0.23.2,react-is@18.3.1,jsonpointer@5.0.1,"
+    "json-schema-merge-allof@0.8.1"
+)
 _JS_MODULES = {
     "react": "https://esm.sh/react@18.3.1",
     "react-dom": f"https://esm.sh/react-dom@18.3.1/client?{_SHARED}",
@@ -40,7 +44,7 @@ def generate_index_html(
         page_title: Title for the HTML page
         custom_css: Optional custom CSS to inject
         rjsf_theme: RJSF theme to use ('default', 'material-ui', 'semantic-ui')
-        base_url: Base URL for API endpoints
+        base_url: Base URL for API endpoints (default: where the page is)
 
     Returns:
         Complete HTML string for the web interface
@@ -67,6 +71,9 @@ def generate_index_html(
     )
 
     custom_styles = custom_css or ""
+    page_title = escape(page_title)
+    # without a base_url, relative to the page: the app may be mounted under a path
+    api_root = f"{base_url}/" if base_url else ""
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -274,6 +281,7 @@ def generate_index_html(
         const root = createRoot(document.getElementById('form-container'));
         const resultDiv = document.getElementById('result');
         const loadingDiv = document.getElementById('loading');
+        let currentFunction = null;
 
         function showResult(className, title, data) {{
             const text = data instanceof Error ? String(data) : JSON.stringify(data, null, 2);
@@ -289,7 +297,7 @@ def generate_index_html(
             const [loading, setLoading] = useState(true);
 
             useEffect(() => {{
-                fetch(`{base_url}/api/functions/${{encodeURIComponent(funcName)}}/spec`)
+                fetch(`{api_root}api/functions/${{encodeURIComponent(funcName)}}/spec`)
                     .then(res => res.json())
                     .then(setSpec)
                     .catch(err => console.error('Error loading spec:', err))
@@ -300,7 +308,7 @@ def generate_index_html(
                 resultDiv.style.display = 'none';
                 loadingDiv.classList.add('active');
 
-                fetch(`{base_url}/${{encodeURIComponent(funcName)}}`, {{
+                fetch(`{api_root}${{encodeURIComponent(funcName)}}`, {{
                     method: 'POST',
                     headers: {{ 'Content-Type': 'application/json' }},
                     body: JSON.stringify(formData)
@@ -311,8 +319,11 @@ def generate_index_html(
                     }}
                     return res.json();
                 }})
-                .then(data => showResult('success', 'Result', data))
-                .catch(err => showResult('error', 'Error', err));
+                .then(data => ['success', 'Result', data], err => ['error', 'Error', err])
+                .then(result => {{
+                    // an answer that comes after another function was picked is not shown
+                    if (funcName === currentFunction) showResult(...result);
+                }});
             }};
 
             if (loading) {{
@@ -340,9 +351,12 @@ def generate_index_html(
         items.forEach(item => item.addEventListener('click', () => {{
             items.forEach(other => other.classList.toggle('active', other === item));
             resultDiv.style.display = 'none';
+            loadingDiv.classList.remove('active');
+            currentFunction = item.dataset.name;
             // (the key gives each function a form of its own)
-            const funcName = item.dataset.name;
-            root.render(React.createElement(FunctionForm, {{ funcName, key: funcName }}));
+            root.render(React.createElement(
+                FunctionForm, {{ funcName: currentFunction, key: currentFunction }}
+            ));
         }}));
     </script>
 </body>
