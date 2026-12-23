@@ -1,34 +1,36 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T16:32:20.721337Z
-commit_sha,481d5d1dcacee228ed7cefc2492abfc3ea247588
-commit_message,Merge 327a320484773d74a4ba3cce0a52691d398613f8 into 7b38b8d0a741af1153b9625a2af05d79abbb83af
+timestamp,2026-12-23T16:40:16.126638Z
+commit_sha,a7598515073ae3acdc11af57c63cfbc67017d913
+commit_message,"The page works under a path, pins what its modules load, and drops late answers
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 python_version,3.10
 metrics.umpyre_stats.num_functions,389
 metrics.umpyre_stats.num_classes,56
-metrics.umpyre_stats.total_lines,8890
-metrics.umpyre_stats.empty_lines,1774
-metrics.umpyre_stats.comment_lines,242
+metrics.umpyre_stats.total_lines,8908
+metrics.umpyre_stats.empty_lines,1775
+metrics.umpyre_stats.comment_lines,244
 metrics.umpyre_stats.docs_lines,2897
-metrics.umpyre_stats.function_lines,7321
-metrics.umpyre_stats.empty_lines_ratio,0.19955005624296962
-metrics.umpyre_stats.comment_lines_ratio,0.027221597300337456
-metrics.umpyre_stats.function_lines_ratio,0.8235095613048369
-metrics.umpyre_stats.mean_lines_per_function,18.82005141388175
+metrics.umpyre_stats.function_lines,7331
+metrics.umpyre_stats.empty_lines_ratio,0.19925909295015717
+metrics.umpyre_stats.comment_lines_ratio,0.027391109115401886
+metrics.umpyre_stats.function_lines_ratio,0.822968118545128
+metrics.umpyre_stats.mean_lines_per_function,18.845758354755784
 metrics.umpyre_stats.files_analyzed,22
 metrics.umpyre_stats.pypi_version,0.1.19
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-10-20T10:48:48Z
+metrics.workflow_status.last_success_timestamp,2026-12-23T16:32:27Z
 metrics.workflow_status.recent_failure_count,2
-metrics.workflow_status.run_url,https://github.com/i2mint/uf/actions/runs/39410508321
+metrics.workflow_status.run_url,https://github.com/i2mint/uf/actions/runs/51382536061
 metrics.workflow_status.total_runs_analyzed,10
-metrics.wily.cyclomatic_avg,2.387719298245614
-metrics.wily.maintainability_index,62.15397709376825
-metrics.wily.total_loc,11526
+metrics.wily.cyclomatic_avg,2.3957968476357268
+metrics.wily.maintainability_index,62.07769432385059
+metrics.wily.total_loc,11555
 metrics.wily.files_analyzed,33
 metrics.coverage.line_coverage,0.0
 metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.2256622314453125
+collection_duration_seconds,1.451287031173706
