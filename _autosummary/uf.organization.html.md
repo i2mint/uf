@@ -86,7 +86,7 @@ Whether the group starts collapsed in UI
 ['add', 'subtract']
 ```
 
-#### add_function(func, , name=None)
+#### add_function(func, `*`, name=None)
 
 Add a function to this group.
 
@@ -187,7 +187,7 @@ Get all groups, sorted by order.
 * **Returns:**
   List of FunctionGroup objects sorted by order
 
-#### group(name, funcs=None, , description='', icon=None, order=0, collapsed=False)
+#### group(name, funcs=None, `*`, description='', icon=None, order=0, collapsed=False)
 
 Create and add a function group.
 

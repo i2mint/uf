@@ -254,7 +254,7 @@ separately.
 ...     pass
 ```
 
-### uf.decorators.requires_auth(, roles=None, permissions=None)
+### uf.decorators.requires_auth(`*`, roles=None, permissions=None)
 
 Decorator to mark a function as requiring authentication.
 
@@ -275,7 +275,7 @@ separately in the application layer.
 ...     pass
 ```
 
-### uf.decorators.ui_config(, title=None, description=None, group=None, fields=None, hidden=False, icon=None, order=None)
+### uf.decorators.ui_config(`*`, title=None, description=None, group=None, fields=None, hidden=False, icon=None, order=None)
 
 Decorator to add UI configuration to functions.
 

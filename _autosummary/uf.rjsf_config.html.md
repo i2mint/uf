@@ -19,7 +19,7 @@ and validation rules.
 | [`RjsfConfigBuilder`](#uf.rjsf_config.RjsfConfigBuilder)()                                 | Builder for RJSF configurations with sensible defaults. |
 | [`RjsfFieldConfig`](#uf.rjsf_config.RjsfFieldConfig)([widget, ui_options, ...])          | Configuration for individual form fields.               |
 
-### *class* uf.rjsf_config.ConditionalFieldConfig(field_name, , condition, then_schema=None, else_schema=None)
+### *class* uf.rjsf_config.ConditionalFieldConfig(field_name, `*`, condition, then_schema=None, else_schema=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 

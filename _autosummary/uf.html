@@ -539,7 +539,7 @@ following the “convention over configuration” philosophy.</p>
 </span><span data-line="5"><span class="gp">... </span>    <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="n">y</span>
 </span><span data-line="6"><span class="gp">&gt;&gt;&gt;</span>
 </span><span data-line="7"><span class="gp">&gt;&gt;&gt; </span><span class="n">app</span> <span class="o">=</span> <span class="n">mk_rjsf_app</span><span class="p">([</span><span class="n">add</span><span class="p">])</span>
-</span><span data-line="8"><span class="gp">&gt;&gt;&gt; </span><span class="c1"># app.run()  # Start the web server</span>
+</span><span data-line="8"><span class="gp">&gt;&gt;&gt; </span><span class="c1"># uvicorn.run(app)  # Start the web server (or use UfApp(...).run())</span>
 </span></pre></div>
 </div>
 <p>The main entry points are:</p>
@@ -4156,7 +4156,8 @@ beyond the raw qh app.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>host</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></span>) – Host to bind to</p></li>
 <li><p><strong>port</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">int</span></code></a></span>) – Port to listen on</p></li>
-<li><p><strong>**kwargs</strong> – Additional arguments passed to app.run()</p></li>
+<li><p><strong>**kwargs</strong> – Additional arguments passed to <code class="docutils literal notranslate"><span class="pre">uvicorn.run</span></code> (or to the
+<code class="docutils literal notranslate"><span class="pre">run</span></code> method of an app that has one)</p></li>
 </ul>
 </dd>
 </dl>
@@ -5620,7 +5621,7 @@ key of the form spec</p></li>
 </span><span data-line="7"><span class="gp">... </span>    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!"</span>
 </span><span data-line="8"><span class="gp">...</span>
 </span><span data-line="9"><span class="gp">&gt;&gt;&gt; </span><span class="n">app</span> <span class="o">=</span> <span class="n">mk_rjsf_app</span><span class="p">([</span><span class="n">add</span><span class="p">,</span> <span class="n">greet</span><span class="p">])</span>
-</span><span data-line="10"><span class="gp">&gt;&gt;&gt; </span><span class="c1"># app.run()  # Start the web server</span>
+</span><span data-line="10"><span class="gp">&gt;&gt;&gt; </span><span class="c1"># uvicorn.run(app)  # Start the web server (or use UfApp(...).run())</span>
 </span></pre></div>
 </div>
 <p>Example with customization:</p>
@@ -6145,7 +6146,7 @@ the function, and converts Pydantic outputs back to dicts.</p>
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=3d116926"></script>
+      <script src="../_static/documentation_options.js?v=17aaaefc"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

@@ -23,7 +23,7 @@ Generate a simple error page.
 * **Returns:**
   HTML string for error page
 
-### uf.templates.generate_index_html(function_specs, , page_title='Function Interface', custom_css=None, rjsf_theme='default', base_url='')
+### uf.templates.generate_index_html(function_specs, `*`, page_title='Function Interface', custom_css=None, rjsf_theme='default', base_url='')
 
 Generate HTML page with RJSF forms for functions.
 
@@ -39,7 +39,7 @@ Creates a single-page application with:
   * **page_title** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Title for the HTML page
   * **custom_css** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Optional custom CSS to inject
   * **rjsf_theme** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – RJSF theme to use (‘default’, ‘material-ui’, ‘semantic-ui’)
-  * **base_url** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Base URL for API endpoints
+  * **base_url** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Base URL for API endpoints (default: where the page is)
 * **Return type:**
   [`str`](https://docs.python.org/3/builtins/stdtypes.html#str)
 * **Returns:**

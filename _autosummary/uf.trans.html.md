@@ -134,7 +134,7 @@ Create output transformation for qh.
 >>> # pass it as ``mk_rjsf_app([my_func], output_trans=output_trans)``
 ```
 
-#### register_type(py_type, , to_json=None, from_json=None, ui_widget=None, ui_config=None, json_schema_type=None, json_schema_format=None)
+#### register_type(py_type, `*`, to_json=None, from_json=None, ui_widget=None, ui_config=None, json_schema_type=None, json_schema_format=None)
 
 Register a type with both qh and UI configuration.
 

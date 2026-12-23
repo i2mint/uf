@@ -12,7 +12,7 @@ off. `import_optional` tolerates only the absence of the named package itself.
 | [`import_optional`](#uf.optional.import_optional)(module_name, \*[, absent])   | Return the imported module, or `None` if the optional package is not installed.   |
 |-----------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------|
 
-### uf.optional.import_optional(module_name, , absent=None)
+### uf.optional.import_optional(module_name, `*`, absent=None)
 
 Return the imported module, or `None` if the optional package is not installed.
 

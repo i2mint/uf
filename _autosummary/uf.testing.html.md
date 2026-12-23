@@ -179,7 +179,7 @@ running a web server.
 30
 ```
 
-#### call_function(func_name, params, , expect_success=True)
+#### call_function(func_name, params, `*`, expect_success=True)
 
 Call a function with the given parameters.
 
@@ -292,7 +292,7 @@ Context manager to mock a function’s response.
 {'name': 'Test'}
 ```
 
-### uf.testing.test_ui_function(func, test_inputs, , expected_output=None, expected_exception=None)
+### uf.testing.test_ui_function(func, test_inputs, `*`, expected_output=None, expected_exception=None)
 
 Test a function with form-like input.
 

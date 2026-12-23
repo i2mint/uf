@@ -5,21 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-10-20 10:47 UTC** from commit <a href="https://github.com/i2mint/uf/commit/7b38b8d0a741af1153b9625a2af05d79abbb83af"><code>7b38b8d</code></a> on branch <code>master</code>, for **uf 0.1.19** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-23 16:58 UTC** from commit <a href="https://github.com/i2mint/uf/commit/bd8e01625efdff016897ab4c174a757b2b39a7e2"><code>bd8e016</code></a> on branch <code>master</code>, for **uf 0.1.20** (from <code>pyproject.toml</code>).
 
-:::{warning}
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.19) is ahead of the latest release on PyPI (0.1.18): these docs describe unreleased code.
+:::{note}
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/uf/commit/7b38b8d0a741af1153b9625a2af05d79abbb83af"><code>7b38b8d0a741af1153b9625a2af05d79abbb83af</code></a> |
+| Commit | <a href="https://github.com/i2mint/uf/commit/bd8e01625efdff016897ab4c174a757b2b39a7e2"><code>bd8e01625efdff016897ab4c174a757b2b39a7e2</code></a> |
 | Branch | <code>master</code> |
-| Tags at this commit | <code>0.1.19</code> |
+| Tags at this commit | <code>0.1.20</code> |
 | Working tree | clean |
 | Remote | <code>https://github.com/i2mint/uf</code> |
 
@@ -28,18 +26,18 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>i2mint/uf</code> |
-| Run | <a href="https://github.com/i2mint/uf/actions/runs/39410233346">39410233346</a> |
+| Run | <a href="https://github.com/i2mint/uf/actions/runs/51387683615">51387683615</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>055bd2cfc73e2940b858d9cf51ab52164b409b33</code> (in the history of the built commit) |
+| Event commit | <code>5cb6d1115e16d3569538781dda924a6ff31cd6ab</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.19 |
+| epythet | 0.2.31 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
-| Python | 3.12.15 |
+| Python | 3.12.16 |
 
 ## Configuration as resolved
 
@@ -55,14 +53,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/uf/0.1.18/">0.1.18</a>, older than the documented version (0.1.19).
+Latest release: <a href="https://pypi.org/project/uf/0.1.20/">0.1.20</a>, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/uf && cd uf
-git checkout 7b38b8d0a741af1153b9625a2af05d79abbb83af
-pip install "epythet==0.2.19"
+git checkout bd8e01625efdff016897ab4c174a757b2b39a7e2
+pip install "epythet==0.2.31"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

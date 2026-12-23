@@ -11,7 +11,7 @@ spec retrieval, and the main HTML interface.
 |--------------------------------------------------------------------------------------------------|------------------------------------------|
 | [`create_function_handler`](#uf.routes.create_function_handler)(func, func_name)        | Create a request handler for a function. |
 
-### uf.routes.add_ui_routes(app, function_specs, , page_title='Function Interface', custom_css=None, rjsf_theme='default')
+### uf.routes.add_ui_routes(app, function_specs, `*`, page_title='Function Interface', custom_css=None, rjsf_theme='default')
 
 Add UI routes to a qh app.
 

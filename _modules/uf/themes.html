@@ -264,314 +264,318 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="124"><span class="s2">    border-color: var(--color-border);</span>
 </span><span data-line="125"><span class="s2">}</span>
 </span><span data-line="126">
-</span><span data-line="127"><span class="s2">#result {</span>
-</span><span data-line="128"><span class="s2">    background-color: var(--color-surface);</span>
-</span><span data-line="129"><span class="s2">    border-color: var(--color-border);</span>
-</span><span data-line="130"><span class="s2">}</span>
-</span><span data-line="131">
-</span><span data-line="132"><span class="s2">#result.success {</span>
-</span><span data-line="133"><span class="s2">    background-color: rgba(102, 187, 106, 0.1);</span>
-</span><span data-line="134"><span class="s2">    border-color: var(--color-success);</span>
-</span><span data-line="135"><span class="s2">}</span>
-</span><span data-line="136">
-</span><span data-line="137"><span class="s2">#result.error {</span>
-</span><span data-line="138"><span class="s2">    background-color: rgba(239, 83, 80, 0.1);</span>
-</span><span data-line="139"><span class="s2">    border-color: var(--color-error);</span>
-</span><span data-line="140"><span class="s2">}</span>
-</span><span data-line="141">
-</span><span data-line="142"><span class="s2">input, textarea, select {</span>
-</span><span data-line="143"><span class="s2">    background-color: var(--color-background);</span>
-</span><span data-line="144"><span class="s2">    border-color: var(--color-border);</span>
-</span><span data-line="145"><span class="s2">    color: var(--color-text);</span>
-</span><span data-line="146"><span class="s2">}</span>
-</span><span data-line="147">
-</span><span data-line="148"><span class="s2">button[type="submit"] {</span>
-</span><span data-line="149"><span class="s2">    background-color: var(--color-primary);</span>
+</span><span data-line="127"><span class="s2">#result pre {</span>
+</span><span data-line="128"><span class="s2">    background-color: var(--color-background);</span>
+</span><span data-line="129"><span class="s2">}</span>
+</span><span data-line="130">
+</span><span data-line="131"><span class="s2">#result {</span>
+</span><span data-line="132"><span class="s2">    background-color: var(--color-surface);</span>
+</span><span data-line="133"><span class="s2">    border-color: var(--color-border);</span>
+</span><span data-line="134"><span class="s2">}</span>
+</span><span data-line="135">
+</span><span data-line="136"><span class="s2">#result.success {</span>
+</span><span data-line="137"><span class="s2">    background-color: rgba(102, 187, 106, 0.1);</span>
+</span><span data-line="138"><span class="s2">    border-color: var(--color-success);</span>
+</span><span data-line="139"><span class="s2">}</span>
+</span><span data-line="140">
+</span><span data-line="141"><span class="s2">#result.error {</span>
+</span><span data-line="142"><span class="s2">    background-color: rgba(239, 83, 80, 0.1);</span>
+</span><span data-line="143"><span class="s2">    border-color: var(--color-error);</span>
+</span><span data-line="144"><span class="s2">}</span>
+</span><span data-line="145">
+</span><span data-line="146"><span class="s2">input, textarea, select {</span>
+</span><span data-line="147"><span class="s2">    background-color: var(--color-background);</span>
+</span><span data-line="148"><span class="s2">    border-color: var(--color-border);</span>
+</span><span data-line="149"><span class="s2">    color: var(--color-text);</span>
 </span><span data-line="150"><span class="s2">}</span>
 </span><span data-line="151">
-</span><span data-line="152"><span class="s2">button[type="submit"]:hover {</span>
-</span><span data-line="153"><span class="s2">    background-color: var(--color-secondary);</span>
+</span><span data-line="152"><span class="s2">button[type="submit"] {</span>
+</span><span data-line="153"><span class="s2">    background-color: var(--color-primary);</span>
 </span><span data-line="154"><span class="s2">}</span>
-</span><span data-line="155"><span class="s2">"""</span><span class="p">,</span>
-</span><span data-line="156"><span class="p">)</span>
-</span><span data-line="157">
-</span><span data-line="158">
-</span><span data-line="159"><span class="n">OCEAN_THEME</span> <span class="o">=</span> <span class="n">Theme</span><span class="p">(</span>
-</span><span data-line="160">    <span class="n">name</span><span class="o">=</span><span class="s2">"ocean"</span><span class="p">,</span>
-</span><span data-line="161">    <span class="n">colors</span><span class="o">=</span><span class="p">{</span>
-</span><span data-line="162">        <span class="s2">"primary"</span><span class="p">:</span> <span class="s2">"#00BCD4"</span><span class="p">,</span>
-</span><span data-line="163">        <span class="s2">"secondary"</span><span class="p">:</span> <span class="s2">"#009688"</span><span class="p">,</span>
-</span><span data-line="164">        <span class="s2">"success"</span><span class="p">:</span> <span class="s2">"#4CAF50"</span><span class="p">,</span>
-</span><span data-line="165">        <span class="s2">"error"</span><span class="p">:</span> <span class="s2">"#f44336"</span><span class="p">,</span>
-</span><span data-line="166">        <span class="s2">"warning"</span><span class="p">:</span> <span class="s2">"#FF5722"</span><span class="p">,</span>
-</span><span data-line="167">        <span class="s2">"info"</span><span class="p">:</span> <span class="s2">"#03A9F4"</span><span class="p">,</span>
-</span><span data-line="168">        <span class="s2">"background"</span><span class="p">:</span> <span class="s2">"#f0f8ff"</span><span class="p">,</span>
-</span><span data-line="169">        <span class="s2">"surface"</span><span class="p">:</span> <span class="s2">"#e1f5fe"</span><span class="p">,</span>
-</span><span data-line="170">        <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"#01579B"</span><span class="p">,</span>
-</span><span data-line="171">        <span class="s2">"text-secondary"</span><span class="p">:</span> <span class="s2">"#0277BD"</span><span class="p">,</span>
-</span><span data-line="172">        <span class="s2">"border"</span><span class="p">:</span> <span class="s2">"#B3E5FC"</span><span class="p">,</span>
-</span><span data-line="173">    <span class="p">},</span>
-</span><span data-line="174">    <span class="n">fonts</span><span class="o">=</span><span class="p">{</span>
-</span><span data-line="175">        <span class="s2">"main"</span><span class="p">:</span> <span class="s2">"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"</span><span class="p">,</span>
-</span><span data-line="176">        <span class="s2">"mono"</span><span class="p">:</span> <span class="s2">"'Courier New', Courier, monospace"</span><span class="p">,</span>
+</span><span data-line="155">
+</span><span data-line="156"><span class="s2">button[type="submit"]:hover {</span>
+</span><span data-line="157"><span class="s2">    background-color: var(--color-secondary);</span>
+</span><span data-line="158"><span class="s2">}</span>
+</span><span data-line="159"><span class="s2">"""</span><span class="p">,</span>
+</span><span data-line="160"><span class="p">)</span>
+</span><span data-line="161">
+</span><span data-line="162">
+</span><span data-line="163"><span class="n">OCEAN_THEME</span> <span class="o">=</span> <span class="n">Theme</span><span class="p">(</span>
+</span><span data-line="164">    <span class="n">name</span><span class="o">=</span><span class="s2">"ocean"</span><span class="p">,</span>
+</span><span data-line="165">    <span class="n">colors</span><span class="o">=</span><span class="p">{</span>
+</span><span data-line="166">        <span class="s2">"primary"</span><span class="p">:</span> <span class="s2">"#00BCD4"</span><span class="p">,</span>
+</span><span data-line="167">        <span class="s2">"secondary"</span><span class="p">:</span> <span class="s2">"#009688"</span><span class="p">,</span>
+</span><span data-line="168">        <span class="s2">"success"</span><span class="p">:</span> <span class="s2">"#4CAF50"</span><span class="p">,</span>
+</span><span data-line="169">        <span class="s2">"error"</span><span class="p">:</span> <span class="s2">"#f44336"</span><span class="p">,</span>
+</span><span data-line="170">        <span class="s2">"warning"</span><span class="p">:</span> <span class="s2">"#FF5722"</span><span class="p">,</span>
+</span><span data-line="171">        <span class="s2">"info"</span><span class="p">:</span> <span class="s2">"#03A9F4"</span><span class="p">,</span>
+</span><span data-line="172">        <span class="s2">"background"</span><span class="p">:</span> <span class="s2">"#f0f8ff"</span><span class="p">,</span>
+</span><span data-line="173">        <span class="s2">"surface"</span><span class="p">:</span> <span class="s2">"#e1f5fe"</span><span class="p">,</span>
+</span><span data-line="174">        <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"#01579B"</span><span class="p">,</span>
+</span><span data-line="175">        <span class="s2">"text-secondary"</span><span class="p">:</span> <span class="s2">"#0277BD"</span><span class="p">,</span>
+</span><span data-line="176">        <span class="s2">"border"</span><span class="p">:</span> <span class="s2">"#B3E5FC"</span><span class="p">,</span>
 </span><span data-line="177">    <span class="p">},</span>
-</span><span data-line="178">    <span class="n">css</span><span class="o">=</span><span class="s2">"""</span>
-</span><span data-line="179"><span class="s2">body {</span>
-</span><span data-line="180"><span class="s2">    background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);</span>
-</span><span data-line="181"><span class="s2">}</span>
-</span><span data-line="182">
-</span><span data-line="183"><span class="s2">.function-item.active {</span>
-</span><span data-line="184"><span class="s2">    background: linear-gradient(135deg, #00BCD4 0%, #009688 100%);</span>
+</span><span data-line="178">    <span class="n">fonts</span><span class="o">=</span><span class="p">{</span>
+</span><span data-line="179">        <span class="s2">"main"</span><span class="p">:</span> <span class="s2">"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"</span><span class="p">,</span>
+</span><span data-line="180">        <span class="s2">"mono"</span><span class="p">:</span> <span class="s2">"'Courier New', Courier, monospace"</span><span class="p">,</span>
+</span><span data-line="181">    <span class="p">},</span>
+</span><span data-line="182">    <span class="n">css</span><span class="o">=</span><span class="s2">"""</span>
+</span><span data-line="183"><span class="s2">body {</span>
+</span><span data-line="184"><span class="s2">    background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);</span>
 </span><span data-line="185"><span class="s2">}</span>
-</span><span data-line="186"><span class="s2">"""</span><span class="p">,</span>
-</span><span data-line="187"><span class="p">)</span>
-</span><span data-line="188">
-</span><span data-line="189">
-</span><span data-line="190"><span class="n">SUNSET_THEME</span> <span class="o">=</span> <span class="n">Theme</span><span class="p">(</span>
-</span><span data-line="191">    <span class="n">name</span><span class="o">=</span><span class="s2">"sunset"</span><span class="p">,</span>
-</span><span data-line="192">    <span class="n">colors</span><span class="o">=</span><span class="p">{</span>
-</span><span data-line="193">        <span class="s2">"primary"</span><span class="p">:</span> <span class="s2">"#FF6F00"</span><span class="p">,</span>
-</span><span data-line="194">        <span class="s2">"secondary"</span><span class="p">:</span> <span class="s2">"#F4511E"</span><span class="p">,</span>
-</span><span data-line="195">        <span class="s2">"success"</span><span class="p">:</span> <span class="s2">"#558B2F"</span><span class="p">,</span>
-</span><span data-line="196">        <span class="s2">"error"</span><span class="p">:</span> <span class="s2">"#C62828"</span><span class="p">,</span>
-</span><span data-line="197">        <span class="s2">"warning"</span><span class="p">:</span> <span class="s2">"#F57C00"</span><span class="p">,</span>
-</span><span data-line="198">        <span class="s2">"info"</span><span class="p">:</span> <span class="s2">"#1976D2"</span><span class="p">,</span>
-</span><span data-line="199">        <span class="s2">"background"</span><span class="p">:</span> <span class="s2">"#FFF3E0"</span><span class="p">,</span>
-</span><span data-line="200">        <span class="s2">"surface"</span><span class="p">:</span> <span class="s2">"#FFE0B2"</span><span class="p">,</span>
-</span><span data-line="201">        <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"#E65100"</span><span class="p">,</span>
-</span><span data-line="202">        <span class="s2">"text-secondary"</span><span class="p">:</span> <span class="s2">"#EF6C00"</span><span class="p">,</span>
-</span><span data-line="203">        <span class="s2">"border"</span><span class="p">:</span> <span class="s2">"#FFCC80"</span><span class="p">,</span>
-</span><span data-line="204">    <span class="p">},</span>
-</span><span data-line="205">    <span class="n">fonts</span><span class="o">=</span><span class="p">{</span>
-</span><span data-line="206">        <span class="s2">"main"</span><span class="p">:</span> <span class="s2">"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"</span><span class="p">,</span>
-</span><span data-line="207">        <span class="s2">"mono"</span><span class="p">:</span> <span class="s2">"'Courier New', Courier, monospace"</span><span class="p">,</span>
+</span><span data-line="186">
+</span><span data-line="187"><span class="s2">.function-item.active {</span>
+</span><span data-line="188"><span class="s2">    background: linear-gradient(135deg, #00BCD4 0%, #009688 100%);</span>
+</span><span data-line="189"><span class="s2">}</span>
+</span><span data-line="190"><span class="s2">"""</span><span class="p">,</span>
+</span><span data-line="191"><span class="p">)</span>
+</span><span data-line="192">
+</span><span data-line="193">
+</span><span data-line="194"><span class="n">SUNSET_THEME</span> <span class="o">=</span> <span class="n">Theme</span><span class="p">(</span>
+</span><span data-line="195">    <span class="n">name</span><span class="o">=</span><span class="s2">"sunset"</span><span class="p">,</span>
+</span><span data-line="196">    <span class="n">colors</span><span class="o">=</span><span class="p">{</span>
+</span><span data-line="197">        <span class="s2">"primary"</span><span class="p">:</span> <span class="s2">"#FF6F00"</span><span class="p">,</span>
+</span><span data-line="198">        <span class="s2">"secondary"</span><span class="p">:</span> <span class="s2">"#F4511E"</span><span class="p">,</span>
+</span><span data-line="199">        <span class="s2">"success"</span><span class="p">:</span> <span class="s2">"#558B2F"</span><span class="p">,</span>
+</span><span data-line="200">        <span class="s2">"error"</span><span class="p">:</span> <span class="s2">"#C62828"</span><span class="p">,</span>
+</span><span data-line="201">        <span class="s2">"warning"</span><span class="p">:</span> <span class="s2">"#F57C00"</span><span class="p">,</span>
+</span><span data-line="202">        <span class="s2">"info"</span><span class="p">:</span> <span class="s2">"#1976D2"</span><span class="p">,</span>
+</span><span data-line="203">        <span class="s2">"background"</span><span class="p">:</span> <span class="s2">"#FFF3E0"</span><span class="p">,</span>
+</span><span data-line="204">        <span class="s2">"surface"</span><span class="p">:</span> <span class="s2">"#FFE0B2"</span><span class="p">,</span>
+</span><span data-line="205">        <span class="s2">"text"</span><span class="p">:</span> <span class="s2">"#E65100"</span><span class="p">,</span>
+</span><span data-line="206">        <span class="s2">"text-secondary"</span><span class="p">:</span> <span class="s2">"#EF6C00"</span><span class="p">,</span>
+</span><span data-line="207">        <span class="s2">"border"</span><span class="p">:</span> <span class="s2">"#FFCC80"</span><span class="p">,</span>
 </span><span data-line="208">    <span class="p">},</span>
-</span><span data-line="209">    <span class="n">css</span><span class="o">=</span><span class="s2">"""</span>
-</span><span data-line="210"><span class="s2">body {</span>
-</span><span data-line="211"><span class="s2">    background: linear-gradient(135deg, #FFE0B2 0%, #FFCC80 100%);</span>
-</span><span data-line="212"><span class="s2">}</span>
-</span><span data-line="213">
-</span><span data-line="214"><span class="s2">.function-item.active {</span>
-</span><span data-line="215"><span class="s2">    background: linear-gradient(135deg, #FF6F00 0%, #F4511E 100%);</span>
+</span><span data-line="209">    <span class="n">fonts</span><span class="o">=</span><span class="p">{</span>
+</span><span data-line="210">        <span class="s2">"main"</span><span class="p">:</span> <span class="s2">"-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"</span><span class="p">,</span>
+</span><span data-line="211">        <span class="s2">"mono"</span><span class="p">:</span> <span class="s2">"'Courier New', Courier, monospace"</span><span class="p">,</span>
+</span><span data-line="212">    <span class="p">},</span>
+</span><span data-line="213">    <span class="n">css</span><span class="o">=</span><span class="s2">"""</span>
+</span><span data-line="214"><span class="s2">body {</span>
+</span><span data-line="215"><span class="s2">    background: linear-gradient(135deg, #FFE0B2 0%, #FFCC80 100%);</span>
 </span><span data-line="216"><span class="s2">}</span>
-</span><span data-line="217"><span class="s2">"""</span><span class="p">,</span>
-</span><span data-line="218"><span class="p">)</span>
-</span><span data-line="219">
-</span><span data-line="220">
-</span><span data-line="221"><span class="c1"># Theme registry</span>
-</span><span data-line="222"><span class="n">BUILT_IN_THEMES</span> <span class="o">=</span> <span class="p">{</span>
-</span><span data-line="223">    <span class="s2">"light"</span><span class="p">:</span> <span class="n">LIGHT_THEME</span><span class="p">,</span>
-</span><span data-line="224">    <span class="s2">"dark"</span><span class="p">:</span> <span class="n">DARK_THEME</span><span class="p">,</span>
-</span><span data-line="225">    <span class="s2">"ocean"</span><span class="p">:</span> <span class="n">OCEAN_THEME</span><span class="p">,</span>
-</span><span data-line="226">    <span class="s2">"sunset"</span><span class="p">:</span> <span class="n">SUNSET_THEME</span><span class="p">,</span>
-</span><span data-line="227"><span class="p">}</span>
-</span><span data-line="228">
-</span><span data-line="229">
+</span><span data-line="217">
+</span><span data-line="218"><span class="s2">.function-item.active {</span>
+</span><span data-line="219"><span class="s2">    background: linear-gradient(135deg, #FF6F00 0%, #F4511E 100%);</span>
+</span><span data-line="220"><span class="s2">}</span>
+</span><span data-line="221"><span class="s2">"""</span><span class="p">,</span>
+</span><span data-line="222"><span class="p">)</span>
+</span><span data-line="223">
+</span><span data-line="224">
+</span><span data-line="225"><span class="c1"># Theme registry</span>
+</span><span data-line="226"><span class="n">BUILT_IN_THEMES</span> <span class="o">=</span> <span class="p">{</span>
+</span><span data-line="227">    <span class="s2">"light"</span><span class="p">:</span> <span class="n">LIGHT_THEME</span><span class="p">,</span>
+</span><span data-line="228">    <span class="s2">"dark"</span><span class="p">:</span> <span class="n">DARK_THEME</span><span class="p">,</span>
+</span><span data-line="229">    <span class="s2">"ocean"</span><span class="p">:</span> <span class="n">OCEAN_THEME</span><span class="p">,</span>
+</span><span data-line="230">    <span class="s2">"sunset"</span><span class="p">:</span> <span class="n">SUNSET_THEME</span><span class="p">,</span>
+</span><span data-line="231"><span class="p">}</span>
+</span><span data-line="232">
+</span><span data-line="233">
 <div class="viewcode-block" id="get_theme">
 <a class="viewcode-back" href="../../_autosummary/uf.themes.html#uf.get_theme">[docs]</a>
-</span><span data-line="230"><span class="k">def</span><span class="w"> </span><span class="nf">get_theme</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Theme</span><span class="p">]:</span>
-</span><span data-line="231"><span class="w">    </span><span class="sd">"""Get a built-in theme by name.</span>
-</span><span data-line="232">
-</span><span data-line="233"><span class="sd">    Args:</span>
-</span><span data-line="234"><span class="sd">        name: Theme name</span>
-</span><span data-line="235">
-</span><span data-line="236"><span class="sd">    Returns:</span>
-</span><span data-line="237"><span class="sd">        Theme object or None</span>
-</span><span data-line="238">
-</span><span data-line="239"><span class="sd">    Example:</span>
-</span><span data-line="240"><span class="sd">        &gt;&gt;&gt; theme = get_theme('dark')</span>
-</span><span data-line="241"><span class="sd">        &gt;&gt;&gt; css = theme.to_css()</span>
-</span><span data-line="242"><span class="sd">    """</span>
-</span><span data-line="243">    <span class="k">return</span> <span class="n">BUILT_IN_THEMES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
+</span><span data-line="234"><span class="k">def</span><span class="w"> </span><span class="nf">get_theme</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Theme</span><span class="p">]:</span>
+</span><span data-line="235"><span class="w">    </span><span class="sd">"""Get a built-in theme by name.</span>
+</span><span data-line="236">
+</span><span data-line="237"><span class="sd">    Args:</span>
+</span><span data-line="238"><span class="sd">        name: Theme name</span>
+</span><span data-line="239">
+</span><span data-line="240"><span class="sd">    Returns:</span>
+</span><span data-line="241"><span class="sd">        Theme object or None</span>
+</span><span data-line="242">
+</span><span data-line="243"><span class="sd">    Example:</span>
+</span><span data-line="244"><span class="sd">        &gt;&gt;&gt; theme = get_theme('dark')</span>
+</span><span data-line="245"><span class="sd">        &gt;&gt;&gt; css = theme.to_css()</span>
+</span><span data-line="246"><span class="sd">    """</span>
+</span><span data-line="247">    <span class="k">return</span> <span class="n">BUILT_IN_THEMES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span></div>
 
-</span><span data-line="244">
-</span><span data-line="245">
+</span><span data-line="248">
+</span><span data-line="249">
 <div class="viewcode-block" id="generate_theme_toggle_js">
 <a class="viewcode-back" href="../../_autosummary/uf.themes.html#uf.generate_theme_toggle_js">[docs]</a>
-</span><span data-line="246"><span class="k">def</span><span class="w"> </span><span class="nf">generate_theme_toggle_js</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span data-line="247"><span class="w">    </span><span class="sd">"""Generate JavaScript for theme toggling.</span>
-</span><span data-line="248">
-</span><span data-line="249"><span class="sd">    Returns:</span>
-</span><span data-line="250"><span class="sd">        JavaScript code for theme switching</span>
-</span><span data-line="251"><span class="sd">    """</span>
-</span><span data-line="252">    <span class="n">js</span> <span class="o">=</span> <span class="s2">"""</span>
-</span><span data-line="253"><span class="s2">// Theme toggle functionality</span>
-</span><span data-line="254"><span class="s2">(function() {</span>
-</span><span data-line="255"><span class="s2">    const THEME_KEY = 'uf-theme';</span>
-</span><span data-line="256"><span class="s2">    const DEFAULT_THEME = 'light';</span>
-</span><span data-line="257">
-</span><span data-line="258"><span class="s2">    function getTheme() {</span>
-</span><span data-line="259"><span class="s2">        return localStorage.getItem(THEME_KEY) || DEFAULT_THEME;</span>
-</span><span data-line="260"><span class="s2">    }</span>
+</span><span data-line="250"><span class="k">def</span><span class="w"> </span><span class="nf">generate_theme_toggle_js</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="251"><span class="w">    </span><span class="sd">"""Generate JavaScript for theme toggling.</span>
+</span><span data-line="252">
+</span><span data-line="253"><span class="sd">    Returns:</span>
+</span><span data-line="254"><span class="sd">        JavaScript code for theme switching</span>
+</span><span data-line="255"><span class="sd">    """</span>
+</span><span data-line="256">    <span class="n">js</span> <span class="o">=</span> <span class="s2">"""</span>
+</span><span data-line="257"><span class="s2">// Theme toggle functionality</span>
+</span><span data-line="258"><span class="s2">(function() {</span>
+</span><span data-line="259"><span class="s2">    const THEME_KEY = 'uf-theme';</span>
+</span><span data-line="260"><span class="s2">    const DEFAULT_THEME = 'light';</span>
 </span><span data-line="261">
-</span><span data-line="262"><span class="s2">    function setTheme(theme) {</span>
-</span><span data-line="263"><span class="s2">        localStorage.setItem(THEME_KEY, theme);</span>
-</span><span data-line="264"><span class="s2">        document.body.setAttribute('data-theme', theme);</span>
+</span><span data-line="262"><span class="s2">    function getTheme() {</span>
+</span><span data-line="263"><span class="s2">        return localStorage.getItem(THEME_KEY) || DEFAULT_THEME;</span>
+</span><span data-line="264"><span class="s2">    }</span>
 </span><span data-line="265">
-</span><span data-line="266"><span class="s2">        // Dispatch custom event</span>
-</span><span data-line="267"><span class="s2">        window.dispatchEvent(new CustomEvent('themechange', {</span>
-</span><span data-line="268"><span class="s2">            detail: { theme }</span>
-</span><span data-line="269"><span class="s2">        }));</span>
-</span><span data-line="270"><span class="s2">    }</span>
-</span><span data-line="271">
-</span><span data-line="272"><span class="s2">    function toggleTheme() {</span>
-</span><span data-line="273"><span class="s2">        const current = getTheme();</span>
-</span><span data-line="274"><span class="s2">        const next = current === 'light' ? 'dark' : 'light';</span>
-</span><span data-line="275"><span class="s2">        setTheme(next);</span>
-</span><span data-line="276"><span class="s2">    }</span>
-</span><span data-line="277">
-</span><span data-line="278"><span class="s2">    // Initialize theme on load</span>
-</span><span data-line="279"><span class="s2">    window.addEventListener('load', function() {</span>
-</span><span data-line="280"><span class="s2">        const theme = getTheme();</span>
-</span><span data-line="281"><span class="s2">        document.body.setAttribute('data-theme', theme);</span>
-</span><span data-line="282"><span class="s2">    });</span>
-</span><span data-line="283">
-</span><span data-line="284"><span class="s2">    // Expose functions globally</span>
-</span><span data-line="285"><span class="s2">    window.ufTheme = {</span>
-</span><span data-line="286"><span class="s2">        get: getTheme,</span>
-</span><span data-line="287"><span class="s2">        set: setTheme,</span>
-</span><span data-line="288"><span class="s2">        toggle: toggleTheme</span>
-</span><span data-line="289"><span class="s2">    };</span>
-</span><span data-line="290"><span class="s2">})();</span>
-</span><span data-line="291"><span class="s2">"""</span>
-</span><span data-line="292">    <span class="k">return</span> <span class="n">js</span></div>
+</span><span data-line="266"><span class="s2">    function setTheme(theme) {</span>
+</span><span data-line="267"><span class="s2">        localStorage.setItem(THEME_KEY, theme);</span>
+</span><span data-line="268"><span class="s2">        document.body.setAttribute('data-theme', theme);</span>
+</span><span data-line="269">
+</span><span data-line="270"><span class="s2">        // Dispatch custom event</span>
+</span><span data-line="271"><span class="s2">        window.dispatchEvent(new CustomEvent('themechange', {</span>
+</span><span data-line="272"><span class="s2">            detail: { theme }</span>
+</span><span data-line="273"><span class="s2">        }));</span>
+</span><span data-line="274"><span class="s2">    }</span>
+</span><span data-line="275">
+</span><span data-line="276"><span class="s2">    function toggleTheme() {</span>
+</span><span data-line="277"><span class="s2">        const current = getTheme();</span>
+</span><span data-line="278"><span class="s2">        const next = current === 'light' ? 'dark' : 'light';</span>
+</span><span data-line="279"><span class="s2">        setTheme(next);</span>
+</span><span data-line="280"><span class="s2">    }</span>
+</span><span data-line="281">
+</span><span data-line="282"><span class="s2">    // Initialize theme on load</span>
+</span><span data-line="283"><span class="s2">    window.addEventListener('load', function() {</span>
+</span><span data-line="284"><span class="s2">        const theme = getTheme();</span>
+</span><span data-line="285"><span class="s2">        document.body.setAttribute('data-theme', theme);</span>
+</span><span data-line="286"><span class="s2">    });</span>
+</span><span data-line="287">
+</span><span data-line="288"><span class="s2">    // Expose functions globally</span>
+</span><span data-line="289"><span class="s2">    window.ufTheme = {</span>
+</span><span data-line="290"><span class="s2">        get: getTheme,</span>
+</span><span data-line="291"><span class="s2">        set: setTheme,</span>
+</span><span data-line="292"><span class="s2">        toggle: toggleTheme</span>
+</span><span data-line="293"><span class="s2">    };</span>
+</span><span data-line="294"><span class="s2">})();</span>
+</span><span data-line="295"><span class="s2">"""</span>
+</span><span data-line="296">    <span class="k">return</span> <span class="n">js</span></div>
 
-</span><span data-line="293">
-</span><span data-line="294">
+</span><span data-line="297">
+</span><span data-line="298">
 <div class="viewcode-block" id="create_theme_toggle_button">
 <a class="viewcode-back" href="../../_autosummary/uf.themes.html#uf.create_theme_toggle_button">[docs]</a>
-</span><span data-line="295"><span class="k">def</span><span class="w"> </span><span class="nf">create_theme_toggle_button</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span data-line="296"><span class="w">    </span><span class="sd">"""Create HTML for theme toggle button.</span>
-</span><span data-line="297">
-</span><span data-line="298"><span class="sd">    Returns:</span>
-</span><span data-line="299"><span class="sd">        HTML string for theme toggle button</span>
-</span><span data-line="300"><span class="sd">    """</span>
-</span><span data-line="301">    <span class="n">html</span> <span class="o">=</span> <span class="s2">"""</span>
-</span><span data-line="302"><span class="s2">&lt;button id="theme-toggle" onclick="window.ufTheme.toggle()"</span>
-</span><span data-line="303"><span class="s2">        style="position: fixed; top: 10px; right: 10px; z-index: 1000;</span>
-</span><span data-line="304"><span class="s2">               padding: 10px 15px; border: none; border-radius: 5px;</span>
-</span><span data-line="305"><span class="s2">               cursor: pointer; background: var(--color-surface);</span>
-</span><span data-line="306"><span class="s2">               color: var(--color-text); font-size: 20px;"&gt;</span>
-</span><span data-line="307"><span class="s2">    🌓</span>
-</span><span data-line="308"><span class="s2">&lt;/button&gt;</span>
-</span><span data-line="309"><span class="s2">&lt;script&gt;</span>
-</span><span data-line="310"><span class="s2">    // Update button on theme change</span>
-</span><span data-line="311"><span class="s2">    window.addEventListener('themechange', function(e) {</span>
-</span><span data-line="312"><span class="s2">        const btn = document.getElementById('theme-toggle');</span>
-</span><span data-line="313"><span class="s2">        btn.textContent = e.detail.theme === 'light' ? '🌙' : '☀️';</span>
-</span><span data-line="314"><span class="s2">    });</span>
-</span><span data-line="315">
-</span><span data-line="316"><span class="s2">    // Set initial icon</span>
-</span><span data-line="317"><span class="s2">    const btn = document.getElementById('theme-toggle');</span>
-</span><span data-line="318"><span class="s2">    btn.textContent = window.ufTheme.get() === 'light' ? '🌙' : '☀️';</span>
-</span><span data-line="319"><span class="s2">&lt;/script&gt;</span>
-</span><span data-line="320"><span class="s2">"""</span>
-</span><span data-line="321">    <span class="k">return</span> <span class="n">html</span></div>
+</span><span data-line="299"><span class="k">def</span><span class="w"> </span><span class="nf">create_theme_toggle_button</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="300"><span class="w">    </span><span class="sd">"""Create HTML for theme toggle button.</span>
+</span><span data-line="301">
+</span><span data-line="302"><span class="sd">    Returns:</span>
+</span><span data-line="303"><span class="sd">        HTML string for theme toggle button</span>
+</span><span data-line="304"><span class="sd">    """</span>
+</span><span data-line="305">    <span class="n">html</span> <span class="o">=</span> <span class="s2">"""</span>
+</span><span data-line="306"><span class="s2">&lt;button id="theme-toggle" onclick="window.ufTheme.toggle()"</span>
+</span><span data-line="307"><span class="s2">        style="position: fixed; top: 10px; right: 10px; z-index: 1000;</span>
+</span><span data-line="308"><span class="s2">               padding: 10px 15px; border: none; border-radius: 5px;</span>
+</span><span data-line="309"><span class="s2">               cursor: pointer; background: var(--color-surface);</span>
+</span><span data-line="310"><span class="s2">               color: var(--color-text); font-size: 20px;"&gt;</span>
+</span><span data-line="311"><span class="s2">    🌓</span>
+</span><span data-line="312"><span class="s2">&lt;/button&gt;</span>
+</span><span data-line="313"><span class="s2">&lt;script&gt;</span>
+</span><span data-line="314"><span class="s2">    // Update button on theme change</span>
+</span><span data-line="315"><span class="s2">    window.addEventListener('themechange', function(e) {</span>
+</span><span data-line="316"><span class="s2">        const btn = document.getElementById('theme-toggle');</span>
+</span><span data-line="317"><span class="s2">        btn.textContent = e.detail.theme === 'light' ? '🌙' : '☀️';</span>
+</span><span data-line="318"><span class="s2">    });</span>
+</span><span data-line="319">
+</span><span data-line="320"><span class="s2">    // Set initial icon</span>
+</span><span data-line="321"><span class="s2">    const btn = document.getElementById('theme-toggle');</span>
+</span><span data-line="322"><span class="s2">    btn.textContent = window.ufTheme.get() === 'light' ? '🌙' : '☀️';</span>
+</span><span data-line="323"><span class="s2">&lt;/script&gt;</span>
+</span><span data-line="324"><span class="s2">"""</span>
+</span><span data-line="325">    <span class="k">return</span> <span class="n">html</span></div>
 
-</span><span data-line="322">
-</span><span data-line="323">
+</span><span data-line="326">
+</span><span data-line="327">
 <div class="viewcode-block" id="ThemeConfig">
 <a class="viewcode-back" href="../../_autosummary/uf.themes.html#uf.ThemeConfig">[docs]</a>
-</span><span data-line="324"><span class="k">class</span><span class="w"> </span><span class="nc">ThemeConfig</span><span class="p">:</span>
-</span><span data-line="325"><span class="w">    </span><span class="sd">"""Configuration for theme system.</span>
-</span><span data-line="326">
-</span><span data-line="327"><span class="sd">    Example:</span>
-</span><span data-line="328"><span class="sd">        &gt;&gt;&gt; config = ThemeConfig(</span>
-</span><span data-line="329"><span class="sd">        ...     default_theme='dark',</span>
-</span><span data-line="330"><span class="sd">        ...     allow_toggle=True,</span>
-</span><span data-line="331"><span class="sd">        ...     available_themes=['light', 'dark', 'ocean']</span>
-</span><span data-line="332"><span class="sd">        ... )</span>
-</span><span data-line="333"><span class="sd">    """</span>
-</span><span data-line="334">
-</span><span data-line="335">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
-</span><span data-line="336">        <span class="bp">self</span><span class="p">,</span>
-</span><span data-line="337">        <span class="n">default_theme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"light"</span><span class="p">,</span>
-</span><span data-line="338">        <span class="n">allow_toggle</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
-</span><span data-line="339">        <span class="n">available_themes</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span data-line="340">        <span class="n">custom_theme</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Theme</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span data-line="341">    <span class="p">):</span>
-</span><span data-line="342"><span class="w">        </span><span class="sd">"""Initialize theme config.</span>
-</span><span data-line="343">
-</span><span data-line="344"><span class="sd">        Args:</span>
-</span><span data-line="345"><span class="sd">            default_theme: Default theme name</span>
-</span><span data-line="346"><span class="sd">            allow_toggle: Allow users to toggle theme</span>
-</span><span data-line="347"><span class="sd">            available_themes: List of available theme names</span>
-</span><span data-line="348"><span class="sd">            custom_theme: Optional custom theme</span>
-</span><span data-line="349"><span class="sd">        """</span>
-</span><span data-line="350">        <span class="bp">self</span><span class="o">.</span><span class="n">default_theme</span> <span class="o">=</span> <span class="n">default_theme</span>
-</span><span data-line="351">        <span class="bp">self</span><span class="o">.</span><span class="n">allow_toggle</span> <span class="o">=</span> <span class="n">allow_toggle</span>
-</span><span data-line="352">        <span class="bp">self</span><span class="o">.</span><span class="n">available_themes</span> <span class="o">=</span> <span class="n">available_themes</span> <span class="ow">or</span> <span class="p">[</span><span class="s2">"light"</span><span class="p">,</span> <span class="s2">"dark"</span><span class="p">]</span>
-</span><span data-line="353">        <span class="bp">self</span><span class="o">.</span><span class="n">custom_theme</span> <span class="o">=</span> <span class="n">custom_theme</span>
-</span><span data-line="354">
+</span><span data-line="328"><span class="k">class</span><span class="w"> </span><span class="nc">ThemeConfig</span><span class="p">:</span>
+</span><span data-line="329"><span class="w">    </span><span class="sd">"""Configuration for theme system.</span>
+</span><span data-line="330">
+</span><span data-line="331"><span class="sd">    Example:</span>
+</span><span data-line="332"><span class="sd">        &gt;&gt;&gt; config = ThemeConfig(</span>
+</span><span data-line="333"><span class="sd">        ...     default_theme='dark',</span>
+</span><span data-line="334"><span class="sd">        ...     allow_toggle=True,</span>
+</span><span data-line="335"><span class="sd">        ...     available_themes=['light', 'dark', 'ocean']</span>
+</span><span data-line="336"><span class="sd">        ... )</span>
+</span><span data-line="337"><span class="sd">    """</span>
+</span><span data-line="338">
+</span><span data-line="339">    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+</span><span data-line="340">        <span class="bp">self</span><span class="p">,</span>
+</span><span data-line="341">        <span class="n">default_theme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"light"</span><span class="p">,</span>
+</span><span data-line="342">        <span class="n">allow_toggle</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+</span><span data-line="343">        <span class="n">available_themes</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="344">        <span class="n">custom_theme</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Theme</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span data-line="345">    <span class="p">):</span>
+</span><span data-line="346"><span class="w">        </span><span class="sd">"""Initialize theme config.</span>
+</span><span data-line="347">
+</span><span data-line="348"><span class="sd">        Args:</span>
+</span><span data-line="349"><span class="sd">            default_theme: Default theme name</span>
+</span><span data-line="350"><span class="sd">            allow_toggle: Allow users to toggle theme</span>
+</span><span data-line="351"><span class="sd">            available_themes: List of available theme names</span>
+</span><span data-line="352"><span class="sd">            custom_theme: Optional custom theme</span>
+</span><span data-line="353"><span class="sd">        """</span>
+</span><span data-line="354">        <span class="bp">self</span><span class="o">.</span><span class="n">default_theme</span> <span class="o">=</span> <span class="n">default_theme</span>
+</span><span data-line="355">        <span class="bp">self</span><span class="o">.</span><span class="n">allow_toggle</span> <span class="o">=</span> <span class="n">allow_toggle</span>
+</span><span data-line="356">        <span class="bp">self</span><span class="o">.</span><span class="n">available_themes</span> <span class="o">=</span> <span class="n">available_themes</span> <span class="ow">or</span> <span class="p">[</span><span class="s2">"light"</span><span class="p">,</span> <span class="s2">"dark"</span><span class="p">]</span>
+</span><span data-line="357">        <span class="bp">self</span><span class="o">.</span><span class="n">custom_theme</span> <span class="o">=</span> <span class="n">custom_theme</span>
+</span><span data-line="358">
 <div class="viewcode-block" id="ThemeConfig.get_css">
 <a class="viewcode-back" href="../../_autosummary/uf.themes.html#uf.ThemeConfig.get_css">[docs]</a>
-</span><span data-line="355">    <span class="k">def</span><span class="w"> </span><span class="nf">get_css</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span data-line="356"><span class="w">        </span><span class="sd">"""Get CSS for all available themes.</span>
-</span><span data-line="357">
-</span><span data-line="358"><span class="sd">        Returns:</span>
-</span><span data-line="359"><span class="sd">            Combined CSS string</span>
-</span><span data-line="360"><span class="sd">        """</span>
-</span><span data-line="361">        <span class="n">css_parts</span> <span class="o">=</span> <span class="p">[]</span>
-</span><span data-line="362">
-</span><span data-line="363">        <span class="c1"># Add light theme as default</span>
-</span><span data-line="364">        <span class="n">light</span> <span class="o">=</span> <span class="n">get_theme</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span>
-</span><span data-line="365">        <span class="k">if</span> <span class="n">light</span><span class="p">:</span>
-</span><span data-line="366">            <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">light</span><span class="o">.</span><span class="n">to_css</span><span class="p">())</span>
-</span><span data-line="367">
-</span><span data-line="368">        <span class="c1"># Add dark theme</span>
-</span><span data-line="369">        <span class="n">dark</span> <span class="o">=</span> <span class="n">get_theme</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span>
-</span><span data-line="370">        <span class="k">if</span> <span class="n">dark</span><span class="p">:</span>
-</span><span data-line="371">            <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">body[data-theme='dark'] </span><span class="se">{{\n</span><span class="s2">"</span><span class="p">)</span>
-</span><span data-line="372">            <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dark</span><span class="o">.</span><span class="n">to_css</span><span class="p">())</span>
-</span><span data-line="373">            <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
-</span><span data-line="374">
-</span><span data-line="375">        <span class="c1"># Add other themes</span>
-</span><span data-line="376">        <span class="k">for</span> <span class="n">theme_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">available_themes</span><span class="p">:</span>
-</span><span data-line="377">            <span class="k">if</span> <span class="n">theme_name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"light"</span><span class="p">,</span> <span class="s2">"dark"</span><span class="p">]:</span>
-</span><span data-line="378">                <span class="k">continue</span>
-</span><span data-line="379">            <span class="n">theme</span> <span class="o">=</span> <span class="n">get_theme</span><span class="p">(</span><span class="n">theme_name</span><span class="p">)</span>
-</span><span data-line="380">            <span class="k">if</span> <span class="n">theme</span><span class="p">:</span>
-</span><span data-line="381">                <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">body[data-theme='</span><span class="si">{</span><span class="n">theme_name</span><span class="si">}</span><span class="s2">'] </span><span class="se">{{\n</span><span class="s2">"</span><span class="p">)</span>
-</span><span data-line="382">                <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">theme</span><span class="o">.</span><span class="n">to_css</span><span class="p">())</span>
-</span><span data-line="383">                <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
-</span><span data-line="384">
-</span><span data-line="385">        <span class="c1"># Add custom theme</span>
-</span><span data-line="386">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">custom_theme</span><span class="p">:</span>
-</span><span data-line="387">            <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">body[data-theme='</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">custom_theme</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">'] </span><span class="se">{{\n</span><span class="s2">"</span><span class="p">)</span>
-</span><span data-line="388">            <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">custom_theme</span><span class="o">.</span><span class="n">to_css</span><span class="p">())</span>
-</span><span data-line="389">            <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
-</span><span data-line="390">
-</span><span data-line="391">        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">css_parts</span><span class="p">)</span></div>
+</span><span data-line="359">    <span class="k">def</span><span class="w"> </span><span class="nf">get_css</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="360"><span class="w">        </span><span class="sd">"""Get CSS for all available themes.</span>
+</span><span data-line="361">
+</span><span data-line="362"><span class="sd">        Returns:</span>
+</span><span data-line="363"><span class="sd">            Combined CSS string</span>
+</span><span data-line="364"><span class="sd">        """</span>
+</span><span data-line="365">        <span class="n">css_parts</span> <span class="o">=</span> <span class="p">[]</span>
+</span><span data-line="366">
+</span><span data-line="367">        <span class="c1"># Add light theme as default</span>
+</span><span data-line="368">        <span class="n">light</span> <span class="o">=</span> <span class="n">get_theme</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span>
+</span><span data-line="369">        <span class="k">if</span> <span class="n">light</span><span class="p">:</span>
+</span><span data-line="370">            <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">light</span><span class="o">.</span><span class="n">to_css</span><span class="p">())</span>
+</span><span data-line="371">
+</span><span data-line="372">        <span class="c1"># Add dark theme</span>
+</span><span data-line="373">        <span class="n">dark</span> <span class="o">=</span> <span class="n">get_theme</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span>
+</span><span data-line="374">        <span class="k">if</span> <span class="n">dark</span><span class="p">:</span>
+</span><span data-line="375">            <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">body[data-theme='dark'] </span><span class="se">{{\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="376">            <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">dark</span><span class="o">.</span><span class="n">to_css</span><span class="p">())</span>
+</span><span data-line="377">            <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="378">
+</span><span data-line="379">        <span class="c1"># Add other themes</span>
+</span><span data-line="380">        <span class="k">for</span> <span class="n">theme_name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">available_themes</span><span class="p">:</span>
+</span><span data-line="381">            <span class="k">if</span> <span class="n">theme_name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"light"</span><span class="p">,</span> <span class="s2">"dark"</span><span class="p">]:</span>
+</span><span data-line="382">                <span class="k">continue</span>
+</span><span data-line="383">            <span class="n">theme</span> <span class="o">=</span> <span class="n">get_theme</span><span class="p">(</span><span class="n">theme_name</span><span class="p">)</span>
+</span><span data-line="384">            <span class="k">if</span> <span class="n">theme</span><span class="p">:</span>
+</span><span data-line="385">                <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">body[data-theme='</span><span class="si">{</span><span class="n">theme_name</span><span class="si">}</span><span class="s2">'] </span><span class="se">{{\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="386">                <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">theme</span><span class="o">.</span><span class="n">to_css</span><span class="p">())</span>
+</span><span data-line="387">                <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="388">
+</span><span data-line="389">        <span class="c1"># Add custom theme</span>
+</span><span data-line="390">        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">custom_theme</span><span class="p">:</span>
+</span><span data-line="391">            <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">body[data-theme='</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">custom_theme</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">'] </span><span class="se">{{\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="392">            <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">custom_theme</span><span class="o">.</span><span class="n">to_css</span><span class="p">())</span>
+</span><span data-line="393">            <span class="n">css_parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</span><span data-line="394">
+</span><span data-line="395">        <span class="k">return</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">css_parts</span><span class="p">)</span></div>
 
-</span><span data-line="392">
+</span><span data-line="396">
 <div class="viewcode-block" id="ThemeConfig.get_js">
 <a class="viewcode-back" href="../../_autosummary/uf.themes.html#uf.ThemeConfig.get_js">[docs]</a>
-</span><span data-line="393">    <span class="k">def</span><span class="w"> </span><span class="nf">get_js</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span data-line="394"><span class="w">        </span><span class="sd">"""Get JavaScript for theme functionality.</span>
-</span><span data-line="395">
-</span><span data-line="396"><span class="sd">        Returns:</span>
-</span><span data-line="397"><span class="sd">            JavaScript string</span>
-</span><span data-line="398"><span class="sd">        """</span>
-</span><span data-line="399">        <span class="n">js</span> <span class="o">=</span> <span class="n">generate_theme_toggle_js</span><span class="p">()</span>
-</span><span data-line="400">
-</span><span data-line="401">        <span class="c1"># Set default theme</span>
-</span><span data-line="402">        <span class="n">js</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">window.ufTheme.set(window.ufTheme.get() || '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">default_theme</span><span class="si">}</span><span class="s2">');</span><span class="se">\n</span><span class="s2">"</span>
-</span><span data-line="403">
-</span><span data-line="404">        <span class="k">return</span> <span class="n">js</span></div>
+</span><span data-line="397">    <span class="k">def</span><span class="w"> </span><span class="nf">get_js</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="398"><span class="w">        </span><span class="sd">"""Get JavaScript for theme functionality.</span>
+</span><span data-line="399">
+</span><span data-line="400"><span class="sd">        Returns:</span>
+</span><span data-line="401"><span class="sd">            JavaScript string</span>
+</span><span data-line="402"><span class="sd">        """</span>
+</span><span data-line="403">        <span class="n">js</span> <span class="o">=</span> <span class="n">generate_theme_toggle_js</span><span class="p">()</span>
+</span><span data-line="404">
+</span><span data-line="405">        <span class="c1"># Set default theme</span>
+</span><span data-line="406">        <span class="n">js</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">window.ufTheme.set(window.ufTheme.get() || '</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">default_theme</span><span class="si">}</span><span class="s2">');</span><span class="se">\n</span><span class="s2">"</span>
+</span><span data-line="407">
+</span><span data-line="408">        <span class="k">return</span> <span class="n">js</span></div>
 
-</span><span data-line="405">
+</span><span data-line="409">
 <div class="viewcode-block" id="ThemeConfig.get_toggle_button_html">
 <a class="viewcode-back" href="../../_autosummary/uf.themes.html#uf.ThemeConfig.get_toggle_button_html">[docs]</a>
-</span><span data-line="406">    <span class="k">def</span><span class="w"> </span><span class="nf">get_toggle_button_html</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-</span><span data-line="407"><span class="w">        </span><span class="sd">"""Get HTML for theme toggle button.</span>
-</span><span data-line="408">
-</span><span data-line="409"><span class="sd">        Returns:</span>
-</span><span data-line="410"><span class="sd">            HTML string or empty if toggle not allowed</span>
-</span><span data-line="411"><span class="sd">        """</span>
-</span><span data-line="412">        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">allow_toggle</span><span class="p">:</span>
-</span><span data-line="413">            <span class="k">return</span> <span class="s2">""</span>
-</span><span data-line="414">
-</span><span data-line="415">        <span class="k">return</span> <span class="n">create_theme_toggle_button</span><span class="p">()</span></div>
+</span><span data-line="410">    <span class="k">def</span><span class="w"> </span><span class="nf">get_toggle_button_html</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span data-line="411"><span class="w">        </span><span class="sd">"""Get HTML for theme toggle button.</span>
+</span><span data-line="412">
+</span><span data-line="413"><span class="sd">        Returns:</span>
+</span><span data-line="414"><span class="sd">            HTML string or empty if toggle not allowed</span>
+</span><span data-line="415"><span class="sd">        """</span>
+</span><span data-line="416">        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">allow_toggle</span><span class="p">:</span>
+</span><span data-line="417">            <span class="k">return</span> <span class="s2">""</span>
+</span><span data-line="418">
+</span><span data-line="419">        <span class="k">return</span> <span class="n">create_theme_toggle_button</span><span class="p">()</span></div>
 </div>
 
 </span></pre></div>
@@ -601,7 +605,7 @@ data-aria-dark="Switch to auto color mode">
     </div>
   </div>
 </footer>
-      <script src="../../_static/documentation_options.js?v=3d116926"></script>
+      <script src="../../_static/documentation_options.js?v=17aaaefc"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>

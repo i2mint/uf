@@ -15,7 +15,7 @@ Basic usage:
 ...     return x + y
 >>>
 >>> app = mk_rjsf_app([add])
->>> # app.run()  # Start the web server
+>>> # uvicorn.run(app)  # Start the web server (or use UfApp(...).run())
 ```
 
 The main entry points are:
@@ -501,7 +501,7 @@ Convert history to dictionary.
 * **Returns:**
   Dictionary representation
 
-### *class* uf.ConditionalFieldConfig(field_name, , condition, then_schema=None, else_schema=None)
+### *class* uf.ConditionalFieldConfig(field_name, `*`, condition, then_schema=None, else_schema=None)
 
 Bases: [`object`](https://docs.python.org/3/builtins/functions.html#object)
 
@@ -1092,7 +1092,7 @@ Whether the group starts collapsed in UI
 ['add', 'subtract']
 ```
 
-#### add_function(func, , name=None)
+#### add_function(func, `*`, name=None)
 
 Add a function to this group.
 
@@ -1193,7 +1193,7 @@ Get all groups, sorted by order.
 * **Returns:**
   List of FunctionGroup objects sorted by order
 
-#### group(name, funcs=None, , description='', icon=None, order=0, collapsed=False)
+#### group(name, funcs=None, `*`, description='', icon=None, order=0, collapsed=False)
 
 Create and add a function group.
 
@@ -1244,7 +1244,7 @@ Convert organization to dictionary format.
 [{'name': 'ping', 'description': ''}]
 ```
 
-### *class* uf.FunctionSpecStore(funcs, , rjsf_config=None, ui_schema_factory=None, param_to_prop_type=None, validate=False)
+### *class* uf.FunctionSpecStore(funcs, `*`, rjsf_config=None, ui_schema_factory=None, param_to_prop_type=None, validate=False)
 
 Bases: [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)
 
@@ -1517,7 +1517,7 @@ Create output transformation for qh.
 >>> # pass it as ``mk_rjsf_app([my_func], output_trans=output_trans)``
 ```
 
-#### register_type(py_type, , to_json=None, from_json=None, ui_widget=None, ui_config=None, json_schema_type=None, json_schema_format=None)
+#### register_type(py_type, `*`, to_json=None, from_json=None, ui_widget=None, ui_config=None, json_schema_type=None, json_schema_format=None)
 
 Register a type with both qh and UI configuration.
 
@@ -2451,7 +2451,8 @@ Run the web application.
 * **Parameters:**
   * **host** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Host to bind to
   * **port** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Port to listen on
-  * **\*\*kwargs** – Additional arguments passed to app.run()
+  * **\*\*kwargs** – Additional arguments passed to `uvicorn.run` (or to the
+    `run` method of an app that has one)
 
 ### *class* uf.UfAppTester(app)
 
@@ -2558,7 +2559,7 @@ running a web server.
 30
 ```
 
-#### call_function(func_name, params, , expect_success=True)
+#### call_function(func_name, params, `*`, expect_success=True)
 
 Call a function with the given parameters.
 
@@ -3493,7 +3494,7 @@ Create a uf app with grouped function navigation.
 'FastAPI'
 ```
 
-### uf.mk_rjsf_app(funcs, , config=None, input_trans=None, output_trans=None, rjsf_config=None, ui_schema_factory=None, param_to_prop_type=None, page_title='Function Interface', function_display_names=None, custom_css=None, rjsf_theme='default', add_ui=True, \*\*qh_kwargs)
+### uf.mk_rjsf_app(funcs, `*`, config=None, input_trans=None, output_trans=None, rjsf_config=None, ui_schema_factory=None, param_to_prop_type=None, page_title='Function Interface', function_display_names=None, custom_css=None, rjsf_theme='default', add_ui=True, \*\*qh_kwargs)
 
 Create an RJSF-backed web app from a list of functions.
 
@@ -3537,7 +3538,7 @@ web interface for your functions.
 ...     return f"Hello, {name}!"
 ...
 >>> app = mk_rjsf_app([add, greet])
->>> # app.run()  # Start the web server
+>>> # uvicorn.run(app)  # Start the web server (or use UfApp(...).run())
 ```
 
 Example with customization:
@@ -3660,7 +3661,7 @@ Decorator to require authentication for a function.
 ...     pass
 ```
 
-### uf.requires_auth(, roles=None, permissions=None)
+### uf.requires_auth(`*`, roles=None, permissions=None)
 
 Decorator to mark a function as requiring authentication.
 
@@ -3717,7 +3718,7 @@ Decorator to add retry logic to async functions.
 ...     return await external_api.fetch()
 ```
 
-### uf.test_ui_function(func, test_inputs, , expected_output=None, expected_exception=None)
+### uf.test_ui_function(func, test_inputs, `*`, expected_output=None, expected_exception=None)
 
 Test a function with form-like input.
 
@@ -3759,7 +3760,7 @@ Decorator to add timeout to async functions.
 ...     await asyncio.sleep(10)  # Will timeout after 5s
 ```
 
-### uf.ui_config(, title=None, description=None, group=None, fields=None, hidden=False, icon=None, order=None)
+### uf.ui_config(`*`, title=None, description=None, group=None, fields=None, hidden=False, icon=None, order=None)
 
 Decorator to add UI configuration to functions.
 

@@ -84,9 +84,10 @@ Run the web application.
 * **Parameters:**
   * **host** ([`str`](https://docs.python.org/3/builtins/stdtypes.html#str)) – Host to bind to
   * **port** ([`int`](https://docs.python.org/3/builtins/functions.html#int)) – Port to listen on
-  * **\*\*kwargs** – Additional arguments passed to app.run()
+  * **\*\*kwargs** – Additional arguments passed to `uvicorn.run` (or to the
+    `run` method of an app that has one)
 
-### uf.base.mk_rjsf_app(funcs, , config=None, input_trans=None, output_trans=None, rjsf_config=None, ui_schema_factory=None, param_to_prop_type=None, page_title='Function Interface', function_display_names=None, custom_css=None, rjsf_theme='default', add_ui=True, \*\*qh_kwargs)
+### uf.base.mk_rjsf_app(funcs, `*`, config=None, input_trans=None, output_trans=None, rjsf_config=None, ui_schema_factory=None, param_to_prop_type=None, page_title='Function Interface', function_display_names=None, custom_css=None, rjsf_theme='default', add_ui=True, \*\*qh_kwargs)
 
 Create an RJSF-backed web app from a list of functions.
 
@@ -130,7 +131,7 @@ web interface for your functions.
 ...     return f"Hello, {name}!"
 ...
 >>> app = mk_rjsf_app([add, greet])
->>> # app.run()  # Start the web server
+>>> # uvicorn.run(app)  # Start the web server (or use UfApp(...).run())
 ```
 
 Example with customization:

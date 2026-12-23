@@ -286,7 +286,7 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="150"><span class="sd">        ...     return f"Hello, {name}!"</span>
 </span><span data-line="151"><span class="sd">        ...</span>
 </span><span data-line="152"><span class="sd">        &gt;&gt;&gt; app = mk_rjsf_app([add, greet])</span>
-</span><span data-line="153"><span class="sd">        &gt;&gt;&gt; # app.run()  # Start the web server</span>
+</span><span data-line="153"><span class="sd">        &gt;&gt;&gt; # uvicorn.run(app)  # Start the web server (or use UfApp(...).run())</span>
 </span><span data-line="154">
 </span><span data-line="155"><span class="sd">    Example with customization:</span>
 </span><span data-line="156"><span class="sd">        &gt;&gt;&gt; from uf import mk_rjsf_app, RjsfFieldConfig</span>
@@ -390,70 +390,69 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="249"><span class="sd">        Args:</span>
 </span><span data-line="250"><span class="sd">            host: Host to bind to</span>
 </span><span data-line="251"><span class="sd">            port: Port to listen on</span>
-</span><span data-line="252"><span class="sd">            **kwargs: Additional arguments passed to app.run()</span>
-</span><span data-line="253"><span class="sd">        """</span>
-</span><span data-line="254">        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="p">,</span> <span class="s2">"run"</span><span class="p">):</span>
-</span><span data-line="255">            <span class="c1"># Bottle app</span>
+</span><span data-line="252"><span class="sd">            **kwargs: Additional arguments passed to ``uvicorn.run`` (or to the</span>
+</span><span data-line="253"><span class="sd">                ``run`` method of an app that has one)</span>
+</span><span data-line="254"><span class="sd">        """</span>
+</span><span data-line="255">        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="p">,</span> <span class="s2">"run"</span><span class="p">):</span>  <span class="c1"># e.g. a Bottle app</span>
 </span><span data-line="256">            <span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">port</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
 </span><span data-line="257">        <span class="k">else</span><span class="p">:</span>
-</span><span data-line="258">            <span class="c1"># FastAPI or other - provide guidance</span>
-</span><span data-line="259">            <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span>
-</span><span data-line="260">                <span class="s2">"For FastAPI apps, use: uvicorn.run(app.app, host='...', port=...)"</span>
-</span><span data-line="261">            <span class="p">)</span></div>
+</span><span data-line="258">            <span class="kn">import</span><span class="w"> </span><span class="nn">uvicorn</span>  <span class="c1"># (a dependency of qh)</span>
+</span><span data-line="259">
+</span><span data-line="260">            <span class="n">uvicorn</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">app</span><span class="p">,</span> <span class="n">host</span><span class="o">=</span><span class="n">host</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="n">port</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
-</span><span data-line="262">
+</span><span data-line="261">
 <div class="viewcode-block" id="UfApp.call">
 <a class="viewcode-back" href="../../_autosummary/uf.base.html#uf.UfApp.call">[docs]</a>
-</span><span data-line="263">    <span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-</span><span data-line="264"><span class="w">        </span><span class="sd">"""Call a function directly by name.</span>
-</span><span data-line="265">
-</span><span data-line="266"><span class="sd">        Args:</span>
-</span><span data-line="267"><span class="sd">            func_name: Name of the function to call</span>
-</span><span data-line="268"><span class="sd">            **kwargs: Arguments to pass to the function</span>
-</span><span data-line="269">
-</span><span data-line="270"><span class="sd">        Returns:</span>
-</span><span data-line="271"><span class="sd">            Result of the function call</span>
-</span><span data-line="272">
-</span><span data-line="273"><span class="sd">        Raises:</span>
-</span><span data-line="274"><span class="sd">            KeyError: If function name not found</span>
-</span><span data-line="275"><span class="sd">        """</span>
-</span><span data-line="276">        <span class="k">if</span> <span class="n">func_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">funcs</span><span class="p">:</span>
-</span><span data-line="277">            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Function '</span><span class="si">{</span><span class="n">func_name</span><span class="si">}</span><span class="s2">' not found"</span><span class="p">)</span>
-</span><span data-line="278">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">funcs</span><span class="p">[</span><span class="n">func_name</span><span class="p">](</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
+</span><span data-line="262">    <span class="k">def</span><span class="w"> </span><span class="nf">call</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+</span><span data-line="263"><span class="w">        </span><span class="sd">"""Call a function directly by name.</span>
+</span><span data-line="264">
+</span><span data-line="265"><span class="sd">        Args:</span>
+</span><span data-line="266"><span class="sd">            func_name: Name of the function to call</span>
+</span><span data-line="267"><span class="sd">            **kwargs: Arguments to pass to the function</span>
+</span><span data-line="268">
+</span><span data-line="269"><span class="sd">        Returns:</span>
+</span><span data-line="270"><span class="sd">            Result of the function call</span>
+</span><span data-line="271">
+</span><span data-line="272"><span class="sd">        Raises:</span>
+</span><span data-line="273"><span class="sd">            KeyError: If function name not found</span>
+</span><span data-line="274"><span class="sd">        """</span>
+</span><span data-line="275">        <span class="k">if</span> <span class="n">func_name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">funcs</span><span class="p">:</span>
+</span><span data-line="276">            <span class="k">raise</span> <span class="ne">KeyError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Function '</span><span class="si">{</span><span class="n">func_name</span><span class="si">}</span><span class="s2">' not found"</span><span class="p">)</span>
+</span><span data-line="277">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">funcs</span><span class="p">[</span><span class="n">func_name</span><span class="p">](</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
 
-</span><span data-line="279">
+</span><span data-line="278">
 <div class="viewcode-block" id="UfApp.get_spec">
 <a class="viewcode-back" href="../../_autosummary/uf.base.html#uf.UfApp.get_spec">[docs]</a>
-</span><span data-line="280">    <span class="k">def</span><span class="w"> </span><span class="nf">get_spec</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
-</span><span data-line="281"><span class="w">        </span><span class="sd">"""Get RJSF specification for a function.</span>
-</span><span data-line="282">
-</span><span data-line="283"><span class="sd">        Args:</span>
-</span><span data-line="284"><span class="sd">            func_name: Name of the function</span>
-</span><span data-line="285">
-</span><span data-line="286"><span class="sd">        Returns:</span>
-</span><span data-line="287"><span class="sd">            Dictionary with schema and uiSchema</span>
-</span><span data-line="288">
-</span><span data-line="289"><span class="sd">        Raises:</span>
-</span><span data-line="290"><span class="sd">            KeyError: If function name not found</span>
-</span><span data-line="291"><span class="sd">        """</span>
-</span><span data-line="292">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">function_specs</span><span class="p">[</span><span class="n">func_name</span><span class="p">]</span></div>
+</span><span data-line="279">    <span class="k">def</span><span class="w"> </span><span class="nf">get_spec</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+</span><span data-line="280"><span class="w">        </span><span class="sd">"""Get RJSF specification for a function.</span>
+</span><span data-line="281">
+</span><span data-line="282"><span class="sd">        Args:</span>
+</span><span data-line="283"><span class="sd">            func_name: Name of the function</span>
+</span><span data-line="284">
+</span><span data-line="285"><span class="sd">        Returns:</span>
+</span><span data-line="286"><span class="sd">            Dictionary with schema and uiSchema</span>
+</span><span data-line="287">
+</span><span data-line="288"><span class="sd">        Raises:</span>
+</span><span data-line="289"><span class="sd">            KeyError: If function name not found</span>
+</span><span data-line="290"><span class="sd">        """</span>
+</span><span data-line="291">        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">function_specs</span><span class="p">[</span><span class="n">func_name</span><span class="p">]</span></div>
 
-</span><span data-line="293">
+</span><span data-line="292">
 <div class="viewcode-block" id="UfApp.list_functions">
 <a class="viewcode-back" href="../../_autosummary/uf.base.html#uf.UfApp.list_functions">[docs]</a>
-</span><span data-line="294">    <span class="k">def</span><span class="w"> </span><span class="nf">list_functions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-</span><span data-line="295"><span class="w">        </span><span class="sd">"""Get list of all function names.</span>
-</span><span data-line="296">
-</span><span data-line="297"><span class="sd">        Returns:</span>
-</span><span data-line="298"><span class="sd">            List of function name strings</span>
-</span><span data-line="299"><span class="sd">        """</span>
-</span><span data-line="300">        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">funcs</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></div>
+</span><span data-line="293">    <span class="k">def</span><span class="w"> </span><span class="nf">list_functions</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+</span><span data-line="294"><span class="w">        </span><span class="sd">"""Get list of all function names.</span>
+</span><span data-line="295">
+</span><span data-line="296"><span class="sd">        Returns:</span>
+</span><span data-line="297"><span class="sd">            List of function name strings</span>
+</span><span data-line="298"><span class="sd">        """</span>
+</span><span data-line="299">        <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">funcs</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span></div>
 
-</span><span data-line="301">
-</span><span data-line="302">    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-</span><span data-line="303"><span class="w">        </span><span class="sd">"""String representation of UfApp."""</span>
-</span><span data-line="304">        <span class="n">func_names</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">list_functions</span><span class="p">())</span>
-</span><span data-line="305">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"UfApp(</span><span class="si">{</span><span class="n">func_names</span><span class="si">}</span><span class="s2">)"</span></div>
+</span><span data-line="300">
+</span><span data-line="301">    <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+</span><span data-line="302"><span class="w">        </span><span class="sd">"""String representation of UfApp."""</span>
+</span><span data-line="303">        <span class="n">func_names</span> <span class="o">=</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">list_functions</span><span class="p">())</span>
+</span><span data-line="304">        <span class="k">return</span> <span class="sa">f</span><span class="s2">"UfApp(</span><span class="si">{</span><span class="n">func_names</span><span class="si">}</span><span class="s2">)"</span></div>
 
 </span></pre></div>
         </article><button class="back-to-top" type="button">
@@ -482,7 +481,7 @@ data-aria-dark="Switch to auto color mode">
     </div>
   </div>
 </footer>
-      <script src="../../_static/documentation_options.js?v=3d116926"></script>
+      <script src="../../_static/documentation_options.js?v=17aaaefc"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>

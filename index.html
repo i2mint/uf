@@ -254,7 +254,7 @@ data-aria-dark="Switch to auto color mode">
 </section>
 <section id="quick-start">
 <h2>Quick Start<a class="headerlink" href="#quick-start" title="Link to this heading">#</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">uf</span><span class="w"> </span><span class="kn">import</span> <span class="n">mk_rjsf_app</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span data-line="1"><span class="kn">from</span><span class="w"> </span><span class="nn">uf</span><span class="w"> </span><span class="kn">import</span> <span class="n">UfApp</span>
 </span><span data-line="2">
 </span><span data-line="3">
 </span><span data-line="4"><span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">x</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
@@ -267,14 +267,12 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="11">    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">!"</span>
 </span><span data-line="12">
 </span><span data-line="13">
-</span><span data-line="14"><span class="c1"># Create the app</span>
-</span><span data-line="15"><span class="n">app</span> <span class="o">=</span> <span class="n">mk_rjsf_app</span><span class="p">([</span><span class="n">add</span><span class="p">,</span> <span class="n">greet</span><span class="p">])</span>
-</span><span data-line="16">
-</span><span data-line="17"><span class="c1"># Run it (for Bottle apps)</span>
-</span><span data-line="18"><span class="n">app</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s2">"localhost"</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">8080</span><span class="p">)</span>
+</span><span data-line="14"><span class="c1"># Create the app and run it</span>
+</span><span data-line="15"><span class="n">UfApp</span><span class="p">([</span><span class="n">add</span><span class="p">,</span> <span class="n">greet</span><span class="p">])</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">host</span><span class="o">=</span><span class="s2">"localhost"</span><span class="p">,</span> <span class="n">port</span><span class="o">=</span><span class="mi">8080</span><span class="p">)</span>
 </span></pre></div>
 </div>
-<p>Then open http://localhost:8080 in your browser!</p>
+<p>Then open http://localhost:8080 in your browser! (The page loads its form library from <a class="reference external" href="https://esm.sh">esm.sh</a>.)</p>
+<p><code class="docutils literal notranslate"><span class="pre">mk_rjsf_app([add,</span> <span class="pre">greet])</span></code> gives the FastAPI app itself, to mount or to serve your own way: <code class="docutils literal notranslate"><span class="pre">uvicorn.run(app)</span></code>.</p>
 </section>
 <section id="how-it-works">
 <h2>How It Works<a class="headerlink" href="#how-it-works" title="Link to this heading">#</a></h2>
@@ -999,7 +997,7 @@ data-aria-dark="Switch to auto color mode">
 </section>
 </section>
 
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-10-20 10:47 UTC from <a href="https://github.com/i2mint/uf/commit/7b38b8d0a741af1153b9625a2af05d79abbb83af">7b38b8d</a> (master) · uf 0.1.19 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-23 16:58 UTC from <a href="https://github.com/i2mint/uf/commit/bd8e01625efdff016897ab4c174a757b2b39a7e2">bd8e016</a> (master) · uf 0.1.20 · <a href="about-this-build.html">about this build</a></p>
         </article><button class="back-to-top" type="button">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
     <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
@@ -1034,7 +1032,7 @@ data-aria-dark="Switch to auto color mode">
     </div>
   </div>
 </footer>
-      <script src="_static/documentation_options.js?v=3d116926"></script>
+      <script src="_static/documentation_options.js?v=17aaaefc"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>

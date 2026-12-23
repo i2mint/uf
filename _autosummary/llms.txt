@@ -2,7 +2,6 @@
 
 > Minimal-boilerplate web UIs for Python functions
 
-
 ## Pages in this subsection
 
 - [uf](uf.html.md): uf - UI Fast: Minimal-boilerplate web UIs for Python functions.

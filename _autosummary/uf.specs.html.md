@@ -32,7 +32,7 @@ Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueEr
 
 The form spec of a function could not be generated (the cause is chained).
 
-### *class* uf.specs.FunctionSpecStore(funcs, , rjsf_config=None, ui_schema_factory=None, param_to_prop_type=None, validate=False)
+### *class* uf.specs.FunctionSpecStore(funcs, `*`, rjsf_config=None, ui_schema_factory=None, param_to_prop_type=None, validate=False)
 
 Bases: [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)
 
