@@ -1,5 +1,5 @@
 {
-  "collection_duration_seconds": 1.32265305519104,
+  "collection_duration_seconds": 1.6599175930023193,
   "commit_message": "Keep the original example lines, with the newer ones added below (#41)\n\nThe docstring examples show their original lines again; what changed since is said\non added lines. No behaviour changes.\n\nCo-authored-by: Claude Opus 5.6 <noreply@anthropic.com>",
   "commit_sha": "33f38c6dfe1c86ae281d732e141070f2262f9046",
   "metrics": {
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T18:30:04.429748Z",
+  "timestamp": "2026-12-23T18:30:08.560065Z",
   "workflow_status": {}
 }
