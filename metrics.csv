@@ -1,13 +1,8 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T18:25:41.919714Z
-commit_sha,003f6586d2c3aa73ccc2e14c8c6add2eeb52c5d4
-commit_message,"Keep the original example lines, with the newer ones added below
-
-The docstring examples show their original lines again; what changed since is said
-on added lines. No behaviour changes.
-
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+timestamp,2026-12-23T18:25:49.186614Z
+commit_sha,117c7f45344940a0de586990d6d3a65195c568f5
+commit_message,Merge 003f6586d2c3aa73ccc2e14c8c6add2eeb52c5d4 into 96177b9486f69757a9636a060abf26af09825a6d
 python_version,3.10
 metrics.umpyre_stats.num_functions,413
 metrics.umpyre_stats.num_classes,57
@@ -36,4 +31,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.6580126285552979
+collection_duration_seconds,1.802797794342041
