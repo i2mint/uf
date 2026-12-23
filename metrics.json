@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 7.726064920425415,
-  "commit_message": "Make the +SKIP'd doctests runnable (#35) (#37)\n\n* Make the +SKIP'd illustrative doctests runnable with self-contained fixtures (#35)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n* trans doctests: do not depend on mk_rjsf_app's input_trans kwargs (CI's qh differs) (#35)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\n\n---------\n\nCo-authored-by: Claude Sonnet 5.5 <noreply@anthropic.com>",
-  "commit_sha": "055bd2cfc73e2940b858d9cf51ab52164b409b33",
+  "collection_duration_seconds": 1.4476850032806396,
+  "commit_message": "The page shows its forms again, and UfApp.run serves the app\n\n- The page loads React and RJSF as pinned ES modules: the two script files it\n  asked for do not exist, so no form was ever shown.\n- UfApp.run runs a FastAPI app with uvicorn; it raised NotImplementedError.\n- Names, descriptions and results are put in the page as text, not HTML.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+  "commit_sha": "327a320484773d74a4ba3cce0a52691d398613f8",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -11,37 +11,36 @@
       "statements_total": 0
     },
     "umpyre_stats": {
-      "comment_lines": 43196,
-      "comment_lines_ratio": 0.0454517714153435,
-      "docs_lines": 119060,
-      "empty_lines": 134546,
-      "empty_lines_ratio": 0.14157222976314487,
-      "files_analyzed": 2355,
-      "function_lines": 544163,
-      "function_lines_ratio": 0.5725801529930448,
-      "mean_lines_per_function": 16.010915938447052,
-      "num_classes": 6672,
-      "num_functions": 33987,
-      "pypi_version": "0.1.18",
-      "total_lines": 950370
+      "comment_lines": 242,
+      "comment_lines_ratio": 0.027221597300337456,
+      "docs_lines": 2897,
+      "empty_lines": 1774,
+      "empty_lines_ratio": 0.19955005624296962,
+      "files_analyzed": 22,
+      "function_lines": 7321,
+      "function_lines_ratio": 0.8235095613048369,
+      "mean_lines_per_function": 18.82005141388175,
+      "num_classes": 56,
+      "num_functions": 389,
+      "pypi_version": "0.1.19",
+      "total_lines": 8890
     },
     "wily": {
-      "cyclomatic_avg": 0.0,
-      "error": "wily report failed: Usage: wily report [OPTIONS] FILE [METRICS]...\nTry 'wily report --help' for help.\n\nError: Invalid value for '-f' / '--format': 'json' is not one of 'CONSOLE', 'HTML'.\n",
-      "files_analyzed": 0,
-      "maintainability_index": 0.0,
-      "total_loc": 0
+      "cyclomatic_avg": 2.387719298245614,
+      "files_analyzed": 33,
+      "maintainability_index": 62.15397709376825,
+      "total_loc": 11526
     },
     "workflow_status": {
       "last_run_status": "success",
-      "last_success_timestamp": "2026-10-20T10:45:21Z",
+      "last_success_timestamp": "2026-10-20T10:48:48Z",
       "recent_failure_count": 2,
-      "run_url": "https://github.com/i2mint/uf/actions/runs/39410004801",
+      "run_url": "https://github.com/i2mint/uf/actions/runs/39410508321",
       "total_runs_analyzed": 10
     }
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-10-20T10:46:54.122505Z",
+  "timestamp": "2026-12-23T16:32:11.356479Z",
   "workflow_status": {}
 }
