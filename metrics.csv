@@ -1,36 +1,34 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T17:38:17.268484Z
-commit_sha,c91dad89d8fc321a4d800d0daf246b65c0006eab
-commit_message,"What decorators say reaches the app; values of registered types are converted (#39)
-
-What `ui_config`, `field_config`, `group`, `hidden` and `with_example` say reaches the app, and values of registered types are converted both ways."
+timestamp,2026-12-23T18:25:35.380736Z
+commit_sha,117c7f45344940a0de586990d6d3a65195c568f5
+commit_message,Merge 003f6586d2c3aa73ccc2e14c8c6add2eeb52c5d4 into 96177b9486f69757a9636a060abf26af09825a6d
 python_version,3.10
 metrics.umpyre_stats.num_functions,413
 metrics.umpyre_stats.num_classes,57
-metrics.umpyre_stats.total_lines,9207
+metrics.umpyre_stats.total_lines,9209
 metrics.umpyre_stats.empty_lines,1827
 metrics.umpyre_stats.comment_lines,240
-metrics.umpyre_stats.docs_lines,2958
-metrics.umpyre_stats.function_lines,7612
-metrics.umpyre_stats.empty_lines_ratio,0.198435972629521
-metrics.umpyre_stats.comment_lines_ratio,0.02606712284131639
-metrics.umpyre_stats.function_lines_ratio,0.8267622461170848
-metrics.umpyre_stats.mean_lines_per_function,18.43099273607748
+metrics.umpyre_stats.docs_lines,2959
+metrics.umpyre_stats.function_lines,7613
+metrics.umpyre_stats.empty_lines_ratio,0.19839287653382562
+metrics.umpyre_stats.comment_lines_ratio,0.026061461613638832
+metrics.umpyre_stats.function_lines_ratio,0.8266912802693017
+metrics.umpyre_stats.mean_lines_per_function,18.433414043583536
 metrics.umpyre_stats.files_analyzed,22
-metrics.umpyre_stats.pypi_version,0.1.20
+metrics.umpyre_stats.pypi_version,0.1.21
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-12-23T17:30:46Z
+metrics.workflow_status.last_success_timestamp,2026-12-23T17:40:22Z
 metrics.workflow_status.recent_failure_count,0
-metrics.workflow_status.run_url,https://github.com/i2mint/uf/actions/runs/51394668853
+metrics.workflow_status.run_url,https://github.com/i2mint/uf/actions/runs/51396945690
 metrics.workflow_status.total_runs_analyzed,10
 metrics.wily.cyclomatic_avg,2.445324881141046
-metrics.wily.maintainability_index,60.02591981255603
-metrics.wily.total_loc,12292
+metrics.wily.maintainability_index,60.02325930925172
+metrics.wily.total_loc,12294
 metrics.wily.files_analyzed,34
 metrics.coverage.line_coverage,0.0
 metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.4697415828704834
+collection_duration_seconds,1.2994904518127441
