@@ -11,7 +11,7 @@ Basic usage:
     ...     return x + y
     >>>
     >>> app = mk_rjsf_app([add])
-    >>> # app.run()  # Start the web server
+    >>> # uvicorn.run(app)  # Start the web server (or use UfApp(...).run())
 
 The main entry points are:
 - `mk_rjsf_app`: Create a web app from functions (functional interface)

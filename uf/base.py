@@ -150,7 +150,7 @@ def mk_rjsf_app(
         ...     return f"Hello, {name}!"
         ...
         >>> app = mk_rjsf_app([add, greet])
-        >>> # app.run()  # Start the web server
+        >>> # uvicorn.run(app)  # Start the web server (or use UfApp(...).run())
 
     Example with customization:
         >>> from uf import mk_rjsf_app, RjsfFieldConfig
@@ -249,16 +249,15 @@ class UfApp:
         Args:
             host: Host to bind to
             port: Port to listen on
-            **kwargs: Additional arguments passed to app.run()
+            **kwargs: Additional arguments passed to ``uvicorn.run`` (or to the
+                ``run`` method of an app that has one)
         """
-        if hasattr(self.app, "run"):
-            # Bottle app
+        if hasattr(self.app, "run"):  # e.g. a Bottle app
             self.app.run(host=host, port=port, **kwargs)
         else:
-            # FastAPI or other - provide guidance
-            raise NotImplementedError(
-                "For FastAPI apps, use: uvicorn.run(app.app, host='...', port=...)"
-            )
+            import uvicorn  # (a dependency of qh)
+
+            uvicorn.run(self.app, host=host, port=port, **kwargs)
 
     def call(self, func_name: str, **kwargs) -> Any:
         """Call a function directly by name.
