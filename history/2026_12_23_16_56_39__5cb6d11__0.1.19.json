@@ -1,0 +1,46 @@
+{
+  "collection_duration_seconds": 1.7235686779022217,
+  "commit_message": "The page shows its forms again, and UfApp.run serves the app (#38)\n\nThe page of an app loads and its forms work, also when it is mounted under a path; `UfApp.run` starts the server.",
+  "commit_sha": "5cb6d1115e16d3569538781dda924a6ff31cd6ab",
+  "metrics": {
+    "coverage": {
+      "branch_coverage": 0.0,
+      "error": "No coverage file found",
+      "line_coverage": 0.0,
+      "statements_covered": 0,
+      "statements_total": 0
+    },
+    "umpyre_stats": {
+      "comment_lines": 244,
+      "comment_lines_ratio": 0.027391109115401886,
+      "docs_lines": 2897,
+      "empty_lines": 1775,
+      "empty_lines_ratio": 0.19925909295015717,
+      "files_analyzed": 22,
+      "function_lines": 7331,
+      "function_lines_ratio": 0.822968118545128,
+      "mean_lines_per_function": 18.845758354755784,
+      "num_classes": 56,
+      "num_functions": 389,
+      "pypi_version": "0.1.19",
+      "total_lines": 8908
+    },
+    "wily": {
+      "cyclomatic_avg": 2.3957968476357268,
+      "files_analyzed": 33,
+      "maintainability_index": 62.07769432385059,
+      "total_loc": 11555
+    },
+    "workflow_status": {
+      "last_run_status": "success",
+      "last_success_timestamp": "2026-12-23T16:44:17Z",
+      "recent_failure_count": 0,
+      "run_url": "https://github.com/i2mint/uf/actions/runs/51385049142",
+      "total_runs_analyzed": 10
+    }
+  },
+  "python_version": "3.10",
+  "schema_version": "1.0",
+  "timestamp": "2026-12-23T16:56:39.301748Z",
+  "workflow_status": {}
+}

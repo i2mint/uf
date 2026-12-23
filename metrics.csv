@@ -1,34 +1,36 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T16:44:11.525022Z
-commit_sha,c9e9b1a17e900c24a7e3e80a97f70b0a68ef780c
-commit_message,Merge b8f2a299cc1f342eea6182af6a00da770055c571 into a7598515073ae3acdc11af57c63cfbc67017d913
+timestamp,2026-12-23T16:56:39.301748Z
+commit_sha,5cb6d1115e16d3569538781dda924a6ff31cd6ab
+commit_message,"The page shows its forms again, and UfApp.run serves the app (#38)
+
+The page of an app loads and its forms work, also when it is mounted under a path; `UfApp.run` starts the server."
 python_version,3.10
-metrics.umpyre_stats.num_functions,403
-metrics.umpyre_stats.num_classes,57
-metrics.umpyre_stats.total_lines,9107
-metrics.umpyre_stats.empty_lines,1809
+metrics.umpyre_stats.num_functions,389
+metrics.umpyre_stats.num_classes,56
+metrics.umpyre_stats.total_lines,8908
+metrics.umpyre_stats.empty_lines,1775
 metrics.umpyre_stats.comment_lines,244
-metrics.umpyre_stats.docs_lines,2944
-metrics.umpyre_stats.function_lines,7521
-metrics.umpyre_stats.empty_lines_ratio,0.19863841001427474
-metrics.umpyre_stats.comment_lines_ratio,0.026792577138464918
-metrics.umpyre_stats.function_lines_ratio,0.8258482485999781
-metrics.umpyre_stats.mean_lines_per_function,18.662531017369727
+metrics.umpyre_stats.docs_lines,2897
+metrics.umpyre_stats.function_lines,7331
+metrics.umpyre_stats.empty_lines_ratio,0.19925909295015717
+metrics.umpyre_stats.comment_lines_ratio,0.027391109115401886
+metrics.umpyre_stats.function_lines_ratio,0.822968118545128
+metrics.umpyre_stats.mean_lines_per_function,18.845758354755784
 metrics.umpyre_stats.files_analyzed,22
 metrics.umpyre_stats.pypi_version,0.1.19
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-12-23T16:44:01Z
-metrics.workflow_status.recent_failure_count,1
-metrics.workflow_status.run_url,https://github.com/i2mint/uf/actions/runs/51385028296
+metrics.workflow_status.last_success_timestamp,2026-12-23T16:44:17Z
+metrics.workflow_status.recent_failure_count,0
+metrics.workflow_status.run_url,https://github.com/i2mint/uf/actions/runs/51385049142
 metrics.workflow_status.total_runs_analyzed,10
-metrics.wily.cyclomatic_avg,2.4257425742574257
-metrics.wily.maintainability_index,60.744679720678604
-metrics.wily.total_loc,11963
-metrics.wily.files_analyzed,34
+metrics.wily.cyclomatic_avg,2.3957968476357268
+metrics.wily.maintainability_index,62.07769432385059
+metrics.wily.total_loc,11555
+metrics.wily.files_analyzed,33
 metrics.coverage.line_coverage,0.0
 metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.7994487285614014
+collection_duration_seconds,1.7235686779022217
