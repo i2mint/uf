@@ -49,7 +49,8 @@ def ui_config(
     """Decorator to add UI configuration to functions.
 
     This decorator attaches metadata to functions that uf can use to
-    customize the generated UI.
+    customize the generated UI. Stacked decorators add up: the outer one wins where
+    both say something.
 
     Args:
         title: Custom title for the function in UI
@@ -74,35 +75,25 @@ def ui_config(
     """
 
     def decorator(func: Callable) -> Callable:
+        # What this decorator says is added to what those under it said
+        inner = get_ui_config(func) or {}
+        said = dict(
+            title=title, description=description, group=group, icon=icon, order=order
+        )
         config = {
-            "title": title,
-            "description": description,
-            "group": group,
-            "fields": fields or {},
-            "hidden": hidden,
-            "icon": icon,
-            "order": order if order is not None else 0,
+            **dict.fromkeys(said),
+            "order": 0,
+            **inner,
+            **{k: v for k, v in said.items() if v is not None},
+            "fields": {**inner.get("fields", {}), **(fields or {})},
+            "hidden": hidden or inner.get("hidden", False),
         }
-
-        setattr(func, _UI_CONFIG_ATTR, config)
-
-        # Also set group attribute for auto-grouping
-        if group:
-            setattr(func, _GROUP_ATTR, group)
-
-        # Set hidden attribute
-        if hidden:
-            setattr(func, _HIDDEN_ATTR, True)
-
-        # Set field configs
-        if fields:
-            setattr(func, _FIELD_CONFIGS_ATTR, fields)
 
         @wraps(func)
         def wrapper(*args, **kwargs):
             return func(*args, **kwargs)
 
-        # Copy metadata to wrapper
+        # On the wrapper only: ``func`` may be served as it is in another app
         setattr(wrapper, _UI_CONFIG_ATTR, config)
         if group:
             setattr(wrapper, _GROUP_ATTR, group)
@@ -283,9 +274,6 @@ def with_example(*example_args, **example_kwargs):
     """
 
     def decorator(func: Callable) -> Callable:
-        setattr(func, "__uf_example_args__", example_args)
-        setattr(func, "__uf_example_kwargs__", example_kwargs)
-
         @wraps(func)
         def wrapper(*args, **kwargs):
             return func(*args, **kwargs)

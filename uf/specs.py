@@ -5,6 +5,7 @@ form specs and OpenAPI schemas.
 """
 
 import inspect
+import json
 import os
 import sys
 import warnings
@@ -13,7 +14,15 @@ from typing import Callable, Iterable, Optional, Any, Union
 from collections.abc import Mapping
 from functools import cached_property
 
+from uf.decorators import (
+    get_example,
+    get_field_configs,
+    get_group,
+    get_ui_config,
+    is_hidden,
+)
 from uf.optional import import_optional
+from uf.rjsf_config import apply_field_configs
 
 # Only the absence of top-level ``ju`` means "not installed" (fall back). A missing
 # ``ju.rjsf`` (too-old ju, stray namespace dir) or a missing dependency *of* ju is
@@ -215,6 +224,96 @@ def _drop_unfillable_fields(func: Callable, form_spec: dict) -> None:
             break
 
 
+def _description_of(func: Callable, name: str) -> str:
+    """What ``ui_config`` says ``func`` does, else its docstring."""
+    said = (get_ui_config(func) or {}).get("description")
+    return said or doc_of_func(func) or f"Execute {name}"
+
+
+def _example_values(func: Callable) -> dict:
+    """``{parameter: value}`` of the example that ``with_example`` gave ``func``, as JSON
+    values: without those that JSON can't hold.
+
+    >>> from uf.decorators import with_example
+    >>> _example_values(with_example(1, z={2})(lambda x, y=0, z=None: None))
+    {'x': 1}
+    """
+    args, kwargs = get_example(func) or ((), {})
+    try:
+        values = inspect.signature(func).bind_partial(*args, **kwargs).arguments
+    except TypeError:  # the example doesn't fit the function
+        return {}
+    return _as_json(dict(values))
+
+
+_NOT_JSON = object()
+
+
+def _as_json(value):
+    """``value`` with the objects in it that JSON can't hold converted if they are of a
+    type registered with uf (dates...), else left out.
+
+    >>> _as_json({"a": 1, "b": {2}, "c": [1, float("nan")], "d": {"e": "f"}})
+    {'a': 1, 'd': {'e': 'f'}}
+    """
+    from uf.trans import get_global_registry  # (which imports this module)
+
+    if isinstance(value, Mapping):
+        if not all(_is_jsonable({key: None}) for key in value):
+            return _NOT_JSON
+        items = {k: _as_json(v) for k, v in value.items()}
+        return {k: v for k, v in items.items() if v is not _NOT_JSON}
+    if isinstance(value, (list, tuple)):
+        items = list(map(_as_json, value))
+        return _NOT_JSON if any(x is _NOT_JSON for x in items) else items
+    if not _is_jsonable(value):
+        value = get_global_registry().mk_output_trans()(value)
+    return value if _is_jsonable(value) else _NOT_JSON
+
+
+def _is_jsonable(value) -> bool:
+    try:
+        json.dumps(value, allow_nan=False)
+    except (TypeError, ValueError):
+        return False
+    return True
+
+
+def _with_decorator_metadata(spec: dict) -> dict:
+    """``spec`` with what the decorators of its function say: the settings and examples
+    of its fields, and the function's title, description, group, order and hiding.
+
+    >>> from uf.decorators import ui_config
+    >>> @ui_config(title="Add up", group="Math")
+    ... def add(x, y): ...
+    >>> spec = dict(func=add, name="add", description="", schema={}, uiSchema={})
+    >>> spec = _with_decorator_metadata(spec)
+    >>> spec["title"], spec["group"], spec["schema"]
+    ('Add up', 'Math', {'title': 'Add up'})
+    """
+    func, name = spec["func"], spec["name"]
+    config = get_ui_config(func) or {}
+    schema, ui_schema = apply_field_configs(
+        spec["schema"], spec["uiSchema"], get_field_configs(func)
+    )
+    properties = schema.get("properties", {})
+    for param, value in _example_values(func).items():
+        if param in properties:
+            properties[param]["examples"] = [value]
+    title, group = config.get("title") or name, get_group(func)
+    said = {"description": config["description"]} if config.get("description") else {}
+    return {
+        **spec,
+        "schema": _as_json({**schema, "title": title, **said}),
+        "uiSchema": _as_json(ui_schema),
+        "title": title,
+        "description": _description_of(func, name),
+        "group": group and str(group),
+        "order": config.get("order", 0),
+        "hidden": is_hidden(func),
+    }
+
+
 class JuNotInstalledWarning(UserWarning):
     """Emitted when ``ju`` is absent and uf falls back to basic form specs."""
 
@@ -349,6 +448,8 @@ class FunctionSpecStore(Mapping):
             - 'schema': JSON Schema for the function inputs
             - 'uiSchema': UI Schema for rendering hints
             - 'func': The original function object
+            - 'name', 'title', 'description', 'group', 'order', 'hidden': how the page
+              shows the function (see ``uf.ui_config``)
 
         Raises:
             KeyError: If function name not found
@@ -387,7 +488,7 @@ class FunctionSpecStore(Mapping):
 
         func_to_form_spec = self._func_to_form_spec
         if func_to_form_spec is None:
-            return self._generate_basic_spec(func_name, func)
+            return _with_decorator_metadata(self._generate_basic_spec(func_name, func))
 
         # ju nests the spec under a "rjsf" field by default; uf wants it flat
         rjsf_config = {"nest_under_field": None}
@@ -400,21 +501,20 @@ class FunctionSpecStore(Mapping):
             form_spec = form_spec[nest_under_field]
         _drop_unfillable_fields(func, form_spec)
 
+        spec = _with_decorator_metadata(
+            {
+                "schema": form_spec.get("schema", {}),
+                "uiSchema": form_spec.get("uiSchema", {}),
+                "func": func,
+                "name": func_name,
+            }
+        )
+
         # Apply custom UI schema factory if provided
         if self._ui_schema_factory:
-            ui_schema = self._ui_schema_factory(func)
-            if "uiSchema" in form_spec:
-                form_spec["uiSchema"].update(ui_schema)
-            else:
-                form_spec["uiSchema"] = ui_schema
+            spec["uiSchema"].update(self._ui_schema_factory(func))
 
-        return {
-            "schema": form_spec.get("schema", {}),
-            "uiSchema": form_spec.get("uiSchema", {}),
-            "func": func,
-            "name": func_name,
-            "description": doc_of_func(func) or f"Execute {func_name}",
-        }
+        return spec
 
     def _warn_ignored_options(self) -> None:
         """Warn about the options the basic fallback has no way to honour."""
@@ -494,7 +594,7 @@ class FunctionSpecStore(Mapping):
         return [
             {
                 "name": name,
-                "description": doc_of_func(func) or f"Execute {name}",
+                "description": _description_of(func, name),
             }
             for name, func in self._funcs.items()
         ]
