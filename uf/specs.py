@@ -243,15 +243,30 @@ def _example_values(func: Callable) -> dict:
         values = inspect.signature(func).bind_partial(*args, **kwargs).arguments
     except TypeError:  # the example doesn't fit the function
         return {}
-    values = _registered_to_json(dict(values))
-    return {k: v for k, v in values.items() if _is_jsonable(v)}
+    return _as_json(dict(values))
 
 
-def _registered_to_json(value):
-    """``value`` with what it holds of types registered with uf (dates...) converted"""
+_NOT_JSON = object()
+
+
+def _as_json(value):
+    """``value`` with the objects in it that JSON can't hold converted if they are of a
+    type registered with uf (dates...), else left out.
+
+    >>> _as_json({"a": 1, "b": {2}, "c": [1, float("nan")], "d": {"e": "f"}})
+    {'a': 1, 'd': {'e': 'f'}}
+    """
     from uf.trans import get_global_registry  # (which imports this module)
 
-    return get_global_registry().mk_output_trans()(value)
+    if isinstance(value, Mapping):
+        items = {k: _as_json(v) for k, v in value.items()}
+        return {k: v for k, v in items.items() if v is not _NOT_JSON}
+    if isinstance(value, (list, tuple)):
+        items = list(map(_as_json, value))
+        return _NOT_JSON if any(x is _NOT_JSON for x in items) else items
+    if not _is_jsonable(value):
+        value = get_global_registry().mk_output_trans()(value)
+    return value if _is_jsonable(value) else _NOT_JSON
 
 
 def _is_jsonable(value) -> bool:
@@ -287,8 +302,8 @@ def _with_decorator_metadata(spec: dict) -> dict:
     said = {"description": config["description"]} if config.get("description") else {}
     return {
         **spec,
-        "schema": _registered_to_json({**schema, "title": title, **said}),
-        "uiSchema": ui_schema,
+        "schema": _as_json({**schema, "title": title, **said}),
+        "uiSchema": _as_json(ui_schema),
         "title": title,
         "description": _description_of(func, name),
         "group": group and str(group),

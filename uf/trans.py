@@ -4,6 +4,7 @@ Provides a registry for custom type transformations that bridges between
 RJSF form data and qh's input transformation system.
 """
 
+import functools
 import inspect
 import re
 import types
@@ -44,15 +45,52 @@ def _type_to_read(annotation: Any) -> Any:
     return annotation
 
 
+def _resolved_signature(func: Callable) -> inspect.Signature:
+    """The signature of ``func``, string annotations replaced by what they name.
+
+    An annotation whose text can't be read (it names something that is only imported for
+    type checkers) is left out, as is what a class returns.
+    """
+    inner = func
+    while isinstance(inner, functools.partial):
+        inner = inner.func
+    if inspect.isclass(inner):  # (the fields of a NamedTuple are those of the class)
+        sources = (inner, type(inner).__call__, inner.__new__, inner.__init__)
+    elif inspect.isroutine(inner):
+        sources = (inner,)
+    else:
+        sources = (getattr(type(inner), "__call__", inner),)
+    hints = {}
+    for source in sources:
+        try:
+            hints.update(typing.get_type_hints(source))
+        except Exception:  # a name that isn't defined, or anything the text raises
+            pass
+
+    def resolved(name, annotation):
+        if annotation is not inspect.Parameter.empty:
+            annotation = hints.get(name, annotation)
+        is_text = isinstance(annotation, (str, typing.ForwardRef))
+        return inspect.Parameter.empty if is_text else annotation
+
+    sig = inspect.signature(func)
+    returned = "return", sig.return_annotation
+    return sig.replace(
+        parameters=[
+            p.replace(annotation=resolved(p.name, p.annotation))
+            for p in sig.parameters.values()
+        ],
+        return_annotation=(
+            inspect.Signature.empty if inspect.isclass(inner) else resolved(*returned)
+        ),
+    )
+
+
 def _annotated_params(func: Callable) -> dict[str, inspect.Parameter]:
     """The annotated parameters of ``func``, with the type to read each value as."""
-    try:  # annotations may be strings
-        hints = typing.get_type_hints(func.__init__ if inspect.isclass(func) else func)
-    except Exception:
-        hints = {}
     return {
-        name: param.replace(annotation=_type_to_read(hints.get(name, param.annotation)))
-        for name, param in inspect.signature(func).parameters.items()
+        name: param.replace(annotation=_type_to_read(param.annotation))
+        for name, param in _resolved_signature(func).parameters.items()
         if param.annotation is not inspect.Parameter.empty
     }
 
@@ -292,8 +330,8 @@ class InputTransformRegistry:
 
         return self._mk_output_trans()
 
-    def _mk_output_trans(self, *, leave=lambda py_type: False) -> Callable:
-        """Like ``mk_output_trans``, leaving results for whose type ``leave`` holds."""
+    def _mk_output_trans(self, *, leave=lambda py_type, handler: False) -> Callable:
+        """Like ``mk_output_trans``, leaving results for which ``leave(type, handler)``."""
 
         def output_trans(result: Any) -> Any:
             """Transform output to JSON-serializable form."""
@@ -302,7 +340,7 @@ class InputTransformRegistry:
 
             # Try to transform using registered handlers (a path is of a type of its own)
             handler = self._handler(type(result))
-            if leave(type(result)):
+            if leave(type(result), handler):
                 return result
 
             if handler and handler["to_json"]:
@@ -375,7 +413,7 @@ def register_common_types():
         return datetime.fromisoformat(re.sub("[zZ]$", "+00:00", text))
 
     def _json_number(x):
-        if not x.is_finite():  # JSON has no number for these
+        if not x.is_finite() or x.adjusted() > 308:  # more than a JSON number holds
             return str(x)
         return int(x) if x == x.to_integral_value() else float(x)
 
@@ -436,14 +474,17 @@ def register_common_types():
 # Auto-register common types on import
 # (stdlib types only: an ImportError here is a bug, so it is not swallowed)
 register_common_types()
+_COMMON_HANDLERS = list(_global_registry._type_handlers.values())
 
 
 def _mk_dflt_output_trans() -> Callable:
-    """The function that converts results of registered types, but for those that have a
-    conversion registered with qh, which qh applies."""
+    """The function that converts results of registered types. qh converts those that are
+    registered with qh, unless the user registered them with uf."""
     from qh.types import get_type_handler
 
-    def leave(py_type):
+    def leave(py_type, handler):
+        if handler and not any(handler is common for common in _COMMON_HANDLERS):
+            return False
         qh_handler = get_type_handler(py_type)
         return qh_handler is not None and qh_handler.python_type not in _JSON_TYPES
 

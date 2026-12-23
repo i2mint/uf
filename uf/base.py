@@ -10,7 +10,6 @@ defaults while allowing customization where needed.
 
 import functools
 import inspect
-import typing
 from typing import Callable, Iterable, Optional, Any, Union, Mapping as MappingType
 from uf.optional import import_optional
 from uf.specs import FunctionSpecStore, doc_of_func, name_funcs
@@ -18,6 +17,7 @@ from uf.routes import add_ui_routes
 from uf.trans import (
     _InputConversionError,
     _mk_dflt_output_trans,
+    _resolved_signature,
     get_global_registry,
 )
 
@@ -80,22 +80,7 @@ def _serve_as(
         target = inner.__init__  # (its globals are those of the class's module)
     else:
         target = getattr(type(inner), "__call__", inner)
-    try:  # string annotations name things of the user's module, not of this one
-        hints = typing.get_type_hints(target)
-    except Exception:
-        hints = {}
-    sig = inspect.signature(func)
-    sig = sig.replace(
-        parameters=[
-            p.replace(annotation=hints.get(p.name, p.annotation))
-            for p in sig.parameters.values()
-        ],
-        return_annotation=(
-            inspect.Signature.empty  # (not the None that ``__init__`` returns)
-            if inspect.isclass(inner)
-            else hints.get("return", sig.return_annotation)
-        ),
-    )
+    sig = _resolved_signature(func)
     if inspect.iscoroutinefunction(target):
 
         async def served(*args, **kwargs):
@@ -226,10 +211,7 @@ def mk_rjsf_app(
     # qh has no conversion by type of its own, so the served functions do it
     registry = get_global_registry()
     if input_trans is None:
-        # (served as such, so that string annotations are resolved)
-        input_trans = registry.mk_input_trans_for_funcs(
-            {name: _serve_as(func, name) for name, func in named_funcs.items()}
-        )
+        input_trans = registry.mk_input_trans_for_funcs(named_funcs)
     if output_trans is None:
         output_trans = _mk_dflt_output_trans()
 

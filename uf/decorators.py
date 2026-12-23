@@ -274,9 +274,6 @@ def with_example(*example_args, **example_kwargs):
     """
 
     def decorator(func: Callable) -> Callable:
-        setattr(func, "__uf_example_args__", example_args)
-        setattr(func, "__uf_example_kwargs__", example_kwargs)
-
         @wraps(func)
         def wrapper(*args, **kwargs):
             return func(*args, **kwargs)

@@ -4,7 +4,7 @@ from datetime import date, datetime, time
 from decimal import Decimal
 from functools import partial
 from pathlib import Path
-from typing import Annotated, Literal, Optional
+from typing import Annotated, Literal, NamedTuple, Optional
 from uuid import UUID
 
 import pytest
@@ -100,12 +100,15 @@ def test_an_example_that_does_not_fit_is_left_out():
 def test_examples_and_defaults_of_registered_types_are_written_as_json():
     noon = datetime(2024, 1, 2, 12)
 
-    @field_config(when=RjsfFieldConfig(default=noon))
+    config = RjsfFieldConfig(default=noon, ui_options={"min": noon})
+
+    @field_config(when=config)
     @with_example(when=noon, x=float("nan"))
     def func(when: datetime, x: float): ...
 
     answer = _client([func]).get("/api/functions/func/spec")
     when, x = answer.json()["schema"]["properties"].values()
+    assert "2024-01-02T12:00:00" in str(answer.json()["uiSchema"]["when"])
     assert when["default"] == when["examples"][0] == "2024-01-02T12:00:00"
     assert "examples" not in x
 
@@ -284,6 +287,58 @@ def test_a_conversion_registered_with_qh_is_left_to_qh():
     finally:
         _global_registry.unregister(Price)
     assert answer == "1.10 EUR"
+
+
+def test_a_conversion_registered_with_uf_wins_over_the_one_qh_comes_with(monkeypatch):
+    np = pytest.importorskip("numpy")
+    from uf import trans
+
+    registry = trans.get_global_registry()
+    handlers = {np.ndarray: {"to_json": lambda a: list(a.shape)}, **registry._type_handlers}
+    monkeypatch.setattr(registry, "_type_handlers", handlers)
+    client = _client({"f": lambda: np.zeros((2, 3))})
+    assert client.post("/f", json={}).json() == [2, 3]
+
+
+def test_a_huge_decimal_is_answered_as_text():
+    def echo(x: Decimal):
+        return x
+
+    answer = _client([echo]).post("/echo", json={"x": "1E+1000000"})
+    assert answer.json() == "1E+1000000"
+
+
+def test_classes_and_functions_with_annotations_that_cannot_be_read_are_served():
+    class Fields(NamedTuple):
+        when: "datetime"
+
+    class New:
+        def __new__(cls, when: "datetime"):
+            return [type(when).__name__]
+
+    class Partly:
+        def __init__(self, x: "OnlyForTypeCheckers" = 1, *, y: int = 2):  # noqa: F821
+            self.sum = x + y
+
+    def func(x: "OnlyForTypeCheckers") -> "OnlyForTypeCheckers":  # noqa: F821
+        return x
+
+    client = _client([Fields, New, Partly, func])
+    json = {"when": "2024-01-02T03:04:05"}
+    assert client.post("/New", json=json).json() == ["datetime"]
+    assert client.post("/Fields", json=json).json() == [json["when"]]
+    assert client.post("/Partly", json={"x": 2}).json() == {"sum": 4}
+    assert client.post("/func", json={"x": 3}).json() == 3
+
+
+def test_a_conversion_of_a_json_type_does_not_change_the_forms(monkeypatch):
+    from uf import trans
+
+    registry = trans.get_global_registry()
+    handlers = {str: {"to_json": str.upper}, **registry._type_handlers}
+    monkeypatch.setattr(registry, "_type_handlers", handlers)
+    schema = FunctionSpecStore([plain])["plain"]["schema"]
+    assert schema["properties"]["x"]["type"] == "integer"
 
 
 def test_a_registered_type_that_is_a_kind_of_text():
