@@ -7,6 +7,7 @@ RJSF form data and qh's input transformation system.
 import functools
 import inspect
 import re
+import sys
 import types
 import typing
 from typing import Callable, Iterable, Optional, Any, Type, Union
@@ -45,6 +46,27 @@ def _type_to_read(annotation: Any) -> Any:
     return annotation
 
 
+def _type_hints(obj) -> dict:
+    """The annotations of ``obj``, without those whose text can't be read."""
+    try:
+        return typing.get_type_hints(obj)
+    except Exception:  # a name that isn't defined, or anything the text raises
+        pass
+    hints = {}
+    for owner in reversed(obj.__mro__) if inspect.isclass(obj) else [obj]:
+        if inspect.isclass(owner):
+            names = vars(sys.modules.get(owner.__module__, typing))
+        else:
+            names = getattr(inspect.unwrap(owner), "__globals__", {})
+        for name, annotation in inspect.get_annotations(owner).items():
+            alone = types.SimpleNamespace(__annotations__={name: annotation})
+            try:
+                hints.update(typing.get_type_hints(alone, names))
+            except Exception:
+                hints.pop(name, None)
+    return hints
+
+
 def _resolved_signature(func: Callable) -> inspect.Signature:
     """The signature of ``func``, string annotations replaced by what they name.
 
@@ -62,10 +84,7 @@ def _resolved_signature(func: Callable) -> inspect.Signature:
         sources = (getattr(type(inner), "__call__", inner),)
     hints = {}
     for source in sources:
-        try:
-            hints.update(typing.get_type_hints(source))
-        except Exception:  # a name that isn't defined, or anything the text raises
-            pass
+        hints.update(_type_hints(source))
 
     def resolved(name, annotation):
         if annotation is not inspect.Parameter.empty:
@@ -415,7 +434,8 @@ def register_common_types():
     def _json_number(x):
         if not x.is_finite() or x.adjusted() > 308:  # more than a JSON number holds
             return str(x)
-        return int(x) if x == x.to_integral_value() else float(x)
+        number = int(x) if x == x.to_integral_value() else float(x)
+        return str(x) if number in (float("inf"), float("-inf")) else number
 
     # datetime types
     _global_registry.register_type(
@@ -479,13 +499,18 @@ _COMMON_HANDLERS = list(_global_registry._type_handlers.values())
 
 def _mk_dflt_output_trans() -> Callable:
     """The function that converts results of registered types. qh converts those that are
-    registered with qh, unless the user registered them with uf."""
+    registered with qh, unless the user registered them, or a type nearer to them, with uf.
+    """
     from qh.types import get_type_handler
 
     def leave(py_type, handler):
-        if handler and not any(handler is common for common in _COMMON_HANDLERS):
-            return False
         qh_handler = get_type_handler(py_type)
-        return qh_handler is not None and qh_handler.python_type not in _JSON_TYPES
+        if qh_handler is None or qh_handler.python_type in _JSON_TYPES:
+            return False
+        if handler is None or any(handler is common for common in _COMMON_HANDLERS):
+            return True
+        handlers = _global_registry._type_handlers
+        uf_type = next(x for x in py_type.__mro__ if handlers.get(x) is handler)
+        return not issubclass(uf_type, qh_handler.python_type)
 
     return _global_registry._mk_output_trans(leave=leave)

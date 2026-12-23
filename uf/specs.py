@@ -259,6 +259,8 @@ def _as_json(value):
     from uf.trans import get_global_registry  # (which imports this module)
 
     if isinstance(value, Mapping):
+        if not all(_is_jsonable({key: None}) for key in value):
+            return _NOT_JSON
         items = {k: _as_json(v) for k, v in value.items()}
         return {k: v for k, v in items.items() if v is not _NOT_JSON}
     if isinstance(value, (list, tuple)):

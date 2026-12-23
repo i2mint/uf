@@ -21,6 +21,7 @@ from uf import (
     mk_grouped_app,
     mk_rjsf_app,
     ui_config,
+    get_example,
     with_example,
 )
 from uf.templates import generate_index_html
@@ -92,6 +93,7 @@ def test_a_ui_schema_factory_wins_over_decorators():
 def test_an_example_that_does_not_fit_is_left_out():
     odd = with_example(1, 2, 3)(plain)
     other = with_example(x={1})(plain)
+    assert get_example(plain) is None  # (nothing is written on the function given)
     for func in (odd, other):
         spec = FunctionSpecStore([func])["plain"]
         assert "examples" not in spec["schema"]["properties"]["x"]
@@ -248,7 +250,10 @@ def test_a_default_of_another_type_is_left_as_it_is(py_type, default):
     func.__annotations__ = {"x": py_type}
     client = _client([func])
     for json in ({}, {"x": default}):
-        assert client.post("/func", json=json).json() == [type(default).__name__, default]
+        assert client.post("/func", json=json).json() == [
+            type(default).__name__,
+            default,
+        ]
 
 
 def test_an_annotation_that_cannot_be_hashed_is_passed_by():
@@ -269,7 +274,12 @@ def test_string_annotations_of_a_class_are_read():
 
 @pytest.mark.parametrize(
     "number, expected",
-    [("1.5", 1.5), ("2", 2), ("12345678901234567890", 12345678901234567890), ("NaN", "NaN")],
+    [
+        ("1.5", 1.5),
+        ("2", 2),
+        ("12345678901234567890", 12345678901234567890),
+        ("NaN", "NaN"),
+    ],
 )
 def test_decimals_are_answered_as_numbers(number, expected):
     func = {"f": lambda: {"x": Decimal(number)}}
@@ -294,10 +304,62 @@ def test_a_conversion_registered_with_uf_wins_over_the_one_qh_comes_with(monkeyp
     from uf import trans
 
     registry = trans.get_global_registry()
-    handlers = {np.ndarray: {"to_json": lambda a: list(a.shape)}, **registry._type_handlers}
+    handlers = {
+        np.ndarray: {"to_json": lambda a: list(a.shape)},
+        **registry._type_handlers,
+    }
     monkeypatch.setattr(registry, "_type_handlers", handlers)
     client = _client({"f": lambda: np.zeros((2, 3))})
     assert client.post("/f", json={}).json() == [2, 3]
+
+
+def test_the_conversion_of_the_nearest_type_is_used(monkeypatch):
+    from qh.types import register_type
+    from uf import trans
+
+    class Base: ...
+
+    class Sub(Base): ...
+
+    registry = trans.get_global_registry()
+    handlers = {Base: {"to_json": lambda x: "base"}, **registry._type_handlers}
+    monkeypatch.setattr(registry, "_type_handlers", handlers)
+    register_type(Sub, to_json=lambda x: "sub", from_json=Sub)
+    client = _client({"base": lambda: Base(), "sub": lambda: Sub()})
+    assert client.post("/base", json={}).json() == "base"
+    assert client.post("/sub", json={}).json() == "sub"
+
+
+@pytest.mark.parametrize("number", ["9" * 309 + ".5", "9" * 309, "-1E+400"])
+def test_a_decimal_beyond_a_float_is_answered(number):
+    def echo(x: Decimal):
+        return x
+
+    answer = _client([echo]).post("/echo", json={"x": number})
+    assert answer.status_code == 200
+    assert Decimal(str(answer.json())) == Decimal(number)
+
+
+def test_only_the_annotation_that_cannot_be_read_is_left_out():
+    def f(n: "int", when: "date", other: "OnlyForTypeCheckers" = None):  # noqa: F821
+        return [type(n).__name__, type(when).__name__]
+
+    client = _client([f])
+    json = {"n": 1, "when": "2024-01-02"}
+    assert client.post("/f", json=json).json() == ["int", "date"]
+    assert client.post("/f", json={"n": 1, "when": "no"}).status_code == 422
+
+
+@pytest.mark.parametrize("value", [{(0, 1): 2}, {date(2024, 1, 2): 1}])
+def test_a_value_with_keys_json_cannot_hold_leaves_the_form(value):
+    def f(x: dict):
+        return x
+
+    config = RjsfFieldConfig(default=value, ui_options={"o": value})
+    for func in (with_example(x=value)(f), field_config(x=config)(f)):
+        answer = _client([func]).get("/api/functions/f/spec")
+        assert answer.status_code == 200
+        assert "properties" in answer.json()["schema"]
 
 
 def test_a_huge_decimal_is_answered_as_text():
