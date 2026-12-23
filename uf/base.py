@@ -15,9 +15,16 @@ from typing import Callable, Iterable, Optional, Any, Union, Mapping as MappingT
 from uf.optional import import_optional
 from uf.specs import FunctionSpecStore, doc_of_func, name_funcs
 from uf.routes import add_ui_routes
+from uf.trans import _InputConversionError, get_global_registry
 
 
-def _serve_as(func: Callable, name: str) -> Callable:
+def _serve_as(
+    func: Callable,
+    name: str,
+    *,
+    input_trans: Optional[Callable] = None,
+    output_trans: Optional[Callable] = None,
+) -> Callable:
     """``func`` as something qh can route: a function whose ``__name__`` is ``name``.
 
     qh names a route after ``func.__name__``, which a ``functools.partial``, a callable
@@ -28,6 +35,9 @@ def _serve_as(func: Callable, name: str) -> Callable:
     is returned as it is. (So qh options that refer to a function, like
     ``async_funcs``, must use the served name when one was given.)
 
+    ``input_trans(name, kwargs)`` gives the keyword arguments to call ``func`` with, and
+    ``output_trans(result)`` what to answer; a callable that has one of them is wrapped.
+
     >>> import functools
     >>> def plus(x: int, y: int = 1) -> int:
     ...     return x + y
@@ -36,11 +46,27 @@ def _serve_as(func: Callable, name: str) -> Callable:
     ('plus_ten', '(x: int, *, y: int = 10) -> int', 11)
     >>> _serve_as(plus, 'plus') is plus
     True
+    >>> _serve_as(plus, 'plus', output_trans=str)(x=1)
+    '2'
     """
-    if getattr(func, "__name__", None) == name and (
-        inspect.isroutine(func) or inspect.isclass(func)
+    has_trans = input_trans is not None or output_trans is not None
+    if (
+        not has_trans
+        and getattr(func, "__name__", None) == name
+        and (inspect.isroutine(func) or inspect.isclass(func))
     ):
         return func
+    input_trans = input_trans or (lambda name, kwargs: kwargs)
+    output_trans = output_trans or (lambda result: result)
+
+    def converted(kwargs):
+        try:
+            return input_trans(name, kwargs)
+        except _InputConversionError as e:
+            from fastapi import HTTPException  # (a dependency of qh)
+
+            raise HTTPException(status_code=422, detail=str(e)) from e
+
     inner = func  # what the signature, annotations and awaiting are those of
     while isinstance(inner, functools.partial):
         inner = inner.func
@@ -65,12 +91,12 @@ def _serve_as(func: Callable, name: str) -> Callable:
     if inspect.iscoroutinefunction(target):
 
         async def served(*args, **kwargs):
-            return await func(*args, **kwargs)
+            return output_trans(await func(*args, **converted(kwargs)))
 
     else:
 
         def served(*args, **kwargs):
-            return func(*args, **kwargs)
+            return output_trans(func(*args, **converted(kwargs)))
 
     served.__name__ = served.__qualname__ = name
     served.__doc__ = doc_of_func(func)
@@ -122,8 +148,12 @@ def mk_rjsf_app(
             ``{name: callable}`` to name them yourself. The name is the route and the
             key of the form spec
         config: Optional qh.AppConfig for HTTP service configuration
-        input_trans: Optional input transformation function for qh
-        output_trans: Optional output transformation function for qh
+        input_trans: Optional function of a function's name and its keyword arguments
+            (as they come from JSON), returning those to call it with. By default,
+            values of the types registered in ``uf.trans`` (``register_type``), such as
+            ``datetime`` and ``Path``, are converted
+        output_trans: Optional function of a result, returning what to answer. By
+            default, values of the registered types are converted
         rjsf_config: Optional configuration dict for RJSF generation
         ui_schema_factory: Optional callable to customize UI schema
         param_to_prop_type: Optional callable to map parameters to types
@@ -185,17 +215,23 @@ def mk_rjsf_app(
         )
     mk_app = qh.mk_app
 
+    # qh has no conversion by type of its own, so the served functions do it
+    registry = get_global_registry()
+    if input_trans is None:
+        # (served as such, so that string annotations are resolved)
+        input_trans = registry.mk_input_trans_for_funcs(
+            {name: _serve_as(func, name) for name, func in named_funcs.items()}
+        )
+    if output_trans is None:
+        output_trans = registry.mk_output_trans()
+
     # Build the qh app with function endpoints
     app = mk_app(
-        [_serve_as(func, name) for name, func in named_funcs.items()],
+        [
+            _serve_as(func, name, input_trans=input_trans, output_trans=output_trans)
+            for name, func in named_funcs.items()
+        ],
         config=config,
-        # Only pass what was asked for: a qh that predates these would forward them to
-        # FastAPI and fail even when both are None.
-        **{
-            k: v
-            for k, v in dict(input_trans=input_trans, output_trans=output_trans).items()
-            if v is not None
-        },
         **qh_kwargs,
     )
 

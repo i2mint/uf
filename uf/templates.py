@@ -23,6 +23,39 @@ _JS_MODULES = {
 }
 
 
+def _function_list_html(function_specs: Mapping) -> str:
+    """The items of the sidebar: the functions without a group, then each group under
+    its name. Hidden functions are left out.
+
+    >>> specs = dict(f={}, g={"group": "G", "title": "Gee"}, h={"hidden": True})
+    >>> html = _function_list_html(specs)
+    >>> [x for x in ("f", "Gee", "h") if f'"function-name">{x}<' in html]
+    ['f', 'Gee']
+    """
+    groups = {None: []}
+    for name in function_specs:
+        spec = function_specs[name]
+        if not spec.get("hidden"):
+            groups.setdefault(spec.get("group") or None, []).append((name, spec))
+
+    def item(name, spec):
+        description = spec.get("description", f"Execute {name}")
+        return f"""
+        <div class="function-item" data-name="{escape(name)}">
+            <div class="function-name">{escape(spec.get("title") or name)}</div>
+            <div class="function-desc">{escape(description[:100])}</div>
+        </div>
+        """
+
+    html = []
+    for group, members in groups.items():
+        if group:
+            html.append(f'<h3 class="function-group">{escape(group)}</h3>')
+        members.sort(key=lambda member: member[1].get("order", 0))
+        html.extend(item(name, spec) for name, spec in members)
+    return "\n".join(html)
+
+
 def generate_index_html(
     function_specs: Mapping,
     *,
@@ -49,26 +82,7 @@ def generate_index_html(
     Returns:
         Complete HTML string for the web interface
     """
-    # Get function list for sidebar
-    func_list = []
-    for name in function_specs:
-        spec = function_specs[name]
-        func_list.append(
-            {"name": name, "description": spec.get("description", f"Execute {name}")}
-        )
-
-    # Generate function list HTML
-    func_list_html = "\n".join(
-        [
-            f"""
-        <div class="function-item" data-name="{escape(func["name"])}">
-            <div class="function-name">{escape(func["name"])}</div>
-            <div class="function-desc">{escape(func["description"][:100])}</div>
-        </div>
-        """
-            for func in func_list
-        ]
-    )
+    func_list_html = _function_list_html(function_specs)
 
     custom_styles = custom_css or ""
     page_title = escape(page_title)
@@ -131,6 +145,11 @@ def generate_index_html(
             flex: 1;
             overflow-y: auto;
             padding: 30px;
+        }}
+
+        .function-group {{
+            margin: 20px 0 10px;
+            font-size: 14px;
         }}
 
         .function-item {{
@@ -334,11 +353,14 @@ def generate_index_html(
                 return React.createElement('div', null, 'Error loading function specification');
             }}
 
+            // The title and the description are above the form, so not in it
+            const {{ title, description, ...schema }} = spec.schema;
+
             return React.createElement('div', {{ className: 'form-section' }},
-                React.createElement('h2', null, funcName),
-                React.createElement('div', {{ className: 'description' }}, spec.schema.description || ''),
+                React.createElement('h2', null, title || funcName),
+                React.createElement('div', {{ className: 'description' }}, description || ''),
                 React.createElement(Form, {{
-                    schema: spec.schema,
+                    schema: schema,
                     uiSchema: spec.uiSchema || {{}},
                     validator: validator,
                     onSubmit: handleSubmit

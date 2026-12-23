@@ -4,9 +4,57 @@ Provides a registry for custom type transformations that bridges between
 RJSF form data and qh's input transformation system.
 """
 
-from typing import Callable, Optional, Any, Type
+import inspect
+import re
+import types
+import typing
+from typing import Callable, Iterable, Optional, Any, Type, Union
 from collections.abc import Mapping
 from uf.rjsf_config import RjsfFieldConfig
+from uf.specs import name_funcs
+
+
+class _InputConversionError(ValueError):
+    """An input doesn't have the form its parameter's type is read from."""
+
+
+# What JSON itself gives: a value of these types may still have to be converted
+_JSON_TYPES = (str, int, float, bool, list, dict)
+
+
+def _is_converted(value: Any, py_type: Any) -> bool:
+    """Whether ``value`` is an object of ``py_type`` already (e.g. a default)."""
+    return (
+        isinstance(py_type, type)
+        and isinstance(value, py_type)
+        and not isinstance(value, _JSON_TYPES)
+    )
+
+
+def _type_to_read(annotation: Any) -> Any:
+    """The type to read a parameter's value as: ``X`` for ``Optional[X]``.
+
+    >>> _type_to_read(Optional[int]), _type_to_read(int)
+    (<class 'int'>, <class 'int'>)
+    """
+    if typing.get_origin(annotation) in (Union, getattr(types, "UnionType", Union)):
+        args = [a for a in typing.get_args(annotation) if a is not type(None)]
+        if len(args) == 1:
+            return args[0]
+    return annotation
+
+
+def _param_types(func: Callable) -> dict[str, Any]:
+    """``{parameter: type}`` for the annotated parameters of ``func``."""
+    try:  # annotations may be strings
+        hints = typing.get_type_hints(func)
+    except Exception:
+        hints = {}
+    return {
+        name: _type_to_read(hints.get(name, param.annotation))
+        for name, param in inspect.signature(func).parameters.items()
+        if param.annotation is not inspect.Parameter.empty
+    }
 
 
 class InputTransformRegistry:
@@ -99,6 +147,18 @@ class InputTransformRegistry:
         """
         return self._type_handlers.get(py_type)
 
+    def _handler(self, py_type: Type) -> Optional[dict]:
+        """The handler of a type, or of the first of its parents that has one."""
+        handlers = map(self.get_handler, py_type.__mro__)
+        return next((handler for handler in handlers if handler), None)
+
+    def _reads(self, py_type: Any) -> bool:
+        """Whether values can be read as ``py_type`` (not as one of its parents)."""
+        try:
+            return self.get_handler(py_type) is not None
+        except TypeError:  # an annotation that can't be hashed
+            return False
+
     def get_ui_config(self, py_type: Type) -> Optional[RjsfFieldConfig]:
         """Get UI configuration for a type.
 
@@ -156,18 +216,18 @@ class InputTransformRegistry:
 
     def mk_input_trans_for_funcs(
         self,
-        funcs: list[Callable],
+        funcs: Union[Iterable[Callable], Mapping],
     ) -> Callable:
-        """Create input transformation compatible with qh.
-
-        This creates a transformation function that can be passed to
-        qh.mk_app as the input_trans parameter.
+        """Create the function that converts the inputs of ``funcs``, to give to
+        ``mk_rjsf_app`` as ``input_trans``.
 
         Args:
-            funcs: List of functions to create transformation for
+            funcs: The functions, or a ``{name: function}`` mapping
 
         Returns:
-            Transformation function for qh
+            A function of the name of a function and its keyword arguments, returning
+            these with the values of registered types converted. It raises
+            ``_InputConversionError`` for a value that doesn't convert.
 
         Example:
             >>> from pathlib import Path
@@ -179,42 +239,37 @@ class InputTransformRegistry:
             >>> callable(input_trans)  # pass it as ``mk_rjsf_app([my_func], input_trans=...)``
             True
         """
-        import inspect
-
-        # Build mapping of func_name -> param_name -> type
-        func_type_map = {}
-        for func in funcs:
-            sig = inspect.signature(func)
-            param_types = {}
-            for param_name, param in sig.parameters.items():
-                if param.annotation != inspect.Parameter.empty:
-                    param_types[param_name] = param.annotation
-            func_type_map[func.__name__] = param_types
+        func_type_map = {
+            name: _param_types(func) for name, func in name_funcs(funcs).items()
+        }
 
         def input_trans(func_name: str, kwargs: dict) -> dict:
             """Transform input kwargs based on registered types."""
-            if func_name not in func_type_map:
-                return kwargs
+            param_types = func_type_map.get(func_name, {})
 
-            param_types = func_type_map[func_name]
-            transformed = {}
+            def convert(param_name, value):
+                py_type = param_types.get(param_name)
+                if not self._reads(py_type) or _is_converted(value, py_type):
+                    return value
+                try:
+                    return self.from_json(value, py_type)
+                except Exception as e:
+                    raise _InputConversionError(
+                        f"Parameter {param_name!r} is not a valid "
+                        f"{getattr(py_type, '__name__', py_type)}"
+                    ) from e
 
-            for param_name, value in kwargs.items():
-                if param_name in param_types:
-                    py_type = param_types[param_name]
-                    transformed[param_name] = self.from_json(value, py_type)
-                else:
-                    transformed[param_name] = value
-
-            return transformed
+            return {name: convert(name, value) for name, value in kwargs.items()}
 
         return input_trans
 
     def mk_output_trans(self) -> Callable:
-        """Create output transformation for qh.
+        """Create the function that converts results, to give to ``mk_rjsf_app`` as
+        ``output_trans``.
 
         Returns:
-            Transformation function for qh output
+            A function of a result, returning it with the values of registered types
+            converted, also those in lists, tuples and dicts
 
         Example:
             >>> from decimal import Decimal
@@ -232,9 +287,8 @@ class InputTransformRegistry:
             if result is None:
                 return None
 
-            # Try to transform using registered handlers
-            result_type = type(result)
-            handler = self.get_handler(result_type)
+            # Try to transform using registered handlers (a path is of a type of its own)
+            handler = self._handler(type(result))
 
             if handler and handler["to_json"]:
                 return handler["to_json"](result)
@@ -299,11 +353,14 @@ def register_common_types():
     from uuid import UUID
     from decimal import Decimal
 
+    def _datetime(text):  # (Python 3.10 doesn't read the Z that forms send)
+        return datetime.fromisoformat(re.sub("[zZ]$", "+00:00", text))
+
     # datetime types
     _global_registry.register_type(
         datetime,
         to_json=lambda dt: dt.isoformat(),
-        from_json=lambda s: datetime.fromisoformat(s) if isinstance(s, str) else s,
+        from_json=lambda s: _datetime(s) if isinstance(s, str) else s,
         ui_widget="datetime",
         json_schema_type="string",
         json_schema_format="date-time",
@@ -348,7 +405,7 @@ def register_common_types():
     _global_registry.register_type(
         Decimal,
         to_json=float,
-        from_json=Decimal,
+        from_json=lambda x: Decimal(str(x)),
         json_schema_type="number",
     )
 

@@ -302,7 +302,7 @@ def mk_grouped_app(
 
     # Collect all functions from all groups, under the names the groups show
     all_funcs = {}
-    for group in groups:
+    for group in sorted(groups, key=lambda group: group.order):
         for name, func in group.named_funcs.items():
             if name in all_funcs and all_funcs[name] != func:
                 raise ValueError(
@@ -314,6 +314,11 @@ def mk_grouped_app(
 
     # Create the app
     app = mk_rjsf_app(all_funcs, **mk_rjsf_app_kwargs)
+
+    # The page lists the functions by group
+    for group in groups:
+        for name in group.named_funcs:
+            app.function_specs[name]["group"] = group.name
 
     # Store organization metadata on the app
     app.function_groups = groups
