@@ -89,25 +89,11 @@ def ui_config(
             "hidden": hidden or inner.get("hidden", False),
         }
 
-        setattr(func, _UI_CONFIG_ATTR, config)
-
-        # Also set group attribute for auto-grouping
-        if group:
-            setattr(func, _GROUP_ATTR, group)
-
-        # Set hidden attribute
-        if hidden:
-            setattr(func, _HIDDEN_ATTR, True)
-
-        # Set field configs
-        if fields:
-            setattr(func, _FIELD_CONFIGS_ATTR, fields)
-
         @wraps(func)
         def wrapper(*args, **kwargs):
             return func(*args, **kwargs)
 
-        # Copy metadata to wrapper
+        # On the wrapper only: ``func`` may be served as it is in another app
         setattr(wrapper, _UI_CONFIG_ATTR, config)
         if group:
             setattr(wrapper, _GROUP_ATTR, group)

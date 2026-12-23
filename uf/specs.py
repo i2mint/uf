@@ -231,8 +231,8 @@ def _description_of(func: Callable, name: str) -> str:
 
 
 def _example_values(func: Callable) -> dict:
-    """``{parameter: value}`` of the example that ``with_example`` gave ``func``, without
-    the values that JSON can't hold.
+    """``{parameter: value}`` of the example that ``with_example`` gave ``func``, as JSON
+    values: without those that JSON can't hold.
 
     >>> from uf.decorators import with_example
     >>> _example_values(with_example(1, z={2})(lambda x, y=0, z=None: None))
@@ -243,12 +243,20 @@ def _example_values(func: Callable) -> dict:
         values = inspect.signature(func).bind_partial(*args, **kwargs).arguments
     except TypeError:  # the example doesn't fit the function
         return {}
+    values = _registered_to_json(dict(values))
     return {k: v for k, v in values.items() if _is_jsonable(v)}
+
+
+def _registered_to_json(value):
+    """``value`` with what it holds of types registered with uf (dates...) converted"""
+    from uf.trans import get_global_registry  # (which imports this module)
+
+    return get_global_registry().mk_output_trans()(value)
 
 
 def _is_jsonable(value) -> bool:
     try:
-        json.dumps(value)
+        json.dumps(value, allow_nan=False)
     except (TypeError, ValueError):
         return False
     return True
@@ -275,14 +283,15 @@ def _with_decorator_metadata(spec: dict) -> dict:
     for param, value in _example_values(func).items():
         if param in properties:
             properties[param]["examples"] = [value]
-    said = {k: config[k] for k in ("title", "description") if config.get(k)}
+    title, group = config.get("title") or name, get_group(func)
+    said = {"description": config["description"]} if config.get("description") else {}
     return {
         **spec,
-        "schema": {**schema, **said},
+        "schema": _registered_to_json({**schema, "title": title, **said}),
         "uiSchema": ui_schema,
-        "title": config.get("title") or name,
+        "title": title,
         "description": _description_of(func, name),
-        "group": get_group(func),
+        "group": group and str(group),
         "order": config.get("order", 0),
         "hidden": is_hidden(func),
     }

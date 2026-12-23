@@ -44,17 +44,22 @@ def _type_to_read(annotation: Any) -> Any:
     return annotation
 
 
-def _param_types(func: Callable) -> dict[str, Any]:
-    """``{parameter: type}`` for the annotated parameters of ``func``."""
+def _annotated_params(func: Callable) -> dict[str, inspect.Parameter]:
+    """The annotated parameters of ``func``, with the type to read each value as."""
     try:  # annotations may be strings
-        hints = typing.get_type_hints(func)
+        hints = typing.get_type_hints(func.__init__ if inspect.isclass(func) else func)
     except Exception:
         hints = {}
     return {
-        name: _type_to_read(hints.get(name, param.annotation))
+        name: param.replace(annotation=_type_to_read(hints.get(name, param.annotation)))
         for name, param in inspect.signature(func).parameters.items()
         if param.annotation is not inspect.Parameter.empty
     }
+
+
+def _is_default(value: Any, param: inspect.Parameter) -> bool:
+    """Whether ``value`` is the default of ``param`` (that need not be of its type)."""
+    return type(value) is type(param.default) and value == param.default
 
 
 class InputTransformRegistry:
@@ -239,17 +244,20 @@ class InputTransformRegistry:
             >>> callable(input_trans)  # pass it as ``mk_rjsf_app([my_func], input_trans=...)``
             True
         """
-        func_type_map = {
-            name: _param_types(func) for name, func in name_funcs(funcs).items()
+        params_of = {
+            name: _annotated_params(func) for name, func in name_funcs(funcs).items()
         }
 
         def input_trans(func_name: str, kwargs: dict) -> dict:
             """Transform input kwargs based on registered types."""
-            param_types = func_type_map.get(func_name, {})
+            params = params_of.get(func_name, {})
 
             def convert(param_name, value):
-                py_type = param_types.get(param_name)
-                if not self._reads(py_type) or _is_converted(value, py_type):
+                param = params.get(param_name)
+                if param is None or not self._reads(param.annotation):
+                    return value
+                py_type = param.annotation
+                if _is_converted(value, py_type) or _is_default(value, param):
                     return value
                 try:
                     return self.from_json(value, py_type)
@@ -282,6 +290,11 @@ class InputTransformRegistry:
             >>> # pass it as ``mk_rjsf_app([my_func], output_trans=output_trans)``
         """
 
+        return self._mk_output_trans()
+
+    def _mk_output_trans(self, *, leave=lambda py_type: False) -> Callable:
+        """Like ``mk_output_trans``, leaving results for whose type ``leave`` holds."""
+
         def output_trans(result: Any) -> Any:
             """Transform output to JSON-serializable form."""
             if result is None:
@@ -289,6 +302,8 @@ class InputTransformRegistry:
 
             # Try to transform using registered handlers (a path is of a type of its own)
             handler = self._handler(type(result))
+            if leave(type(result)):
+                return result
 
             if handler and handler["to_json"]:
                 return handler["to_json"](result)
@@ -353,14 +368,22 @@ def register_common_types():
     from uuid import UUID
     from decimal import Decimal
 
+    def _reader(py_type, read):
+        return lambda value: value if isinstance(value, py_type) else read(value)
+
     def _datetime(text):  # (Python 3.10 doesn't read the Z that forms send)
         return datetime.fromisoformat(re.sub("[zZ]$", "+00:00", text))
+
+    def _json_number(x):
+        if not x.is_finite():  # JSON has no number for these
+            return str(x)
+        return int(x) if x == x.to_integral_value() else float(x)
 
     # datetime types
     _global_registry.register_type(
         datetime,
         to_json=lambda dt: dt.isoformat(),
-        from_json=lambda s: _datetime(s) if isinstance(s, str) else s,
+        from_json=_reader(datetime, _datetime),
         ui_widget="datetime",
         json_schema_type="string",
         json_schema_format="date-time",
@@ -369,7 +392,7 @@ def register_common_types():
     _global_registry.register_type(
         date,
         to_json=lambda d: d.isoformat(),
-        from_json=lambda s: date.fromisoformat(s) if isinstance(s, str) else s,
+        from_json=_reader(date, date.fromisoformat),
         ui_widget="date",
         json_schema_type="string",
         json_schema_format="date",
@@ -378,7 +401,7 @@ def register_common_types():
     _global_registry.register_type(
         time,
         to_json=lambda t: t.isoformat(),
-        from_json=lambda s: time.fromisoformat(s) if isinstance(s, str) else s,
+        from_json=_reader(time, time.fromisoformat),
         ui_widget="time",
         json_schema_type="string",
         json_schema_format="time",
@@ -396,7 +419,7 @@ def register_common_types():
     _global_registry.register_type(
         UUID,
         to_json=str,
-        from_json=lambda s: UUID(s) if isinstance(s, str) else s,
+        from_json=_reader(UUID, UUID),
         json_schema_type="string",
         json_schema_format="uuid",
     )
@@ -404,7 +427,7 @@ def register_common_types():
     # Decimal
     _global_registry.register_type(
         Decimal,
-        to_json=float,
+        to_json=_json_number,
         from_json=lambda x: Decimal(str(x)),
         json_schema_type="number",
     )
@@ -413,3 +436,15 @@ def register_common_types():
 # Auto-register common types on import
 # (stdlib types only: an ImportError here is a bug, so it is not swallowed)
 register_common_types()
+
+
+def _mk_dflt_output_trans() -> Callable:
+    """The function that converts results of registered types, but for those that have a
+    conversion registered with qh, which qh applies."""
+    from qh.types import get_type_handler
+
+    def leave(py_type):
+        qh_handler = get_type_handler(py_type)
+        return qh_handler is not None and qh_handler.python_type not in _JSON_TYPES
+
+    return _global_registry._mk_output_trans(leave=leave)

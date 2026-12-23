@@ -15,7 +15,11 @@ from typing import Callable, Iterable, Optional, Any, Union, Mapping as MappingT
 from uf.optional import import_optional
 from uf.specs import FunctionSpecStore, doc_of_func, name_funcs
 from uf.routes import add_ui_routes
-from uf.trans import _InputConversionError, get_global_registry
+from uf.trans import (
+    _InputConversionError,
+    _mk_dflt_output_trans,
+    get_global_registry,
+)
 
 
 def _serve_as(
@@ -86,7 +90,11 @@ def _serve_as(
             p.replace(annotation=hints.get(p.name, p.annotation))
             for p in sig.parameters.values()
         ],
-        return_annotation=hints.get("return", sig.return_annotation),
+        return_annotation=(
+            inspect.Signature.empty  # (not the None that ``__init__`` returns)
+            if inspect.isclass(inner)
+            else hints.get("return", sig.return_annotation)
+        ),
     )
     if inspect.iscoroutinefunction(target):
 
@@ -223,7 +231,7 @@ def mk_rjsf_app(
             {name: _serve_as(func, name) for name, func in named_funcs.items()}
         )
     if output_trans is None:
-        output_trans = registry.mk_output_trans()
+        output_trans = _mk_dflt_output_trans()
 
     # Build the qh app with function endpoints
     app = mk_app(

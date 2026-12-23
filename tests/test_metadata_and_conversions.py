@@ -1,10 +1,11 @@
 """What decorators say reaches the app, and values of registered types are converted."""
 
-from datetime import date, datetime
+from datetime import date, datetime, time
 from decimal import Decimal
 from functools import partial
 from pathlib import Path
-from typing import Optional
+from typing import Annotated, Literal, Optional
+from uuid import UUID
 
 import pytest
 
@@ -96,6 +97,40 @@ def test_an_example_that_does_not_fit_is_left_out():
         assert "examples" not in spec["schema"]["properties"]["x"]
 
 
+def test_examples_and_defaults_of_registered_types_are_written_as_json():
+    noon = datetime(2024, 1, 2, 12)
+
+    @field_config(when=RjsfFieldConfig(default=noon))
+    @with_example(when=noon, x=float("nan"))
+    def func(when: datetime, x: float): ...
+
+    answer = _client([func]).get("/api/functions/func/spec")
+    when, x = answer.json()["schema"]["properties"].values()
+    assert when["default"] == when["examples"][0] == "2024-01-02T12:00:00"
+    assert "examples" not in x
+
+
+def test_a_decorated_function_leaves_the_one_it_is_made_from_as_it_was():
+    def job(x: int): ...
+
+    grouped = ui_config(group="G")(job)
+    titled = ui_config(title="B")(job)
+    specs = FunctionSpecStore({"a": hidden(job), "b": titled, "c": grouped, "d": job})
+    assert _sidebar(specs) == ["B", "d", "G", "c"]
+
+
+def test_a_form_is_named_as_its_function_is_served():
+    specs = FunctionSpecStore({"twice": lambda x: 2 * x, "sum": plain, "s": register})
+    titles = [spec["schema"]["title"] for spec in specs.values()]
+    assert titles == ["twice", "sum", "Sign up"]
+
+
+def test_titles_and_groups_are_text():
+    func = ui_config(title="<b>", group="<i>")(plain)
+    html = generate_index_html(FunctionSpecStore([func, ui_config(group=3)(find)]))
+    assert "<b>" not in html and "<i>" not in html and "&lt;b&gt;" in html
+
+
 def _sidebar(app_or_specs):
     specs = getattr(app_or_specs, "function_specs", app_or_specs)
     html = generate_index_html(specs).split('<div id="main">')[0].split("<body>")[1]
@@ -166,7 +201,7 @@ def test_inputs_and_results_of_registered_types_are_converted():
     assert client.post("/types_of", json={"when": when}).json()[2] == "NoneType"
     assert client.post("/shift", json={"day": "2024-01-02", "by": 0.1}).json() == {
         "day": "2024-01-02",
-        "all": [0.1, ["a/b"]],
+        "all": [0.1, [str(Path("a/b"))]],
     }
     assert client.post("/later", json={"when": when}).json() == "2000-01-02T03:04:05"
     assert client.post("/Echo", json={"when": when}).json() == "datetime"
@@ -188,6 +223,83 @@ def test_a_value_that_does_not_convert_is_the_callers_error():
     answer = _client([later]).post("/later", json={"when": "soon"})
     assert answer.status_code == 422
     assert answer.json()["detail"] == "Parameter 'when' is not a valid datetime"
+
+
+@pytest.mark.parametrize("value", [5, True, [1], {"a": 1}])
+@pytest.mark.parametrize("py_type", [datetime, date, time, UUID, Path])
+def test_a_value_of_another_json_type_does_not_convert(py_type, value):
+    def func(x): ...
+
+    func.__annotations__ = {"x": py_type}
+    assert _client([func]).post("/func", json={"x": value}).status_code == 422
+
+
+@pytest.mark.parametrize(
+    "py_type, default",
+    [(datetime, "now"), (Decimal, "auto"), (UUID, ""), (Path, ""), (Path, False)],
+)
+def test_a_default_of_another_type_is_left_as_it_is(py_type, default):
+    def func(x=default):
+        return [type(x).__name__, x]
+
+    func.__annotations__ = {"x": py_type}
+    client = _client([func])
+    for json in ({}, {"x": default}):
+        assert client.post("/func", json=json).json() == [type(default).__name__, default]
+
+
+def test_an_annotation_that_cannot_be_hashed_is_passed_by():
+    def func(x: Annotated[int, ["positive"]], y: Literal["a"] = "a"):
+        return [x, y]
+
+    assert _client([func]).post("/func", json={"x": 1}).json() == [1, "a"]
+
+
+def test_string_annotations_of_a_class_are_read():
+    class Event:
+        def __init__(self, when: "datetime"):
+            self.kind = type(when).__name__
+
+    json = {"when": "2024-01-02T03:04:05"}
+    assert _client([Event]).post("/Event", json=json).json() == {"kind": "datetime"}
+
+
+@pytest.mark.parametrize(
+    "number, expected",
+    [("1.5", 1.5), ("2", 2), ("12345678901234567890", 12345678901234567890), ("NaN", "NaN")],
+)
+def test_decimals_are_answered_as_numbers(number, expected):
+    func = {"f": lambda: {"x": Decimal(number)}}
+    assert _client(func).post("/f", json={}).json() == {"x": expected}
+
+
+def test_a_conversion_registered_with_qh_is_left_to_qh():
+    from qh.types import _global_registry, register_type
+
+    class Price(Decimal): ...
+
+    register_type(Price, to_json=lambda x: f"{x} EUR", from_json=Price)
+    try:
+        answer = _client({"f": lambda: Price("1.10")}).post("/f", json={}).json()
+    finally:
+        _global_registry.unregister(Price)
+    assert answer == "1.10 EUR"
+
+
+def test_a_registered_type_that_is_a_kind_of_text():
+    class Code(str): ...
+
+    registry = InputTransformRegistry()
+    registry.register_type(Code, to_json=lambda c: {"code": c}, from_json=Code)
+    registry.register_type(str, from_json=str.strip)
+    trans = registry.mk_input_trans_for_funcs({"f": lambda x: x})
+    assert trans("f", {"x": " a "}) == {"x": " a "}  # no annotation
+
+    def f(x: str, y: Code): ...
+
+    args = registry.mk_input_trans_for_funcs([f])("f", {"x": " a ", "y": "b"})
+    assert args == {"x": "a", "y": "b"} and type(args["y"]) is Code
+    assert registry.mk_output_trans()([Code("b"), "a"]) == [{"code": "b"}, "a"]
 
 
 def test_own_conversions_replace_the_default_ones():
