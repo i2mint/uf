@@ -29,7 +29,7 @@ pip install uf
 ## Quick Start
 
 ```python
-from uf import mk_rjsf_app
+from uf import UfApp
 
 
 def add(x: int, y: int) -> int:
@@ -42,14 +42,13 @@ def greet(name: str) -> str:
     return f"Hello, {name}!"
 
 
-# Create the app
-app = mk_rjsf_app([add, greet])
-
-# Run it (for Bottle apps)
-app.run(host="localhost", port=8080)
+# Create the app and run it
+UfApp([add, greet]).run(host="localhost", port=8080)
 ```
 
-Then open http://localhost:8080 in your browser!
+Then open http://localhost:8080 in your browser! (The page loads its form library from [esm.sh](https://esm.sh).)
+
+`mk_rjsf_app([add, greet])` gives the FastAPI app itself, to mount or to serve your own way: `uvicorn.run(app)`.
 
 ## How It Works
 

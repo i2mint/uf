@@ -4,8 +4,23 @@ Provides functions to generate the web UI that lists functions and displays
 RJSF forms for interacting with them.
 """
 
+from html import escape
 from typing import Optional
 from collections.abc import Mapping
+
+# What the page imports: ES modules at fixed versions, that share one copy of react
+# (two of them break its hooks), of @rjsf/utils and of the packages these load.
+_SHARED = (
+    "deps=react@18.3.1,react-dom@18.3.1,@rjsf/utils@5.24.13,lodash-es@4.17.21,"
+    "lodash@4.17.21,scheduler@0.23.2,react-is@18.3.1,jsonpointer@5.0.1,"
+    "json-schema-merge-allof@0.8.1"
+)
+_JS_MODULES = {
+    "react": "https://esm.sh/react@18.3.1",
+    "react-dom": f"https://esm.sh/react-dom@18.3.1/client?{_SHARED}",
+    "form": f"https://esm.sh/@rjsf/core@5.24.13?bundle&{_SHARED}",
+    "validator": f"https://esm.sh/@rjsf/validator-ajv8@5.24.13?bundle&{_SHARED}",
+}
 
 
 def generate_index_html(
@@ -29,7 +44,7 @@ def generate_index_html(
         page_title: Title for the HTML page
         custom_css: Optional custom CSS to inject
         rjsf_theme: RJSF theme to use ('default', 'material-ui', 'semantic-ui')
-        base_url: Base URL for API endpoints
+        base_url: Base URL for API endpoints (default: where the page is)
 
     Returns:
         Complete HTML string for the web interface
@@ -46,9 +61,9 @@ def generate_index_html(
     func_list_html = "\n".join(
         [
             f"""
-        <div class="function-item" onclick="loadFunction('{func["name"]}')">
-            <div class="function-name">{func["name"]}</div>
-            <div class="function-desc">{func["description"][:100]}</div>
+        <div class="function-item" data-name="{escape(func["name"])}">
+            <div class="function-name">{escape(func["name"])}</div>
+            <div class="function-desc">{escape(func["description"][:100])}</div>
         </div>
         """
             for func in func_list
@@ -56,6 +71,9 @@ def generate_index_html(
     )
 
     custom_styles = custom_css or ""
+    page_title = escape(page_title)
+    # without a base_url, relative to the page: the app may be mounted under a path
+    api_root = f"{base_url}/" if base_url else ""
 
     html = f"""<!DOCTYPE html>
 <html lang="en">
@@ -63,14 +81,6 @@ def generate_index_html(
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{page_title}</title>
-
-    <!-- React and ReactDOM -->
-    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
-    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
-
-    <!-- RJSF and dependencies -->
-    <script src="https://unpkg.com/@rjsf/core@5/dist/react-jsonschema-form.js"></script>
-    <script src="https://unpkg.com/@rjsf/validator-ajv8@5/dist/react-jsonschema-form-validator-ajv8.js"></script>
 
     <style>
         * {{
@@ -258,45 +268,47 @@ def generate_index_html(
         <div id="content">
             <div id="form-container"></div>
             <div id="loading" class="loading">Processing...</div>
-            <div id="result"></div>
+            <div id="result"><h3></h3><pre></pre></div>
         </div>
     </div>
 
-    <script>
-        const {{ useState, useEffect }} = React;
-        const Form = JSONSchemaForm.default;
-        const validator = JSONSchemaFormValidator.default;
+    <script type="module">
+        import React, {{ useState, useEffect }} from '{_JS_MODULES["react"]}';
+        import {{ createRoot }} from '{_JS_MODULES["react-dom"]}';
+        import Form from '{_JS_MODULES["form"]}';
+        import validator from '{_JS_MODULES["validator"]}';
 
+        const root = createRoot(document.getElementById('form-container'));
+        const resultDiv = document.getElementById('result');
+        const loadingDiv = document.getElementById('loading');
         let currentFunction = null;
 
+        function showResult(className, title, data) {{
+            const text = data instanceof Error ? String(data) : JSON.stringify(data, null, 2);
+            loadingDiv.classList.remove('active');
+            resultDiv.className = className;
+            resultDiv.querySelector('h3').textContent = title;
+            resultDiv.querySelector('pre').textContent = text;
+            resultDiv.style.display = 'block';
+        }}
+
         function FunctionForm({{ funcName }}) {{
-            const [schema, setSchema] = useState(null);
-            const [uiSchema, setUiSchema] = useState({{}});
+            const [spec, setSpec] = useState(null);
             const [loading, setLoading] = useState(true);
 
             useEffect(() => {{
-                // Load function spec
-                fetch(`{base_url}/api/functions/${{funcName}}/spec`)
+                fetch(`{api_root}api/functions/${{encodeURIComponent(funcName)}}/spec`)
                     .then(res => res.json())
-                    .then(data => {{
-                        setSchema(data.schema);
-                        setUiSchema(data.uiSchema || {{}});
-                        setLoading(false);
-                    }})
-                    .catch(err => {{
-                        console.error('Error loading spec:', err);
-                        setLoading(false);
-                    }});
+                    .then(setSpec)
+                    .catch(err => console.error('Error loading spec:', err))
+                    .finally(() => setLoading(false));
             }}, [funcName]);
 
             const handleSubmit = ({{ formData }}) => {{
-                const resultDiv = document.getElementById('result');
-                const loadingDiv = document.getElementById('loading');
-
                 resultDiv.style.display = 'none';
                 loadingDiv.classList.add('active');
 
-                fetch(`{base_url}/${{funcName}}`, {{
+                fetch(`{api_root}${{encodeURIComponent(funcName)}}`, {{
                     method: 'POST',
                     headers: {{ 'Content-Type': 'application/json' }},
                     body: JSON.stringify(formData)
@@ -307,23 +319,10 @@ def generate_index_html(
                     }}
                     return res.json();
                 }})
-                .then(data => {{
-                    loadingDiv.classList.remove('active');
-                    resultDiv.className = 'success';
-                    resultDiv.innerHTML = `
-                        <h3>Result</h3>
-                        <pre>${{JSON.stringify(data, null, 2)}}</pre>
-                    `;
-                    resultDiv.style.display = 'block';
-                }})
-                .catch(err => {{
-                    loadingDiv.classList.remove('active');
-                    resultDiv.className = 'error';
-                    resultDiv.innerHTML = `
-                        <h3>Error</h3>
-                        <pre>${{JSON.stringify(err, null, 2)}}</pre>
-                    `;
-                    resultDiv.style.display = 'block';
+                .then(data => ['success', 'Result', data], err => ['error', 'Error', err])
+                .then(result => {{
+                    // an answer that comes after another function was picked is not shown
+                    if (funcName === currentFunction) showResult(...result);
                 }});
             }};
 
@@ -331,39 +330,34 @@ def generate_index_html(
                 return React.createElement('div', {{ className: 'loading active' }}, 'Loading form...');
             }}
 
-            if (!schema) {{
+            if (!spec?.schema) {{
                 return React.createElement('div', null, 'Error loading function specification');
             }}
 
             return React.createElement('div', {{ className: 'form-section' }},
                 React.createElement('h2', null, funcName),
-                React.createElement('div', {{ className: 'description' }}, schema.description || ''),
+                React.createElement('div', {{ className: 'description' }}, spec.schema.description || ''),
                 React.createElement(Form, {{
-                    schema: schema,
-                    uiSchema: uiSchema,
+                    schema: spec.schema,
+                    uiSchema: spec.uiSchema || {{}},
                     validator: validator,
                     onSubmit: handleSubmit
                 }})
             );
         }}
 
-        function loadFunction(funcName) {{
-            currentFunction = funcName;
+        const items = document.querySelectorAll('.function-item');
 
-            // Update sidebar active state
-            document.querySelectorAll('.function-item').forEach(item => {{
-                item.classList.remove('active');
-            }});
-            event.currentTarget.classList.add('active');
-
-            // Clear previous results
-            document.getElementById('result').style.display = 'none';
-
-            // Render form
-            const container = document.getElementById('form-container');
-            const root = ReactDOM.createRoot(container);
-            root.render(React.createElement(FunctionForm, {{ funcName }}));
-        }}
+        items.forEach(item => item.addEventListener('click', () => {{
+            items.forEach(other => other.classList.toggle('active', other === item));
+            resultDiv.style.display = 'none';
+            loadingDiv.classList.remove('active');
+            currentFunction = item.dataset.name;
+            // (the key gives each function a form of its own)
+            root.render(React.createElement(
+                FunctionForm, {{ funcName: currentFunction, key: currentFunction }}
+            ));
+        }}));
     </script>
 </body>
 </html>"""

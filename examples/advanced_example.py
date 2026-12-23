@@ -122,8 +122,4 @@ if __name__ == '__main__':
     print("Press Ctrl+C to stop")
 
     # Run the server
-    try:
-        uf_app.run(host='localhost', port=8080, debug=True)
-    except NotImplementedError:
-        print("For FastAPI apps, run:")
-        print("  uvicorn examples.advanced_example:uf_app.app --reload")
+    uf_app.run(host='localhost', port=8080)
