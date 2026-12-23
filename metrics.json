@@ -1,5 +1,5 @@
 {
-  "collection_duration_seconds": 1.451287031173706,
+  "collection_duration_seconds": 1.2305951118469238,
   "commit_message": "The page works under a path, pins what its modules load, and drops late answers\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
   "commit_sha": "a7598515073ae3acdc11af57c63cfbc67017d913",
   "metrics": {
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T16:40:16.126638Z",
+  "timestamp": "2026-12-23T16:40:23.902288Z",
   "workflow_status": {}
 }

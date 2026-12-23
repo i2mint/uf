@@ -1,6 +1,6 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T16:40:16.126638Z
+timestamp,2026-12-23T16:40:23.902288Z
 commit_sha,a7598515073ae3acdc11af57c63cfbc67017d913
 commit_message,"The page works under a path, pins what its modules load, and drops late answers
 
@@ -33,4 +33,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.451287031173706
+collection_duration_seconds,1.2305951118469238
