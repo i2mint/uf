@@ -1,36 +1,41 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T16:56:39.301748Z
-commit_sha,5cb6d1115e16d3569538781dda924a6ff31cd6ab
-commit_message,"The page shows its forms again, and UfApp.run serves the app (#38)
+timestamp,2026-12-23T17:00:26.362045Z
+commit_sha,b563efa2181a7a9a24e6c1780007ab53d38520c1
+commit_message,"Defaults are not converted, and decorators leave their function as it was
 
-The page of an app loads and its forms work, also when it is mounted under a path; `UfApp.run` starts the server."
+- A default that is not of its parameter's type (""now"" for a datetime) reaches
+  the function as it is; other JSON types than text are refused with 422.
+- Conversions registered with qh are left to qh; decimals stay exact when whole.
+- Forms are named as their function is served.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 python_version,3.10
-metrics.umpyre_stats.num_functions,389
-metrics.umpyre_stats.num_classes,56
-metrics.umpyre_stats.total_lines,8908
-metrics.umpyre_stats.empty_lines,1775
-metrics.umpyre_stats.comment_lines,244
-metrics.umpyre_stats.docs_lines,2897
-metrics.umpyre_stats.function_lines,7331
-metrics.umpyre_stats.empty_lines_ratio,0.19925909295015717
-metrics.umpyre_stats.comment_lines_ratio,0.027391109115401886
-metrics.umpyre_stats.function_lines_ratio,0.822968118545128
-metrics.umpyre_stats.mean_lines_per_function,18.845758354755784
+metrics.umpyre_stats.num_functions,410
+metrics.umpyre_stats.num_classes,57
+metrics.umpyre_stats.total_lines,9145
+metrics.umpyre_stats.empty_lines,1818
+metrics.umpyre_stats.comment_lines,241
+metrics.umpyre_stats.docs_lines,2949
+metrics.umpyre_stats.function_lines,7551
+metrics.umpyre_stats.empty_lines_ratio,0.19879715691634772
+metrics.umpyre_stats.comment_lines_ratio,0.0263531984691088
+metrics.umpyre_stats.function_lines_ratio,0.8256971022416622
+metrics.umpyre_stats.mean_lines_per_function,18.417073170731708
 metrics.umpyre_stats.files_analyzed,22
 metrics.umpyre_stats.pypi_version,0.1.19
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-12-23T16:44:17Z
+metrics.workflow_status.last_success_timestamp,2026-12-23T16:58:58Z
 metrics.workflow_status.recent_failure_count,0
-metrics.workflow_status.run_url,https://github.com/i2mint/uf/actions/runs/51385049142
+metrics.workflow_status.run_url,https://github.com/i2mint/uf/actions/runs/51388246345
 metrics.workflow_status.total_runs_analyzed,10
-metrics.wily.cyclomatic_avg,2.3957968476357268
-metrics.wily.maintainability_index,62.07769432385059
-metrics.wily.total_loc,11555
-metrics.wily.files_analyzed,33
+metrics.wily.cyclomatic_avg,2.4154589371980677
+metrics.wily.maintainability_index,60.36764084516128
+metrics.wily.total_loc,12113
+metrics.wily.files_analyzed,34
 metrics.coverage.line_coverage,0.0
 metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.7235686779022217
+collection_duration_seconds,1.3496294021606445
