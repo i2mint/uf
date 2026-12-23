@@ -1,6 +1,6 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T17:38:11.123713Z
+timestamp,2026-12-23T17:38:17.268484Z
 commit_sha,c91dad89d8fc321a4d800d0daf246b65c0006eab
 commit_message,"What decorators say reaches the app; values of registered types are converted (#39)
 
@@ -33,4 +33,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.4393298625946045
+collection_duration_seconds,1.4697415828704834
