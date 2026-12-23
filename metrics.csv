@@ -1,42 +1,34 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T17:17:58.646148Z
-commit_sha,f6b2b213524c416f7fc3879c3e4f85d8f2fa8077
-commit_message,"Annotations that can't be read leave a function served, and forms hold JSON only
-
-- One place resolves string annotations; those that name nothing are left out.
-- Only values that JSON can't hold are converted in a form's schema and
-  uiSchema, and those that can't be converted are left out.
-- A conversion registered with uf wins over one that qh comes with, and a
-  decimal too large for a JSON number is answered as text.
-
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+timestamp,2026-12-23T17:30:33.345983Z
+commit_sha,390f3e4c680f139c75b0c5c922c7c6803acad68a
+commit_message,Merge ac2569c42a064cce1f47cb5af841bafa3f44a796 into bd8e01625efdff016897ab4c174a757b2b39a7e2
 python_version,3.10
-metrics.umpyre_stats.num_functions,412
+metrics.umpyre_stats.num_functions,413
 metrics.umpyre_stats.num_classes,57
-metrics.umpyre_stats.total_lines,9180
-metrics.umpyre_stats.empty_lines,1825
+metrics.umpyre_stats.total_lines,9207
+metrics.umpyre_stats.empty_lines,1827
 metrics.umpyre_stats.comment_lines,240
-metrics.umpyre_stats.docs_lines,2957
-metrics.umpyre_stats.function_lines,7583
-metrics.umpyre_stats.empty_lines_ratio,0.19880174291938998
-metrics.umpyre_stats.comment_lines_ratio,0.026143790849673203
-metrics.umpyre_stats.function_lines_ratio,0.8260348583877996
-metrics.umpyre_stats.mean_lines_per_function,18.405339805825243
+metrics.umpyre_stats.docs_lines,2958
+metrics.umpyre_stats.function_lines,7612
+metrics.umpyre_stats.empty_lines_ratio,0.198435972629521
+metrics.umpyre_stats.comment_lines_ratio,0.02606712284131639
+metrics.umpyre_stats.function_lines_ratio,0.8267622461170848
+metrics.umpyre_stats.mean_lines_per_function,18.43099273607748
 metrics.umpyre_stats.files_analyzed,22
-metrics.umpyre_stats.pypi_version,0.1.19
+metrics.umpyre_stats.pypi_version,0.1.20
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-12-23T17:00:35Z
+metrics.workflow_status.last_success_timestamp,2026-12-23T17:17:58Z
 metrics.workflow_status.recent_failure_count,0
-metrics.workflow_status.run_url,https://github.com/i2mint/uf/actions/runs/51388461344
+metrics.workflow_status.run_url,https://github.com/i2mint/uf/actions/runs/51392177528
 metrics.workflow_status.total_runs_analyzed,10
-metrics.wily.cyclomatic_avg,2.429712460063898
-metrics.wily.maintainability_index,60.17704101646684
-metrics.wily.total_loc,12203
+metrics.wily.cyclomatic_avg,2.445324881141046
+metrics.wily.maintainability_index,60.02591981255603
+metrics.wily.total_loc,12292
 metrics.wily.files_analyzed,34
 metrics.coverage.line_coverage,0.0
 metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.2833542823791504
+collection_duration_seconds,1.818195104598999

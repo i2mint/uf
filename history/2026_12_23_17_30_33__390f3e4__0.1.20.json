@@ -1,0 +1,46 @@
+{
+  "collection_duration_seconds": 1.818195104598999,
+  "commit_message": "Merge ac2569c42a064cce1f47cb5af841bafa3f44a796 into bd8e01625efdff016897ab4c174a757b2b39a7e2",
+  "commit_sha": "390f3e4c680f139c75b0c5c922c7c6803acad68a",
+  "metrics": {
+    "coverage": {
+      "branch_coverage": 0.0,
+      "error": "No coverage file found",
+      "line_coverage": 0.0,
+      "statements_covered": 0,
+      "statements_total": 0
+    },
+    "umpyre_stats": {
+      "comment_lines": 240,
+      "comment_lines_ratio": 0.02606712284131639,
+      "docs_lines": 2958,
+      "empty_lines": 1827,
+      "empty_lines_ratio": 0.198435972629521,
+      "files_analyzed": 22,
+      "function_lines": 7612,
+      "function_lines_ratio": 0.8267622461170848,
+      "mean_lines_per_function": 18.43099273607748,
+      "num_classes": 57,
+      "num_functions": 413,
+      "pypi_version": "0.1.20",
+      "total_lines": 9207
+    },
+    "wily": {
+      "cyclomatic_avg": 2.445324881141046,
+      "files_analyzed": 34,
+      "maintainability_index": 60.02591981255603,
+      "total_loc": 12292
+    },
+    "workflow_status": {
+      "last_run_status": "success",
+      "last_success_timestamp": "2026-12-23T17:17:58Z",
+      "recent_failure_count": 0,
+      "run_url": "https://github.com/i2mint/uf/actions/runs/51392177528",
+      "total_runs_analyzed": 10
+    }
+  },
+  "python_version": "3.10",
+  "schema_version": "1.0",
+  "timestamp": "2026-12-23T17:30:33.345983Z",
+  "workflow_status": {}
+}
