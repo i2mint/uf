@@ -1,16 +1,8 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T17:17:48.580765Z
-commit_sha,f6b2b213524c416f7fc3879c3e4f85d8f2fa8077
-commit_message,"Annotations that can't be read leave a function served, and forms hold JSON only
-
-- One place resolves string annotations; those that name nothing are left out.
-- Only values that JSON can't hold are converted in a form's schema and
-  uiSchema, and those that can't be converted are left out.
-- A conversion registered with uf wins over one that qh comes with, and a
-  decimal too large for a JSON number is answered as text.
-
-Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
+timestamp,2026-12-23T17:17:51.295781Z
+commit_sha,4ffac545745c879d5b7522f2a972e66a38611472
+commit_message,Merge f6b2b213524c416f7fc3879c3e4f85d8f2fa8077 into bd8e01625efdff016897ab4c174a757b2b39a7e2
 python_version,3.10
 metrics.umpyre_stats.num_functions,412
 metrics.umpyre_stats.num_classes,57
@@ -24,7 +16,7 @@ metrics.umpyre_stats.comment_lines_ratio,0.026143790849673203
 metrics.umpyre_stats.function_lines_ratio,0.8260348583877996
 metrics.umpyre_stats.mean_lines_per_function,18.405339805825243
 metrics.umpyre_stats.files_analyzed,22
-metrics.umpyre_stats.pypi_version,0.1.19
+metrics.umpyre_stats.pypi_version,0.1.20
 metrics.workflow_status.last_run_status,success
 metrics.workflow_status.last_success_timestamp,2026-12-23T17:00:35Z
 metrics.workflow_status.recent_failure_count,0
@@ -39,4 +31,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.6625988483428955
+collection_duration_seconds,1.287445306777954
