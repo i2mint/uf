@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 1.3901605606079102,
-  "commit_message": "Merge b563efa2181a7a9a24e6c1780007ab53d38520c1 into bd8e01625efdff016897ab4c174a757b2b39a7e2",
-  "commit_sha": "8ddb8949a9947900db452d44aff9bdcb05f64b1a",
+  "collection_duration_seconds": 1.6929597854614258,
+  "commit_message": "Defaults are not converted, and decorators leave their function as it was\n\n- A default that is not of its parameter's type (\"now\" for a datetime) reaches\n  the function as it is; other JSON types than text are refused with 422.\n- Conversions registered with qh are left to qh; decimals stay exact when whole.\n- Forms are named as their function is served.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+  "commit_sha": "b563efa2181a7a9a24e6c1780007ab53d38520c1",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -22,7 +22,7 @@
       "mean_lines_per_function": 18.417073170731708,
       "num_classes": 57,
       "num_functions": 410,
-      "pypi_version": "0.1.20",
+      "pypi_version": "0.1.19",
       "total_lines": 9145
     },
     "wily": {
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T17:00:29.083876Z",
+  "timestamp": "2026-12-23T17:00:40.415647Z",
   "workflow_status": {}
 }

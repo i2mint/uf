@@ -1,8 +1,15 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T17:00:29.083876Z
-commit_sha,8ddb8949a9947900db452d44aff9bdcb05f64b1a
-commit_message,Merge b563efa2181a7a9a24e6c1780007ab53d38520c1 into bd8e01625efdff016897ab4c174a757b2b39a7e2
+timestamp,2026-12-23T17:00:40.415647Z
+commit_sha,b563efa2181a7a9a24e6c1780007ab53d38520c1
+commit_message,"Defaults are not converted, and decorators leave their function as it was
+
+- A default that is not of its parameter's type (""now"" for a datetime) reaches
+  the function as it is; other JSON types than text are refused with 422.
+- Conversions registered with qh are left to qh; decimals stay exact when whole.
+- Forms are named as their function is served.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 python_version,3.10
 metrics.umpyre_stats.num_functions,410
 metrics.umpyre_stats.num_classes,57
@@ -16,7 +23,7 @@ metrics.umpyre_stats.comment_lines_ratio,0.0263531984691088
 metrics.umpyre_stats.function_lines_ratio,0.8256971022416622
 metrics.umpyre_stats.mean_lines_per_function,18.417073170731708
 metrics.umpyre_stats.files_analyzed,22
-metrics.umpyre_stats.pypi_version,0.1.20
+metrics.umpyre_stats.pypi_version,0.1.19
 metrics.workflow_status.last_run_status,success
 metrics.workflow_status.last_success_timestamp,2026-12-23T16:58:58Z
 metrics.workflow_status.recent_failure_count,0
@@ -31,4 +38,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.3901605606079102
+collection_duration_seconds,1.6929597854614258

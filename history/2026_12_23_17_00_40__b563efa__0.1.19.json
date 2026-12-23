@@ -1,0 +1,46 @@
+{
+  "collection_duration_seconds": 1.6929597854614258,
+  "commit_message": "Defaults are not converted, and decorators leave their function as it was\n\n- A default that is not of its parameter's type (\"now\" for a datetime) reaches\n  the function as it is; other JSON types than text are refused with 422.\n- Conversions registered with qh are left to qh; decimals stay exact when whole.\n- Forms are named as their function is served.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+  "commit_sha": "b563efa2181a7a9a24e6c1780007ab53d38520c1",
+  "metrics": {
+    "coverage": {
+      "branch_coverage": 0.0,
+      "error": "No coverage file found",
+      "line_coverage": 0.0,
+      "statements_covered": 0,
+      "statements_total": 0
+    },
+    "umpyre_stats": {
+      "comment_lines": 241,
+      "comment_lines_ratio": 0.0263531984691088,
+      "docs_lines": 2949,
+      "empty_lines": 1818,
+      "empty_lines_ratio": 0.19879715691634772,
+      "files_analyzed": 22,
+      "function_lines": 7551,
+      "function_lines_ratio": 0.8256971022416622,
+      "mean_lines_per_function": 18.417073170731708,
+      "num_classes": 57,
+      "num_functions": 410,
+      "pypi_version": "0.1.19",
+      "total_lines": 9145
+    },
+    "wily": {
+      "cyclomatic_avg": 2.4154589371980677,
+      "files_analyzed": 34,
+      "maintainability_index": 60.36764084516128,
+      "total_loc": 12113
+    },
+    "workflow_status": {
+      "last_run_status": "success",
+      "last_success_timestamp": "2026-12-23T16:58:58Z",
+      "recent_failure_count": 0,
+      "run_url": "https://github.com/i2mint/uf/actions/runs/51388246345",
+      "total_runs_analyzed": 10
+    }
+  },
+  "python_version": "3.10",
+  "schema_version": "1.0",
+  "timestamp": "2026-12-23T17:00:40.415647Z",
+  "workflow_status": {}
+}
