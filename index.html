@@ -447,6 +447,7 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="16">    <span class="k">pass</span>
 </span></pre></div>
 </div>
+<p>Decorators can be stacked: what they say adds up, and the outer one wins where two disagree. The page shows titles, descriptions, groups and field settings, and suggests the values of <code class="docutils literal notranslate"><span class="pre">&#64;with_example</span></code> in the form’s inputs.</p>
 </section>
 </section>
 <section id="field-configuration">
@@ -613,6 +614,7 @@ data-aria-dark="Switch to auto color mode">
 <li><p><code class="docutils literal notranslate"><span class="pre">uuid.UUID</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">decimal.Decimal</span></code></p></li>
 </ul>
+<p>A parameter annotated with a registered type (or <code class="docutils literal notranslate"><span class="pre">Optional</span></code> of one) gets an object of that type, and results of these types, also inside lists and dicts, are converted back. A value that does not convert is answered with status 422. A parameter’s own default is passed as it is, and a type registered with <code class="docutils literal notranslate"><span class="pre">qh</span></code> only is answered as registered there. Pass your own <code class="docutils literal notranslate"><span class="pre">input_trans</span></code> or <code class="docutils literal notranslate"><span class="pre">output_trans</span></code> to replace this.</p>
 </section>
 </section>
 <section id="field-dependencies">
@@ -997,7 +999,7 @@ data-aria-dark="Switch to auto color mode">
 </section>
 </section>
 
-<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-23 16:58 UTC from <a href="https://github.com/i2mint/uf/commit/bd8e01625efdff016897ab4c174a757b2b39a7e2">bd8e016</a> (master) · uf 0.1.20 · <a href="about-this-build.html">about this build</a></p>
+<p class="epythet-provenance" style="font-size:.8em;opacity:.65;margin-top:2.5em;text-align:right">built 2026-12-23 17:39 UTC from <a href="https://github.com/i2mint/uf/commit/96177b9486f69757a9636a060abf26af09825a6d">96177b9</a> (master) · uf 0.1.21 · <a href="about-this-build.html">about this build</a></p>
         </article><button class="back-to-top" type="button">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
     <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
@@ -1032,7 +1034,7 @@ data-aria-dark="Switch to auto color mode">
     </div>
   </div>
 </footer>
-      <script src="_static/documentation_options.js?v=17aaaefc"></script>
+      <script src="_static/documentation_options.js?v=b3d22ae5"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="_static/clipboard.min.js?v=a7894cd8"></script>

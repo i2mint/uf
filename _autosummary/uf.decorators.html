@@ -507,7 +507,8 @@ separately in the application layer.</p>
 <span class="sig-prename descclassname"><span class="pre">uf.decorators.</span></span><span class="sig-name descname"><span class="pre">ui_config</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">title</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">group</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hidden</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">icon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uf/decorators.html#ui_config"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uf.decorators.ui_config" title="Link to this definition">#</a></dt>
 <dd><p>Decorator to add UI configuration to functions.</p>
 <p>This decorator attaches metadata to functions that uf can use to
-customize the generated UI.</p>
+customize the generated UI. Stacked decorators add up: the outer one wins where
+both say something.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -602,7 +603,7 @@ customize the generated UI.</p>
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=17aaaefc"></script>
+      <script src="../_static/documentation_options.js?v=b3d22ae5"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

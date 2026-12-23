@@ -1,6 +1,6 @@
 # About this build
 
-This documentation was built on **2026-12-23 16:58 UTC** from commit bd8e016 on branch master, for **uf 0.1.20** (from pyproject.toml).
+This documentation was built on **2026-12-23 17:39 UTC** from commit 96177b9 on branch master, for **uf 0.1.21** (from pyproject.toml).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -9,9 +9,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | bd8e01625efdff016897ab4c174a757b2b39a7e2 |
+| Commit              | 96177b9486f69757a9636a060abf26af09825a6d |
 | Branch              | master                                   |
-| Tags at this commit | 0.1.20                                   |
+| Tags at this commit | 0.1.21                                   |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/i2mint/uf             |
 
@@ -20,15 +20,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/uf                                                                     |
-| Run          | 51387683615                                                                   |
+| Run          | 51396437800                                                                   |
 | Ref          | refs/heads/master                                                             |
-| Event commit | 5cb6d1115e16d3569538781dda924a6ff31cd6ab (in the history of the built commit) |
+| Event commit | c91dad89d8fc321a4d800d0daf246b65c0006eab (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.31  |
+| epythet  | 0.2.32  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -47,14 +47,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.1.20, the same as the documented version.
+Latest release: 0.1.21, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/uf && cd uf
-git checkout bd8e01625efdff016897ab4c174a757b2b39a7e2
-pip install "epythet==0.2.31"
+git checkout 96177b9486f69757a9636a060abf26af09825a6d
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

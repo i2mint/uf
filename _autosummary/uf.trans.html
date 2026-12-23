@@ -277,18 +277,19 @@ interface and the HTTP service layer.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="uf.trans.InputTransformRegistry.mk_input_trans_for_funcs">
 <span class="sig-name descname"><span class="pre">mk_input_trans_for_funcs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">funcs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uf/trans.html#InputTransformRegistry.mk_input_trans_for_funcs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uf.trans.InputTransformRegistry.mk_input_trans_for_funcs" title="Link to this definition">#</a></dt>
-<dd><p>Create input transformation compatible with qh.</p>
-<p>This creates a transformation function that can be passed to
-qh.mk_app as the input_trans parameter.</p>
+<dd><p>Create the function that converts the inputs of <code class="docutils literal notranslate"><span class="pre">funcs</span></code>, to give to
+<code class="docutils literal notranslate"><span class="pre">mk_rjsf_app</span></code> as <code class="docutils literal notranslate"><span class="pre">input_trans</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>funcs</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">list</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Callable</span></code></a>]</span>) – List of functions to create transformation for</p>
+<dd class="field-odd"><p><strong>funcs</strong> (<span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Union" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Union</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Iterable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iterable</span></code></a>[<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Callable</span></code></a>], <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Mapping</span></code></a>]</span>) – The functions, or a <code class="docutils literal notranslate"><span class="pre">{name:</span> <span class="pre">function}</span></code> mapping</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
 <dd class="field-even"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Callable</span></code></a></span></p>
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>Transformation function for qh</p>
+<dd class="field-odd"><p>A function of the name of a function and its keyword arguments, returning
+these with the values of registered types converted. It raises
+<code class="docutils literal notranslate"><span class="pre">_InputConversionError</span></code> for a value that doesn’t convert.</p>
 </dd>
 </dl>
 <p class="rubric">Example</p>
@@ -307,13 +308,15 @@ qh.mk_app as the input_trans parameter.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="uf.trans.InputTransformRegistry.mk_output_trans">
 <span class="sig-name descname"><span class="pre">mk_output_trans</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../_modules/uf/trans.html#InputTransformRegistry.mk_output_trans"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#uf.trans.InputTransformRegistry.mk_output_trans" title="Link to this definition">#</a></dt>
-<dd><p>Create output transformation for qh.</p>
+<dd><p>Create the function that converts results, to give to <code class="docutils literal notranslate"><span class="pre">mk_rjsf_app</span></code> as
+<code class="docutils literal notranslate"><span class="pre">output_trans</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><span class="sphinx_autodoc_typehints-type"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Callable" title="(in Python v3.15)"><code class="xref py py-data docutils literal notranslate"><span class="pre">Callable</span></code></a></span></p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>Transformation function for qh output</p>
+<dd class="field-even"><p>A function of a result, returning it with the values of registered types
+converted, also those in lists, tuples and dicts</p>
 </dd>
 </dl>
 <p class="rubric">Example</p>
@@ -464,7 +467,7 @@ See InputTransformRegistry.register_type for full documentation.</p>
     </div>
   </div>
 </footer>
-      <script src="../_static/documentation_options.js?v=17aaaefc"></script>
+      <script src="../_static/documentation_options.js?v=b3d22ae5"></script>
       <script src="../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

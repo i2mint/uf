@@ -468,7 +468,7 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="302">
 </span><span data-line="303">    <span class="c1"># Collect all functions from all groups, under the names the groups show</span>
 </span><span data-line="304">    <span class="n">all_funcs</span> <span class="o">=</span> <span class="p">{}</span>
-</span><span data-line="305">    <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
+</span><span data-line="305">    <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">groups</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">group</span><span class="p">:</span> <span class="n">group</span><span class="o">.</span><span class="n">order</span><span class="p">):</span>
 </span><span data-line="306">        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">func</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">named_funcs</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
 </span><span data-line="307">            <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">all_funcs</span> <span class="ow">and</span> <span class="n">all_funcs</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">!=</span> <span class="n">func</span><span class="p">:</span>
 </span><span data-line="308">                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
@@ -481,215 +481,220 @@ data-aria-dark="Switch to auto color mode">
 </span><span data-line="315">    <span class="c1"># Create the app</span>
 </span><span data-line="316">    <span class="n">app</span> <span class="o">=</span> <span class="n">mk_rjsf_app</span><span class="p">(</span><span class="n">all_funcs</span><span class="p">,</span> <span class="o">**</span><span class="n">mk_rjsf_app_kwargs</span><span class="p">)</span>
 </span><span data-line="317">
-</span><span data-line="318">    <span class="c1"># Store organization metadata on the app</span>
-</span><span data-line="319">    <span class="n">app</span><span class="o">.</span><span class="n">function_groups</span> <span class="o">=</span> <span class="n">groups</span>
-</span><span data-line="320">
-</span><span data-line="321">    <span class="c1"># Create organizer for serialization</span>
-</span><span data-line="322">    <span class="n">organizer</span> <span class="o">=</span> <span class="n">FunctionOrganizer</span><span class="p">()</span>
-</span><span data-line="323">    <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
-</span><span data-line="324">        <span class="n">organizer</span><span class="o">.</span><span class="n">group</span><span class="p">(</span>
-</span><span data-line="325">            <span class="n">name</span><span class="o">=</span><span class="n">group</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
-</span><span data-line="326">            <span class="n">funcs</span><span class="o">=</span><span class="n">group</span><span class="o">.</span><span class="n">funcs</span><span class="p">,</span>
-</span><span data-line="327">            <span class="n">description</span><span class="o">=</span><span class="n">group</span><span class="o">.</span><span class="n">description</span><span class="p">,</span>
-</span><span data-line="328">            <span class="n">icon</span><span class="o">=</span><span class="n">group</span><span class="o">.</span><span class="n">icon</span><span class="p">,</span>
-</span><span data-line="329">            <span class="n">order</span><span class="o">=</span><span class="n">group</span><span class="o">.</span><span class="n">order</span><span class="p">,</span>
-</span><span data-line="330">            <span class="n">collapsed</span><span class="o">=</span><span class="n">group</span><span class="o">.</span><span class="n">collapsed</span><span class="p">,</span>
-</span><span data-line="331">        <span class="p">)</span>
-</span><span data-line="332">
-</span><span data-line="333">    <span class="n">app</span><span class="o">.</span><span class="n">organization</span> <span class="o">=</span> <span class="n">organizer</span>
-</span><span data-line="334">
-</span><span data-line="335">    <span class="c1"># Add route to get group information</span>
-</span><span data-line="336">    <span class="n">_add_group_routes</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">organizer</span><span class="p">)</span>
+</span><span data-line="318">    <span class="c1"># The page lists the functions by group</span>
+</span><span data-line="319">    <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
+</span><span data-line="320">        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">group</span><span class="o">.</span><span class="n">named_funcs</span><span class="p">:</span>
+</span><span data-line="321">            <span class="n">app</span><span class="o">.</span><span class="n">function_specs</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="s2">"group"</span><span class="p">]</span> <span class="o">=</span> <span class="n">group</span><span class="o">.</span><span class="n">name</span>
+</span><span data-line="322">
+</span><span data-line="323">    <span class="c1"># Store organization metadata on the app</span>
+</span><span data-line="324">    <span class="n">app</span><span class="o">.</span><span class="n">function_groups</span> <span class="o">=</span> <span class="n">groups</span>
+</span><span data-line="325">
+</span><span data-line="326">    <span class="c1"># Create organizer for serialization</span>
+</span><span data-line="327">    <span class="n">organizer</span> <span class="o">=</span> <span class="n">FunctionOrganizer</span><span class="p">()</span>
+</span><span data-line="328">    <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">groups</span><span class="p">:</span>
+</span><span data-line="329">        <span class="n">organizer</span><span class="o">.</span><span class="n">group</span><span class="p">(</span>
+</span><span data-line="330">            <span class="n">name</span><span class="o">=</span><span class="n">group</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+</span><span data-line="331">            <span class="n">funcs</span><span class="o">=</span><span class="n">group</span><span class="o">.</span><span class="n">funcs</span><span class="p">,</span>
+</span><span data-line="332">            <span class="n">description</span><span class="o">=</span><span class="n">group</span><span class="o">.</span><span class="n">description</span><span class="p">,</span>
+</span><span data-line="333">            <span class="n">icon</span><span class="o">=</span><span class="n">group</span><span class="o">.</span><span class="n">icon</span><span class="p">,</span>
+</span><span data-line="334">            <span class="n">order</span><span class="o">=</span><span class="n">group</span><span class="o">.</span><span class="n">order</span><span class="p">,</span>
+</span><span data-line="335">            <span class="n">collapsed</span><span class="o">=</span><span class="n">group</span><span class="o">.</span><span class="n">collapsed</span><span class="p">,</span>
+</span><span data-line="336">        <span class="p">)</span>
 </span><span data-line="337">
-</span><span data-line="338">    <span class="k">return</span> <span class="n">app</span></div>
-
+</span><span data-line="338">    <span class="n">app</span><span class="o">.</span><span class="n">organization</span> <span class="o">=</span> <span class="n">organizer</span>
 </span><span data-line="339">
-</span><span data-line="340">
-</span><span data-line="341"><span class="k">def</span><span class="w"> </span><span class="nf">_add_group_routes</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">organizer</span><span class="p">:</span> <span class="n">FunctionOrganizer</span><span class="p">):</span>
-</span><span data-line="342"><span class="w">    </span><span class="sd">"""Add routes for accessing group information.</span>
-</span><span data-line="343">
-</span><span data-line="344"><span class="sd">    Args:</span>
-</span><span data-line="345"><span class="sd">        app: The web application</span>
-</span><span data-line="346"><span class="sd">        organizer: FunctionOrganizer instance</span>
-</span><span data-line="347"><span class="sd">    """</span>
-</span><span data-line="348">    <span class="c1"># Detect framework</span>
-</span><span data-line="349">    <span class="n">is_bottle</span> <span class="o">=</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="s2">"route"</span><span class="p">)</span>
-</span><span data-line="350">
-</span><span data-line="351">    <span class="k">if</span> <span class="n">is_bottle</span><span class="p">:</span>
-</span><span data-line="352">
-</span><span data-line="353">        <span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/api/groups"</span><span class="p">)</span>
-</span><span data-line="354">        <span class="k">def</span><span class="w"> </span><span class="nf">get_groups</span><span class="p">():</span>
-</span><span data-line="355"><span class="w">            </span><span class="sd">"""Get function group organization."""</span>
-</span><span data-line="356">            <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-</span><span data-line="357">            <span class="kn">from</span><span class="w"> </span><span class="nn">bottle</span><span class="w"> </span><span class="kn">import</span> <span class="n">response</span>
-</span><span data-line="358">
-</span><span data-line="359">            <span class="n">response</span><span class="o">.</span><span class="n">content_type</span> <span class="o">=</span> <span class="s2">"application/json"</span>
-</span><span data-line="360">            <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">organizer</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
-</span><span data-line="361">    <span class="k">else</span><span class="p">:</span>
-</span><span data-line="362">        <span class="c1"># FastAPI</span>
-</span><span data-line="363">        <span class="kn">from</span><span class="w"> </span><span class="nn">fastapi.responses</span><span class="w"> </span><span class="kn">import</span> <span class="n">JSONResponse</span>
-</span><span data-line="364">
-</span><span data-line="365">        <span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/groups"</span><span class="p">)</span>
-</span><span data-line="366">        <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_groups</span><span class="p">():</span>
-</span><span data-line="367"><span class="w">            </span><span class="sd">"""Get function group organization."""</span>
-</span><span data-line="368">            <span class="k">return</span> <span class="n">JSONResponse</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="n">organizer</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+</span><span data-line="340">    <span class="c1"># Add route to get group information</span>
+</span><span data-line="341">    <span class="n">_add_group_routes</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">organizer</span><span class="p">)</span>
+</span><span data-line="342">
+</span><span data-line="343">    <span class="k">return</span> <span class="n">app</span></div>
+
+</span><span data-line="344">
+</span><span data-line="345">
+</span><span data-line="346"><span class="k">def</span><span class="w"> </span><span class="nf">_add_group_routes</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">organizer</span><span class="p">:</span> <span class="n">FunctionOrganizer</span><span class="p">):</span>
+</span><span data-line="347"><span class="w">    </span><span class="sd">"""Add routes for accessing group information.</span>
+</span><span data-line="348">
+</span><span data-line="349"><span class="sd">    Args:</span>
+</span><span data-line="350"><span class="sd">        app: The web application</span>
+</span><span data-line="351"><span class="sd">        organizer: FunctionOrganizer instance</span>
+</span><span data-line="352"><span class="sd">    """</span>
+</span><span data-line="353">    <span class="c1"># Detect framework</span>
+</span><span data-line="354">    <span class="n">is_bottle</span> <span class="o">=</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="s2">"route"</span><span class="p">)</span>
+</span><span data-line="355">
+</span><span data-line="356">    <span class="k">if</span> <span class="n">is_bottle</span><span class="p">:</span>
+</span><span data-line="357">
+</span><span data-line="358">        <span class="nd">@app</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/api/groups"</span><span class="p">)</span>
+</span><span data-line="359">        <span class="k">def</span><span class="w"> </span><span class="nf">get_groups</span><span class="p">():</span>
+</span><span data-line="360"><span class="w">            </span><span class="sd">"""Get function group organization."""</span>
+</span><span data-line="361">            <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+</span><span data-line="362">            <span class="kn">from</span><span class="w"> </span><span class="nn">bottle</span><span class="w"> </span><span class="kn">import</span> <span class="n">response</span>
+</span><span data-line="363">
+</span><span data-line="364">            <span class="n">response</span><span class="o">.</span><span class="n">content_type</span> <span class="o">=</span> <span class="s2">"application/json"</span>
+</span><span data-line="365">            <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">organizer</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+</span><span data-line="366">    <span class="k">else</span><span class="p">:</span>
+</span><span data-line="367">        <span class="c1"># FastAPI</span>
+</span><span data-line="368">        <span class="kn">from</span><span class="w"> </span><span class="nn">fastapi.responses</span><span class="w"> </span><span class="kn">import</span> <span class="n">JSONResponse</span>
 </span><span data-line="369">
-</span><span data-line="370">
-</span><span data-line="371"><span class="n">_attr_through_partials</span> <span class="o">=</span> <span class="n">attr_through_partials</span>  <span class="c1"># backward-compatible alias</span>
-</span><span data-line="372">
-</span><span data-line="373">
+</span><span data-line="370">        <span class="nd">@app</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"/api/groups"</span><span class="p">)</span>
+</span><span data-line="371">        <span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">get_groups</span><span class="p">():</span>
+</span><span data-line="372"><span class="w">            </span><span class="sd">"""Get function group organization."""</span>
+</span><span data-line="373">            <span class="k">return</span> <span class="n">JSONResponse</span><span class="p">(</span><span class="n">content</span><span class="o">=</span><span class="n">organizer</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+</span><span data-line="374">
+</span><span data-line="375">
+</span><span data-line="376"><span class="n">_attr_through_partials</span> <span class="o">=</span> <span class="n">attr_through_partials</span>  <span class="c1"># backward-compatible alias</span>
+</span><span data-line="377">
+</span><span data-line="378">
 <div class="viewcode-block" id="auto_group_by_prefix">
 <a class="viewcode-back" href="../../_autosummary/uf.organization.html#uf.auto_group_by_prefix">[docs]</a>
-</span><span data-line="374"><span class="k">def</span><span class="w"> </span><span class="nf">auto_group_by_prefix</span><span class="p">(</span>
-</span><span data-line="375">    <span class="n">funcs</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Callable</span><span class="p">],</span>
-</span><span data-line="376">    <span class="n">separator</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"_"</span><span class="p">,</span>
-</span><span data-line="377"><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FunctionOrganizer</span><span class="p">:</span>
-</span><span data-line="378"><span class="w">    </span><span class="sd">"""Automatically group functions by name prefix.</span>
-</span><span data-line="379">
-</span><span data-line="380"><span class="sd">    Groups functions based on the part of their name before the separator.</span>
-</span><span data-line="381"><span class="sd">    For example, with separator="_":</span>
-</span><span data-line="382"><span class="sd">    - user_create, user_delete → "user" group</span>
-</span><span data-line="383"><span class="sd">    - report_generate, report_export → "report" group</span>
+</span><span data-line="379"><span class="k">def</span><span class="w"> </span><span class="nf">auto_group_by_prefix</span><span class="p">(</span>
+</span><span data-line="380">    <span class="n">funcs</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Callable</span><span class="p">],</span>
+</span><span data-line="381">    <span class="n">separator</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"_"</span><span class="p">,</span>
+</span><span data-line="382"><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FunctionOrganizer</span><span class="p">:</span>
+</span><span data-line="383"><span class="w">    </span><span class="sd">"""Automatically group functions by name prefix.</span>
 </span><span data-line="384">
-</span><span data-line="385"><span class="sd">    Args:</span>
-</span><span data-line="386"><span class="sd">        funcs: Functions to organize</span>
-</span><span data-line="387"><span class="sd">        separator: Separator character (default: "_")</span>
-</span><span data-line="388">
-</span><span data-line="389"><span class="sd">    Returns:</span>
-</span><span data-line="390"><span class="sd">        FunctionOrganizer with auto-generated groups</span>
-</span><span data-line="391">
-</span><span data-line="392"><span class="sd">    Example:</span>
-</span><span data-line="393"><span class="sd">        &gt;&gt;&gt; def user_create(): ...</span>
-</span><span data-line="394"><span class="sd">        &gt;&gt;&gt; def user_delete(): ...</span>
-</span><span data-line="395"><span class="sd">        &gt;&gt;&gt; def report_generate(): ...</span>
-</span><span data-line="396"><span class="sd">        &gt;&gt;&gt; def admin_reset(): ...</span>
-</span><span data-line="397"><span class="sd">        &gt;&gt;&gt; funcs = [user_create, user_delete, report_generate, admin_reset]</span>
-</span><span data-line="398"><span class="sd">        &gt;&gt;&gt; organizer = auto_group_by_prefix(funcs)</span>
-</span><span data-line="399"><span class="sd">        &gt;&gt;&gt; [group.name for group in organizer.get_groups()]</span>
-</span><span data-line="400"><span class="sd">        ['Admin', 'Report', 'User']</span>
-</span><span data-line="401"><span class="sd">    """</span>
-</span><span data-line="402">    <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
-</span><span data-line="403">
-</span><span data-line="404">    <span class="c1"># Group functions by prefix</span>
-</span><span data-line="405">    <span class="n">groups_dict</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
-</span><span data-line="406">
-</span><span data-line="407">    <span class="k">for</span> <span class="n">func</span> <span class="ow">in</span> <span class="n">funcs</span><span class="p">:</span>
-</span><span data-line="408">        <span class="n">name</span> <span class="o">=</span> <span class="n">name_of_func</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
-</span><span data-line="409">        <span class="k">if</span> <span class="n">separator</span> <span class="ow">in</span> <span class="n">name</span><span class="p">:</span>
-</span><span data-line="410">            <span class="n">prefix</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">separator</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-</span><span data-line="411">            <span class="n">groups_dict</span><span class="p">[</span><span class="n">prefix</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
-</span><span data-line="412">        <span class="k">else</span><span class="p">:</span>
-</span><span data-line="413">            <span class="n">groups_dict</span><span class="p">[</span><span class="s2">"other"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
-</span><span data-line="414">
-</span><span data-line="415">    <span class="c1"># Create organizer</span>
-</span><span data-line="416">    <span class="n">organizer</span> <span class="o">=</span> <span class="n">FunctionOrganizer</span><span class="p">()</span>
-</span><span data-line="417">
-</span><span data-line="418">    <span class="k">for</span> <span class="n">group_name</span><span class="p">,</span> <span class="n">group_funcs</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">groups_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
-</span><span data-line="419">        <span class="c1"># Capitalize group name</span>
-</span><span data-line="420">        <span class="n">display_name</span> <span class="o">=</span> <span class="n">group_name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>
-</span><span data-line="421">
-</span><span data-line="422">        <span class="n">organizer</span><span class="o">.</span><span class="n">group</span><span class="p">(</span>
-</span><span data-line="423">            <span class="n">display_name</span><span class="p">,</span>
-</span><span data-line="424">            <span class="n">group_funcs</span><span class="p">,</span>
-</span><span data-line="425">            <span class="n">description</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">display_name</span><span class="si">}</span><span class="s2"> operations"</span><span class="p">,</span>
-</span><span data-line="426">        <span class="p">)</span>
-</span><span data-line="427">
-</span><span data-line="428">    <span class="k">return</span> <span class="n">organizer</span></div>
+</span><span data-line="385"><span class="sd">    Groups functions based on the part of their name before the separator.</span>
+</span><span data-line="386"><span class="sd">    For example, with separator="_":</span>
+</span><span data-line="387"><span class="sd">    - user_create, user_delete → "user" group</span>
+</span><span data-line="388"><span class="sd">    - report_generate, report_export → "report" group</span>
+</span><span data-line="389">
+</span><span data-line="390"><span class="sd">    Args:</span>
+</span><span data-line="391"><span class="sd">        funcs: Functions to organize</span>
+</span><span data-line="392"><span class="sd">        separator: Separator character (default: "_")</span>
+</span><span data-line="393">
+</span><span data-line="394"><span class="sd">    Returns:</span>
+</span><span data-line="395"><span class="sd">        FunctionOrganizer with auto-generated groups</span>
+</span><span data-line="396">
+</span><span data-line="397"><span class="sd">    Example:</span>
+</span><span data-line="398"><span class="sd">        &gt;&gt;&gt; def user_create(): ...</span>
+</span><span data-line="399"><span class="sd">        &gt;&gt;&gt; def user_delete(): ...</span>
+</span><span data-line="400"><span class="sd">        &gt;&gt;&gt; def report_generate(): ...</span>
+</span><span data-line="401"><span class="sd">        &gt;&gt;&gt; def admin_reset(): ...</span>
+</span><span data-line="402"><span class="sd">        &gt;&gt;&gt; funcs = [user_create, user_delete, report_generate, admin_reset]</span>
+</span><span data-line="403"><span class="sd">        &gt;&gt;&gt; organizer = auto_group_by_prefix(funcs)</span>
+</span><span data-line="404"><span class="sd">        &gt;&gt;&gt; [group.name for group in organizer.get_groups()]</span>
+</span><span data-line="405"><span class="sd">        ['Admin', 'Report', 'User']</span>
+</span><span data-line="406"><span class="sd">    """</span>
+</span><span data-line="407">    <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+</span><span data-line="408">
+</span><span data-line="409">    <span class="c1"># Group functions by prefix</span>
+</span><span data-line="410">    <span class="n">groups_dict</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+</span><span data-line="411">
+</span><span data-line="412">    <span class="k">for</span> <span class="n">func</span> <span class="ow">in</span> <span class="n">funcs</span><span class="p">:</span>
+</span><span data-line="413">        <span class="n">name</span> <span class="o">=</span> <span class="n">name_of_func</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+</span><span data-line="414">        <span class="k">if</span> <span class="n">separator</span> <span class="ow">in</span> <span class="n">name</span><span class="p">:</span>
+</span><span data-line="415">            <span class="n">prefix</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">separator</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+</span><span data-line="416">            <span class="n">groups_dict</span><span class="p">[</span><span class="n">prefix</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+</span><span data-line="417">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="418">            <span class="n">groups_dict</span><span class="p">[</span><span class="s2">"other"</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+</span><span data-line="419">
+</span><span data-line="420">    <span class="c1"># Create organizer</span>
+</span><span data-line="421">    <span class="n">organizer</span> <span class="o">=</span> <span class="n">FunctionOrganizer</span><span class="p">()</span>
+</span><span data-line="422">
+</span><span data-line="423">    <span class="k">for</span> <span class="n">group_name</span><span class="p">,</span> <span class="n">group_funcs</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">groups_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+</span><span data-line="424">        <span class="c1"># Capitalize group name</span>
+</span><span data-line="425">        <span class="n">display_name</span> <span class="o">=</span> <span class="n">group_name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>
+</span><span data-line="426">
+</span><span data-line="427">        <span class="n">organizer</span><span class="o">.</span><span class="n">group</span><span class="p">(</span>
+</span><span data-line="428">            <span class="n">display_name</span><span class="p">,</span>
+</span><span data-line="429">            <span class="n">group_funcs</span><span class="p">,</span>
+</span><span data-line="430">            <span class="n">description</span><span class="o">=</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">display_name</span><span class="si">}</span><span class="s2"> operations"</span><span class="p">,</span>
+</span><span data-line="431">        <span class="p">)</span>
+</span><span data-line="432">
+</span><span data-line="433">    <span class="k">return</span> <span class="n">organizer</span></div>
 
-</span><span data-line="429">
-</span><span data-line="430">
+</span><span data-line="434">
+</span><span data-line="435">
 <div class="viewcode-block" id="auto_group_by_module">
 <a class="viewcode-back" href="../../_autosummary/uf.organization.html#uf.auto_group_by_module">[docs]</a>
-</span><span data-line="431"><span class="k">def</span><span class="w"> </span><span class="nf">auto_group_by_module</span><span class="p">(</span><span class="n">funcs</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Callable</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">FunctionOrganizer</span><span class="p">:</span>
-</span><span data-line="432"><span class="w">    </span><span class="sd">"""Automatically group functions by their module.</span>
-</span><span data-line="433">
-</span><span data-line="434"><span class="sd">    Args:</span>
-</span><span data-line="435"><span class="sd">        funcs: Functions to organize</span>
-</span><span data-line="436">
-</span><span data-line="437"><span class="sd">    Returns:</span>
-</span><span data-line="438"><span class="sd">        FunctionOrganizer with module-based groups (a ``functools.partial`` goes with the</span>
-</span><span data-line="439"><span class="sd">        module of the function it wraps)</span>
-</span><span data-line="440">
-</span><span data-line="441"><span class="sd">    Example:</span>
-</span><span data-line="442"><span class="sd">        &gt;&gt;&gt; def create(): ...</span>
-</span><span data-line="443"><span class="sd">        &gt;&gt;&gt; create.__module__ = 'myapp.user_ops'</span>
-</span><span data-line="444"><span class="sd">        &gt;&gt;&gt; def generate(): ...</span>
-</span><span data-line="445"><span class="sd">        &gt;&gt;&gt; generate.__module__ = 'myapp.report_ops'</span>
-</span><span data-line="446"><span class="sd">        &gt;&gt;&gt; organizer = auto_group_by_module([create, generate])</span>
-</span><span data-line="447"><span class="sd">        &gt;&gt;&gt; [group.name for group in organizer.get_groups()]</span>
-</span><span data-line="448"><span class="sd">        ['Report Ops', 'User Ops']</span>
-</span><span data-line="449"><span class="sd">    """</span>
-</span><span data-line="450">    <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
-</span><span data-line="451">
-</span><span data-line="452">    <span class="n">groups_dict</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
-</span><span data-line="453">
-</span><span data-line="454">    <span class="k">for</span> <span class="n">func</span> <span class="ow">in</span> <span class="n">funcs</span><span class="p">:</span>
-</span><span data-line="455">        <span class="n">module</span> <span class="o">=</span> <span class="n">unwrap_partials</span><span class="p">(</span><span class="n">func</span><span class="p">)</span><span class="o">.</span><span class="vm">__module__</span>
-</span><span data-line="456">        <span class="c1"># Get last part of module name</span>
-</span><span data-line="457">        <span class="k">if</span> <span class="s2">"."</span> <span class="ow">in</span> <span class="n">module</span><span class="p">:</span>
-</span><span data-line="458">            <span class="n">module_name</span> <span class="o">=</span> <span class="n">module</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-</span><span data-line="459">        <span class="k">else</span><span class="p">:</span>
-</span><span data-line="460">            <span class="n">module_name</span> <span class="o">=</span> <span class="n">module</span>
-</span><span data-line="461">
-</span><span data-line="462">        <span class="n">groups_dict</span><span class="p">[</span><span class="n">module_name</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
-</span><span data-line="463">
-</span><span data-line="464">    <span class="c1"># Create organizer</span>
-</span><span data-line="465">    <span class="n">organizer</span> <span class="o">=</span> <span class="n">FunctionOrganizer</span><span class="p">()</span>
+</span><span data-line="436"><span class="k">def</span><span class="w"> </span><span class="nf">auto_group_by_module</span><span class="p">(</span><span class="n">funcs</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Callable</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">FunctionOrganizer</span><span class="p">:</span>
+</span><span data-line="437"><span class="w">    </span><span class="sd">"""Automatically group functions by their module.</span>
+</span><span data-line="438">
+</span><span data-line="439"><span class="sd">    Args:</span>
+</span><span data-line="440"><span class="sd">        funcs: Functions to organize</span>
+</span><span data-line="441">
+</span><span data-line="442"><span class="sd">    Returns:</span>
+</span><span data-line="443"><span class="sd">        FunctionOrganizer with module-based groups (a ``functools.partial`` goes with the</span>
+</span><span data-line="444"><span class="sd">        module of the function it wraps)</span>
+</span><span data-line="445">
+</span><span data-line="446"><span class="sd">    Example:</span>
+</span><span data-line="447"><span class="sd">        &gt;&gt;&gt; def create(): ...</span>
+</span><span data-line="448"><span class="sd">        &gt;&gt;&gt; create.__module__ = 'myapp.user_ops'</span>
+</span><span data-line="449"><span class="sd">        &gt;&gt;&gt; def generate(): ...</span>
+</span><span data-line="450"><span class="sd">        &gt;&gt;&gt; generate.__module__ = 'myapp.report_ops'</span>
+</span><span data-line="451"><span class="sd">        &gt;&gt;&gt; organizer = auto_group_by_module([create, generate])</span>
+</span><span data-line="452"><span class="sd">        &gt;&gt;&gt; [group.name for group in organizer.get_groups()]</span>
+</span><span data-line="453"><span class="sd">        ['Report Ops', 'User Ops']</span>
+</span><span data-line="454"><span class="sd">    """</span>
+</span><span data-line="455">    <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+</span><span data-line="456">
+</span><span data-line="457">    <span class="n">groups_dict</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+</span><span data-line="458">
+</span><span data-line="459">    <span class="k">for</span> <span class="n">func</span> <span class="ow">in</span> <span class="n">funcs</span><span class="p">:</span>
+</span><span data-line="460">        <span class="n">module</span> <span class="o">=</span> <span class="n">unwrap_partials</span><span class="p">(</span><span class="n">func</span><span class="p">)</span><span class="o">.</span><span class="vm">__module__</span>
+</span><span data-line="461">        <span class="c1"># Get last part of module name</span>
+</span><span data-line="462">        <span class="k">if</span> <span class="s2">"."</span> <span class="ow">in</span> <span class="n">module</span><span class="p">:</span>
+</span><span data-line="463">            <span class="n">module_name</span> <span class="o">=</span> <span class="n">module</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+</span><span data-line="464">        <span class="k">else</span><span class="p">:</span>
+</span><span data-line="465">            <span class="n">module_name</span> <span class="o">=</span> <span class="n">module</span>
 </span><span data-line="466">
-</span><span data-line="467">    <span class="k">for</span> <span class="n">module_name</span><span class="p">,</span> <span class="n">group_funcs</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">groups_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
-</span><span data-line="468">        <span class="n">display_name</span> <span class="o">=</span> <span class="n">module_name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>
-</span><span data-line="469">
-</span><span data-line="470">        <span class="n">organizer</span><span class="o">.</span><span class="n">group</span><span class="p">(</span>
-</span><span data-line="471">            <span class="n">display_name</span><span class="p">,</span>
-</span><span data-line="472">            <span class="n">group_funcs</span><span class="p">,</span>
-</span><span data-line="473">            <span class="n">description</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Functions from </span><span class="si">{</span><span class="n">module_name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
-</span><span data-line="474">        <span class="p">)</span>
-</span><span data-line="475">
-</span><span data-line="476">    <span class="k">return</span> <span class="n">organizer</span></div>
+</span><span data-line="467">        <span class="n">groups_dict</span><span class="p">[</span><span class="n">module_name</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+</span><span data-line="468">
+</span><span data-line="469">    <span class="c1"># Create organizer</span>
+</span><span data-line="470">    <span class="n">organizer</span> <span class="o">=</span> <span class="n">FunctionOrganizer</span><span class="p">()</span>
+</span><span data-line="471">
+</span><span data-line="472">    <span class="k">for</span> <span class="n">module_name</span><span class="p">,</span> <span class="n">group_funcs</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">groups_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+</span><span data-line="473">        <span class="n">display_name</span> <span class="o">=</span> <span class="n">module_name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">)</span><span class="o">.</span><span class="n">title</span><span class="p">()</span>
+</span><span data-line="474">
+</span><span data-line="475">        <span class="n">organizer</span><span class="o">.</span><span class="n">group</span><span class="p">(</span>
+</span><span data-line="476">            <span class="n">display_name</span><span class="p">,</span>
+</span><span data-line="477">            <span class="n">group_funcs</span><span class="p">,</span>
+</span><span data-line="478">            <span class="n">description</span><span class="o">=</span><span class="sa">f</span><span class="s2">"Functions from </span><span class="si">{</span><span class="n">module_name</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+</span><span data-line="479">        <span class="p">)</span>
+</span><span data-line="480">
+</span><span data-line="481">    <span class="k">return</span> <span class="n">organizer</span></div>
 
-</span><span data-line="477">
-</span><span data-line="478">
+</span><span data-line="482">
+</span><span data-line="483">
 <div class="viewcode-block" id="auto_group_by_tag">
 <a class="viewcode-back" href="../../_autosummary/uf.organization.html#uf.auto_group_by_tag">[docs]</a>
-</span><span data-line="479"><span class="k">def</span><span class="w"> </span><span class="nf">auto_group_by_tag</span><span class="p">(</span>
-</span><span data-line="480">    <span class="n">funcs</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Callable</span><span class="p">],</span> <span class="n">tag_attr</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"__uf_group__"</span>
-</span><span data-line="481"><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FunctionOrganizer</span><span class="p">:</span>
-</span><span data-line="482"><span class="w">    </span><span class="sd">"""Automatically group functions by a tag attribute.</span>
-</span><span data-line="483">
-</span><span data-line="484"><span class="sd">    Functions can be tagged with a group name using an attribute.</span>
-</span><span data-line="485">
-</span><span data-line="486"><span class="sd">    Args:</span>
-</span><span data-line="487"><span class="sd">        funcs: Functions to organize</span>
-</span><span data-line="488"><span class="sd">        tag_attr: Name of the attribute to use for grouping</span>
-</span><span data-line="489">
-</span><span data-line="490"><span class="sd">    Returns:</span>
-</span><span data-line="491"><span class="sd">        FunctionOrganizer with tag-based groups</span>
-</span><span data-line="492">
-</span><span data-line="493"><span class="sd">    Example:</span>
-</span><span data-line="494"><span class="sd">        &gt;&gt;&gt; def create_user(name: str):</span>
-</span><span data-line="495"><span class="sd">        ...     pass</span>
-</span><span data-line="496"><span class="sd">        &gt;&gt;&gt; create_user.__uf_group__ = 'Admin'</span>
-</span><span data-line="497"><span class="sd">        &gt;&gt;&gt;</span>
-</span><span data-line="498"><span class="sd">        &gt;&gt;&gt; def other_func(): ...</span>
-</span><span data-line="499"><span class="sd">        &gt;&gt;&gt; organizer = auto_group_by_tag([create_user, other_func])</span>
-</span><span data-line="500"><span class="sd">        &gt;&gt;&gt; [group.name for group in organizer.get_groups()]</span>
-</span><span data-line="501"><span class="sd">        ['Admin', 'Other']</span>
-</span><span data-line="502"><span class="sd">    """</span>
-</span><span data-line="503">    <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
-</span><span data-line="504">
-</span><span data-line="505">    <span class="n">groups_dict</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
-</span><span data-line="506">
-</span><span data-line="507">    <span class="k">for</span> <span class="n">func</span> <span class="ow">in</span> <span class="n">funcs</span><span class="p">:</span>
-</span><span data-line="508">        <span class="n">tag</span> <span class="o">=</span> <span class="n">_attr_through_partials</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">tag_attr</span><span class="p">,</span> <span class="s2">"Other"</span><span class="p">)</span>
-</span><span data-line="509">        <span class="n">groups_dict</span><span class="p">[</span><span class="n">tag</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
-</span><span data-line="510">
-</span><span data-line="511">    <span class="c1"># Create organizer</span>
-</span><span data-line="512">    <span class="n">organizer</span> <span class="o">=</span> <span class="n">FunctionOrganizer</span><span class="p">()</span>
-</span><span data-line="513">
-</span><span data-line="514">    <span class="k">for</span> <span class="n">tag</span><span class="p">,</span> <span class="n">group_funcs</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">groups_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
-</span><span data-line="515">        <span class="n">organizer</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="n">group_funcs</span><span class="p">)</span>
-</span><span data-line="516">
-</span><span data-line="517">    <span class="k">return</span> <span class="n">organizer</span></div>
+</span><span data-line="484"><span class="k">def</span><span class="w"> </span><span class="nf">auto_group_by_tag</span><span class="p">(</span>
+</span><span data-line="485">    <span class="n">funcs</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Callable</span><span class="p">],</span> <span class="n">tag_attr</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"__uf_group__"</span>
+</span><span data-line="486"><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">FunctionOrganizer</span><span class="p">:</span>
+</span><span data-line="487"><span class="w">    </span><span class="sd">"""Automatically group functions by a tag attribute.</span>
+</span><span data-line="488">
+</span><span data-line="489"><span class="sd">    Functions can be tagged with a group name using an attribute.</span>
+</span><span data-line="490">
+</span><span data-line="491"><span class="sd">    Args:</span>
+</span><span data-line="492"><span class="sd">        funcs: Functions to organize</span>
+</span><span data-line="493"><span class="sd">        tag_attr: Name of the attribute to use for grouping</span>
+</span><span data-line="494">
+</span><span data-line="495"><span class="sd">    Returns:</span>
+</span><span data-line="496"><span class="sd">        FunctionOrganizer with tag-based groups</span>
+</span><span data-line="497">
+</span><span data-line="498"><span class="sd">    Example:</span>
+</span><span data-line="499"><span class="sd">        &gt;&gt;&gt; def create_user(name: str):</span>
+</span><span data-line="500"><span class="sd">        ...     pass</span>
+</span><span data-line="501"><span class="sd">        &gt;&gt;&gt; create_user.__uf_group__ = 'Admin'</span>
+</span><span data-line="502"><span class="sd">        &gt;&gt;&gt;</span>
+</span><span data-line="503"><span class="sd">        &gt;&gt;&gt; def other_func(): ...</span>
+</span><span data-line="504"><span class="sd">        &gt;&gt;&gt; organizer = auto_group_by_tag([create_user, other_func])</span>
+</span><span data-line="505"><span class="sd">        &gt;&gt;&gt; [group.name for group in organizer.get_groups()]</span>
+</span><span data-line="506"><span class="sd">        ['Admin', 'Other']</span>
+</span><span data-line="507"><span class="sd">    """</span>
+</span><span data-line="508">    <span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
+</span><span data-line="509">
+</span><span data-line="510">    <span class="n">groups_dict</span> <span class="o">=</span> <span class="n">defaultdict</span><span class="p">(</span><span class="nb">list</span><span class="p">)</span>
+</span><span data-line="511">
+</span><span data-line="512">    <span class="k">for</span> <span class="n">func</span> <span class="ow">in</span> <span class="n">funcs</span><span class="p">:</span>
+</span><span data-line="513">        <span class="n">tag</span> <span class="o">=</span> <span class="n">_attr_through_partials</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">tag_attr</span><span class="p">,</span> <span class="s2">"Other"</span><span class="p">)</span>
+</span><span data-line="514">        <span class="n">groups_dict</span><span class="p">[</span><span class="n">tag</span><span class="p">]</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+</span><span data-line="515">
+</span><span data-line="516">    <span class="c1"># Create organizer</span>
+</span><span data-line="517">    <span class="n">organizer</span> <span class="o">=</span> <span class="n">FunctionOrganizer</span><span class="p">()</span>
+</span><span data-line="518">
+</span><span data-line="519">    <span class="k">for</span> <span class="n">tag</span><span class="p">,</span> <span class="n">group_funcs</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">groups_dict</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+</span><span data-line="520">        <span class="n">organizer</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">tag</span><span class="p">,</span> <span class="n">group_funcs</span><span class="p">)</span>
+</span><span data-line="521">
+</span><span data-line="522">    <span class="k">return</span> <span class="n">organizer</span></div>
 
 </span></pre></div>
         </article><button class="back-to-top" type="button">
@@ -718,7 +723,7 @@ data-aria-dark="Switch to auto color mode">
     </div>
   </div>
 </footer>
-      <script src="../../_static/documentation_options.js?v=17aaaefc"></script>
+      <script src="../../_static/documentation_options.js?v=b3d22ae5"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>

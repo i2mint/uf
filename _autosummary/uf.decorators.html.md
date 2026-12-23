@@ -280,7 +280,8 @@ separately in the application layer.
 Decorator to add UI configuration to functions.
 
 This decorator attaches metadata to functions that uf can use to
-customize the generated UI.
+customize the generated UI. Stacked decorators add up: the outer one wins where
+both say something.
 
 * **Parameters:**
   * **title** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Custom title for the function in UI

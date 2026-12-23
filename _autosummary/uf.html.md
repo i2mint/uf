@@ -1470,17 +1470,17 @@ Get UI configuration for a type.
 
 #### mk_input_trans_for_funcs(funcs)
 
-Create input transformation compatible with qh.
-
-This creates a transformation function that can be passed to
-qh.mk_app as the input_trans parameter.
+Create the function that converts the inputs of `funcs`, to give to
+`mk_rjsf_app` as `input_trans`.
 
 * **Parameters:**
-  **funcs** ([`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – List of functions to create transformation for
+  **funcs** ([`Union`](https://docs.python.org/3/library/typing.html#typing.Union)[[`Iterable`](https://docs.python.org/3/library/typing.html#typing.Iterable)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)], [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)]) – The functions, or a `{name: function}` mapping
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)
 * **Returns:**
-  Transformation function for qh
+  A function of the name of a function and its keyword arguments, returning
+  these with the values of registered types converted. It raises
+  `_InputConversionError` for a value that doesn’t convert.
 
 ### Example
 
@@ -1497,12 +1497,14 @@ True
 
 #### mk_output_trans()
 
-Create output transformation for qh.
+Create the function that converts results, to give to `mk_rjsf_app` as
+`output_trans`.
 
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)
 * **Returns:**
-  Transformation function for qh output
+  A function of a result, returning it with the values of registered types
+  converted, also those in lists, tuples and dicts
 
 ### Example
 
@@ -3508,8 +3510,12 @@ web interface for your functions.
     `{name: callable}` to name them yourself. The name is the route and the
     key of the form spec
   * **config** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]) – Optional qh.AppConfig for HTTP service configuration
-  * **input_trans** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional input transformation function for qh
-  * **output_trans** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional output transformation function for qh
+  * **input_trans** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional function of a function’s name and its keyword arguments
+    (as they come from JSON), returning those to call it with. By default,
+    values of the types registered in `uf.trans` (`register_type`), such as
+    `datetime` and `Path`, are converted
+  * **output_trans** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional function of a result, returning what to answer. By
+    default, values of the registered types are converted
   * **rjsf_config** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]) – Optional configuration dict for RJSF generation
   * **ui_schema_factory** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional callable to customize UI schema
   * **param_to_prop_type** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional callable to map parameters to types
@@ -3765,7 +3771,8 @@ Decorator to add timeout to async functions.
 Decorator to add UI configuration to functions.
 
 This decorator attaches metadata to functions that uf can use to
-customize the generated UI.
+customize the generated UI. Stacked decorators add up: the outer one wins where
+both say something.
 
 * **Parameters:**
   * **title** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Custom title for the function in UI

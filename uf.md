@@ -1,4 +1,4 @@
-> built 2026-12-23 16:58 UTC from bd8e016 (master) · uf 0.1.20. Details: build_info.json
+> built 2026-12-23 17:39 UTC from 96177b9 (master) · uf 0.1.21. Details: build_info.json
 
 # index.html.md
 
@@ -227,6 +227,8 @@ def send_email(to: str, subject: str):
     pass
 ```
 
+Decorators can be stacked: what they say adds up, and the outer one wins where two disagree. The page shows titles, descriptions, groups and field settings, and suggests the values of `@with_example` in the form’s inputs.
+
 ## Field Configuration
 
 ### Predefined Field Configurations
@@ -389,6 +391,8 @@ The following types are automatically supported:
 - `pathlib.Path`
 - `uuid.UUID`
 - `decimal.Decimal`
+
+A parameter annotated with a registered type (or `Optional` of one) gets an object of that type, and results of these types, also inside lists and dicts, are converted back. A value that does not convert is answered with status 422. A parameter’s own default is passed as it is, and a type registered with `qh` only is answered as registered there. Pass your own `input_trans` or `output_trans` to replace this.
 
 ## Field Dependencies
 
@@ -2227,17 +2231,17 @@ Get UI configuration for a type.
 
 #### mk_input_trans_for_funcs(funcs)
 
-Create input transformation compatible with qh.
-
-This creates a transformation function that can be passed to
-qh.mk_app as the input_trans parameter.
+Create the function that converts the inputs of `funcs`, to give to
+`mk_rjsf_app` as `input_trans`.
 
 * **Parameters:**
-  **funcs** ([`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – List of functions to create transformation for
+  **funcs** ([`Union`](https://docs.python.org/3/library/typing.html#typing.Union)[[`Iterable`](https://docs.python.org/3/library/typing.html#typing.Iterable)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)], [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)]) – The functions, or a `{name: function}` mapping
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)
 * **Returns:**
-  Transformation function for qh
+  A function of the name of a function and its keyword arguments, returning
+  these with the values of registered types converted. It raises
+  `_InputConversionError` for a value that doesn’t convert.
 
 ### Example
 
@@ -2254,12 +2258,14 @@ True
 
 #### mk_output_trans()
 
-Create output transformation for qh.
+Create the function that converts results, to give to `mk_rjsf_app` as
+`output_trans`.
 
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)
 * **Returns:**
-  Transformation function for qh output
+  A function of a result, returning it with the values of registered types
+  converted, also those in lists, tuples and dicts
 
 ### Example
 
@@ -4265,8 +4271,12 @@ web interface for your functions.
     `{name: callable}` to name them yourself. The name is the route and the
     key of the form spec
   * **config** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]) – Optional qh.AppConfig for HTTP service configuration
-  * **input_trans** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional input transformation function for qh
-  * **output_trans** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional output transformation function for qh
+  * **input_trans** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional function of a function’s name and its keyword arguments
+    (as they come from JSON), returning those to call it with. By default,
+    values of the types registered in `uf.trans` (`register_type`), such as
+    `datetime` and `Path`, are converted
+  * **output_trans** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional function of a result, returning what to answer. By
+    default, values of the registered types are converted
   * **rjsf_config** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]) – Optional configuration dict for RJSF generation
   * **ui_schema_factory** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional callable to customize UI schema
   * **param_to_prop_type** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional callable to map parameters to types
@@ -4522,7 +4532,8 @@ Decorator to add timeout to async functions.
 Decorator to add UI configuration to functions.
 
 This decorator attaches metadata to functions that uf can use to
-customize the generated UI.
+customize the generated UI. Stacked decorators add up: the outer one wins where
+both say something.
 
 * **Parameters:**
   * **title** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Custom title for the function in UI
@@ -5552,8 +5563,12 @@ web interface for your functions.
     `{name: callable}` to name them yourself. The name is the route and the
     key of the form spec
   * **config** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Any`](https://docs.python.org/3/library/typing.html#typing.Any)]) – Optional qh.AppConfig for HTTP service configuration
-  * **input_trans** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional input transformation function for qh
-  * **output_trans** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional output transformation function for qh
+  * **input_trans** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional function of a function’s name and its keyword arguments
+    (as they come from JSON), returning those to call it with. By default,
+    values of the types registered in `uf.trans` (`register_type`), such as
+    `datetime` and `Path`, are converted
+  * **output_trans** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional function of a result, returning what to answer. By
+    default, values of the registered types are converted
   * **rjsf_config** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`dict`](https://docs.python.org/3/builtins/stdtypes.html#dict)]) – Optional configuration dict for RJSF generation
   * **ui_schema_factory** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional callable to customize UI schema
   * **param_to_prop_type** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – Optional callable to map parameters to types
@@ -6195,7 +6210,8 @@ separately in the application layer.
 Decorator to add UI configuration to functions.
 
 This decorator attaches metadata to functions that uf can use to
-customize the generated UI.
+customize the generated UI. Stacked decorators add up: the outer one wins where
+both say something.
 
 * **Parameters:**
   * **title** ([`Optional`](https://docs.python.org/3/library/typing.html#typing.Optional)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)]) – Custom title for the function in UI
@@ -9186,17 +9202,17 @@ Get UI configuration for a type.
 
 #### mk_input_trans_for_funcs(funcs)
 
-Create input transformation compatible with qh.
-
-This creates a transformation function that can be passed to
-qh.mk_app as the input_trans parameter.
+Create the function that converts the inputs of `funcs`, to give to
+`mk_rjsf_app` as `input_trans`.
 
 * **Parameters:**
-  **funcs** ([`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – List of functions to create transformation for
+  **funcs** ([`Union`](https://docs.python.org/3/library/typing.html#typing.Union)[[`Iterable`](https://docs.python.org/3/library/typing.html#typing.Iterable)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)], [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)]) – The functions, or a `{name: function}` mapping
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)
 * **Returns:**
-  Transformation function for qh
+  A function of the name of a function and its keyword arguments, returning
+  these with the values of registered types converted. It raises
+  `_InputConversionError` for a value that doesn’t convert.
 
 ### Example
 
@@ -9213,12 +9229,14 @@ True
 
 #### mk_output_trans()
 
-Create output transformation for qh.
+Create the function that converts results, to give to `mk_rjsf_app` as
+`output_trans`.
 
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)
 * **Returns:**
-  Transformation function for qh output
+  A function of a result, returning it with the values of registered types
+  converted, also those in lists, tuples and dicts
 
 ### Example
 
@@ -9492,7 +9510,7 @@ Decorator to add webhooks to a function.
 
 # About this build
 
-This documentation was built on **2026-12-23 16:58 UTC** from commit bd8e016 on branch master, for **uf 0.1.20** (from pyproject.toml).
+This documentation was built on **2026-12-23 17:39 UTC** from commit 96177b9 on branch master, for **uf 0.1.21** (from pyproject.toml).
 
 #### NOTE
 Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
@@ -9501,9 +9519,9 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | bd8e01625efdff016897ab4c174a757b2b39a7e2 |
+| Commit              | 96177b9486f69757a9636a060abf26af09825a6d |
 | Branch              | master                                   |
-| Tags at this commit | 0.1.20                                   |
+| Tags at this commit | 0.1.21                                   |
 | Working tree        | clean                                    |
 | Remote              | https://github.com/i2mint/uf             |
 
@@ -9512,15 +9530,15 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/uf                                                                     |
-| Run          | 51387683615                                                                   |
+| Run          | 51396437800                                                                   |
 | Ref          | refs/heads/master                                                             |
-| Event commit | 5cb6d1115e16d3569538781dda924a6ff31cd6ab (in the history of the built commit) |
+| Event commit | c91dad89d8fc321a4d800d0daf246b65c0006eab (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.31  |
+| epythet  | 0.2.32  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -9539,14 +9557,14 @@ Nothing suggests a mismatch: the tree was clean at the commit above, and the doc
 
 ## Package on PyPI
 
-Latest release: 0.1.20, the same as the documented version.
+Latest release: 0.1.21, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/uf && cd uf
-git checkout bd8e01625efdff016897ab4c174a757b2b39a7e2
-pip install "epythet==0.2.31"
+git checkout 96177b9486f69757a9636a060abf26af09825a6d
+pip install "epythet==0.2.32"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

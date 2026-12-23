@@ -223,6 +223,8 @@ def send_email(to: str, subject: str):
     pass
 ```
 
+Decorators can be stacked: what they say adds up, and the outer one wins where two disagree. The page shows titles, descriptions, groups and field settings, and suggests the values of `@with_example` in the form’s inputs.
+
 ## Field Configuration
 
 ### Predefined Field Configurations
@@ -385,6 +387,8 @@ The following types are automatically supported:
 - `pathlib.Path`
 - `uuid.UUID`
 - `decimal.Decimal`
+
+A parameter annotated with a registered type (or `Optional` of one) gets an object of that type, and results of these types, also inside lists and dicts, are converted back. A value that does not convert is answered with status 422. A parameter’s own default is passed as it is, and a type registered with `qh` only is answered as registered there. Pass your own `input_trans` or `output_trans` to replace this.
 
 ## Field Dependencies
 

@@ -87,17 +87,17 @@ Get UI configuration for a type.
 
 #### mk_input_trans_for_funcs(funcs)
 
-Create input transformation compatible with qh.
-
-This creates a transformation function that can be passed to
-qh.mk_app as the input_trans parameter.
+Create the function that converts the inputs of `funcs`, to give to
+`mk_rjsf_app` as `input_trans`.
 
 * **Parameters:**
-  **funcs** ([`list`](https://docs.python.org/3/builtins/stdtypes.html#list)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)]) – List of functions to create transformation for
+  **funcs** ([`Union`](https://docs.python.org/3/library/typing.html#typing.Union)[[`Iterable`](https://docs.python.org/3/library/typing.html#typing.Iterable)[[`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)], [`Mapping`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping)]) – The functions, or a `{name: function}` mapping
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)
 * **Returns:**
-  Transformation function for qh
+  A function of the name of a function and its keyword arguments, returning
+  these with the values of registered types converted. It raises
+  `_InputConversionError` for a value that doesn’t convert.
 
 ### Example
 
@@ -114,12 +114,14 @@ True
 
 #### mk_output_trans()
 
-Create output transformation for qh.
+Create the function that converts results, to give to `mk_rjsf_app` as
+`output_trans`.
 
 * **Return type:**
   [`Callable`](https://docs.python.org/3/library/typing.html#typing.Callable)
 * **Returns:**
-  Transformation function for qh output
+  A function of a result, returning it with the values of registered types
+  converted, also those in lists, tuples and dicts
 
 ### Example
 
