@@ -1,5 +1,5 @@
 {
-  "collection_duration_seconds": 1.1591613292694092,
+  "collection_duration_seconds": 1.3059108257293701,
   "commit_message": "What decorators say reaches the app; values of registered types are converted\n\n- Field settings, examples, titles, descriptions, groups and order from\n  ui_config, field_config, group, hidden and with_example are in the specs and\n  on the page; stacked decorators add up.\n- Parameters annotated with datetime, Path, Decimal or any registered type get\n  objects of that type, and results are converted back. input_trans and\n  output_trans of mk_rjsf_app are applied.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
   "commit_sha": "b8f2a299cc1f342eea6182af6a00da770055c571",
   "metrics": {
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T16:43:50.070970Z",
+  "timestamp": "2026-12-23T16:43:55.327918Z",
   "workflow_status": {}
 }
