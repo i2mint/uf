@@ -1,7 +1,7 @@
 {
-  "collection_duration_seconds": 1.2994904518127441,
-  "commit_message": "Merge 003f6586d2c3aa73ccc2e14c8c6add2eeb52c5d4 into 96177b9486f69757a9636a060abf26af09825a6d",
-  "commit_sha": "117c7f45344940a0de586990d6d3a65195c568f5",
+  "collection_duration_seconds": 1.573218822479248,
+  "commit_message": "Keep the original example lines, with the newer ones added below\n\nThe docstring examples show their original lines again; what changed since is said\non added lines. No behaviour changes.\n\nCo-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>",
+  "commit_sha": "003f6586d2c3aa73ccc2e14c8c6add2eeb52c5d4",
   "metrics": {
     "coverage": {
       "branch_coverage": 0.0,
@@ -41,6 +41,6 @@
   },
   "python_version": "3.10",
   "schema_version": "1.0",
-  "timestamp": "2026-12-23T18:25:35.380736Z",
+  "timestamp": "2026-12-23T18:25:39.001686Z",
   "workflow_status": {}
 }
