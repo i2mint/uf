@@ -1,8 +1,13 @@
 metric,value
 schema_version,1.0
-timestamp,2026-12-23T17:30:38.858479Z
-commit_sha,390f3e4c680f139c75b0c5c922c7c6803acad68a
-commit_message,Merge ac2569c42a064cce1f47cb5af841bafa3f44a796 into bd8e01625efdff016897ab4c174a757b2b39a7e2
+timestamp,2026-12-23T17:31:08.758054Z
+commit_sha,ac2569c42a064cce1f47cb5af841bafa3f44a796
+commit_message,"One unreadable annotation leaves the others; forms open whatever keys a dict has
+
+Also: of a type registered with uf and one with qh the nearest is used, and a
+decimal beyond a float is answered as text.
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>"
 python_version,3.10
 metrics.umpyre_stats.num_functions,413
 metrics.umpyre_stats.num_classes,57
@@ -16,11 +21,11 @@ metrics.umpyre_stats.comment_lines_ratio,0.02606712284131639
 metrics.umpyre_stats.function_lines_ratio,0.8267622461170848
 metrics.umpyre_stats.mean_lines_per_function,18.43099273607748
 metrics.umpyre_stats.files_analyzed,22
-metrics.umpyre_stats.pypi_version,0.1.20
+metrics.umpyre_stats.pypi_version,0.1.19
 metrics.workflow_status.last_run_status,success
-metrics.workflow_status.last_success_timestamp,2026-12-23T17:17:58Z
+metrics.workflow_status.last_success_timestamp,2026-12-23T17:30:46Z
 metrics.workflow_status.recent_failure_count,0
-metrics.workflow_status.run_url,https://github.com/i2mint/uf/actions/runs/51392177528
+metrics.workflow_status.run_url,https://github.com/i2mint/uf/actions/runs/51394668853
 metrics.workflow_status.total_runs_analyzed,10
 metrics.wily.cyclomatic_avg,2.445324881141046
 metrics.wily.maintainability_index,60.02591981255603
@@ -31,4 +36,4 @@ metrics.coverage.branch_coverage,0.0
 metrics.coverage.statements_covered,0
 metrics.coverage.statements_total,0
 metrics.coverage.error,No coverage file found
-collection_duration_seconds,1.5621702671051025
+collection_duration_seconds,1.772989273071289
